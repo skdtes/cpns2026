@@ -924,12 +924,14 @@ const TIPE_SINONIM_ = {
 // Template impor soal SKD (dipakai Word & Excel).
 const SKD_TEMPLATE_HEADERS_ = ['Subtes', 'Topik', 'Tipe', 'Pertanyaan', 'Gambar', 'Opsi A', 'Opsi B', 'Opsi C', 'Opsi D', 'Opsi E', 'Kunci', 'Bobot', 'Kesulitan', 'Pembahasan'];
 const SKD_TEMPLATE_ROWS_ = [
-  ['TWK', 'Pancasila', 'PG', 'Sila kedua Pancasila adalah ....', '', 'Ketuhanan Yang Maha Esa', 'Kemanusiaan yang adil dan beradab', 'Persatuan Indonesia', 'Kerakyatan yang dipimpin oleh hikmat kebijaksanaan', 'Keadilan sosial bagi seluruh rakyat Indonesia', 'B', '5', 'Mudah', 'Sila kedua: Kemanusiaan yang adil dan beradab.'],
-  ['TIU', 'Pola Bilangan', 'PG', 'Perhatikan tabel berikut! (pada file Word: tempel tabel di sel ini) Nilai yang tepat untuk menggantikan tanda ? adalah ....', '', '12', '13', '14', '15', '16', 'C', '5', 'Sedang', 'Tulis langkah penyelesaian di sini.'],
-  ['TIU', 'Kecukupan Data', 'Kecukupan', 'Berapakah sisa target produksi? PERNYATAAN (1): Target Pabrik Y adalah 900 unit. PERNYATAAN (2): Total target kedua pabrik 1.900 unit. (Opsi A–E tidak perlu diisi)', '', '', '', '', '', '', 'C', '5', 'Sulit', 'Kedua pernyataan bersama-sama cukup.'],
+  ['TWK', 'Empat Konsensus Kebangsaan', 'PG', 'Sila kedua Pancasila adalah ....', '', 'Ketuhanan Yang Maha Esa', 'Kemanusiaan yang adil dan beradab', 'Persatuan Indonesia', 'Kerakyatan yang dipimpin oleh hikmat kebijaksanaan', 'Keadilan sosial bagi seluruh rakyat Indonesia', 'B', '5', 'Mudah', 'Sila kedua: Kemanusiaan yang adil dan beradab.'],
+  ['TWK', 'Bahasa Indonesia', 'PG', 'Penulisan kata baku yang tepat adalah ....', '', 'Apotik', 'Apotek', 'Apothek', 'Apotiek', 'Apotik-an', 'B', '5', 'Mudah', 'Bentuk baku menurut KBBI: apotek.'],
+  ['TIU', 'Verbal - Penalaran Induktif', 'PG', 'Besi memuai jika dipanaskan. Tembaga memuai jika dipanaskan. Aluminium memuai jika dipanaskan. Simpulan yang paling tepat adalah ....', '', 'Semua benda menyusut jika dipanaskan', 'Logam cenderung memuai jika dipanaskan', 'Hanya besi yang dapat memuai', 'Semua yang memuai pasti logam', 'Logam tidak dipengaruhi suhu', 'B', '5', 'Sedang', 'Tiga contoh logam menunjukkan pola yang sama, lalu ditarik simpulan umum.'],
+  ['TIU', 'Numerik - Deret Angka', 'PG', '2, 4, 8, 16, .... Bilangan berikutnya adalah ....', '', '24', '30', '32', '34', '36', 'C', '5', 'Mudah', 'Setiap suku dikali 2.'],
+  ['TIU', 'Numerik - Berhitung', 'PG', 'Nilai dari $\\frac{1}{2} + \\frac{1}{3}$ adalah ....', '', '$\\frac{2}{5}$', '$\\frac{5}{6}$', '$\\frac{1}{6}$', '$\\frac{3}{5}$', '$\\frac{2}{3}$', 'B', '5', 'Sedang', 'Samakan penyebut: $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.'],
+  ['TIU', 'Numerik - Berhitung', 'PG', 'Jika $x^{2} - 5x + 6 = 0$, maka nilai $x$ yang memenuhi adalah ....', '', '$x = 1$ atau $x = 6$', '$x = 2$ atau $x = 3$', '$x = -2$ atau $x = -3$', '$x = 2$ atau $x = -3$', '$x = 5$ atau $x = 6$', 'B', '5', 'Sedang', '$(x-2)(x-3)=0$ sehingga $x=2$ atau $x=3$.'],
+  ['TIU', 'Figural - Penalaran Matriks', 'PG', 'Baris 1: ▲ | ▲▲ | ▲▲▲. Baris 2: ■ | ■■ | ■■■. Baris 3: ● | ●● | ?. Isi yang tepat untuk tanda ? adalah .... (soal bergambar: tempel gambar di kolom Gambar)', '', '●', '●●', '●●●', '■■■', '▲▲▲', 'C', '5', 'Mudah', 'Jumlah bentuk bertambah satu ke kanan; bentuk mengikuti baris.'],
   ['TKP', 'Pelayanan Publik', 'TKP', 'Seorang warga marah karena antrean layanan panjang. Sikap Anda adalah ....', '', 'Meminta maaf dan menjelaskan alur layanan', 'Mengabaikan keluhan tersebut', 'Menyuruhnya pulang dan datang lagi', 'Membalas dengan nada tinggi', 'Mencarikan petugas lain yang lebih senior', '5,1,2,1,4', '5', 'Sedang', 'Kolom Kunci TKP berisi skor tiap opsi A..E (1–5).'],
-  ['TIU', 'Aljabar & Pecahan', 'PG', 'Nilai dari $\\frac{1}{2} + \\frac{1}{3}$ adalah ....', '', '$\\frac{2}{5}$', '$\\frac{5}{6}$', '$\\frac{1}{6}$', '$\\frac{3}{5}$', '$\\frac{2}{3}$', 'B', '5', 'Sedang', 'Samakan penyebut: $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.'],
-  ['TIU', 'Aljabar & Pecahan', 'PG', 'Jika $x^{2} - 5x + 6 = 0$, maka nilai $x$ yang memenuhi adalah ....', '', '$x = 1$ atau $x = 6$', '$x = 2$ atau $x = 3$', '$x = -2$ atau $x = -3$', '$x = 2$ atau $x = -3$', '$x = 5$ atau $x = 6$', 'B', '5', 'Sedang', '$(x-2)(x-3)=0$ sehingga $x=2$ atau $x=3$.'],
   ['', '', '', '(tambahkan baris baru di bawah sini, ikuti pola di atas)', '', '', '', '', '', '', '', '', '', '']
 ];
 // Lembar "Petunjuk Rumus" pada template Excel: cara menulis rumus matematika agar tampil rapi di layar ujian.
@@ -2834,8 +2836,35 @@ function renderKontenSoal(soal, opts) {
 // supaya operasi paling sering (autosave dsb.) TIDAK memerlukan retry ini
 // dalam kondisi normal karena tidak lagi berebut kunci server.
 const MAKS_PERCOBAAN_API = 3;
+let _sesiSiswaDiberitahu = false;
+function sesiSiswaBerakhir_(pesan) {
+  if (_sesiSiswaDiberitahu || !state.user || state.user.role !== 'siswa') return;
+  _sesiSiswaDiberitahu = true;
+  setTimeout(() => { toast(pesan, 'error'); try { localStorage.removeItem('cbt_user'); sessionStorage.removeItem('cbt_user'); } catch (e) {} setTimeout(() => location.reload(), 2500); }, 0);
+}
+// Password bawaan wajib diganti sebelum menu guru dipakai.
+async function wajibGantiSandi_(sandiLama) {
+  const baru = await Dialog.input({ judul: 'Ganti password bawaan', pesan: 'Password **admin123** diketahui umum. Buat password baru untuk melanjutkan.', label: 'Password baru (minimal 8 karakter)', jenisInput: 'password', validasi: v => (String(v).length < 8 || v === 'admin123') ? 'Minimal 8 karakter dan bukan admin123.' : '', teksYa: 'Simpan', teksBatal: 'Keluar' });
+  if (!baru) return false;
+  const res = await api('updateAkunGuru', { guruId: state.user.id, passwordLama: sandiLama, username: state.user.username, password: baru, nama: state.user.nama });
+  if (!res.ok) { toast(res.error, 'error'); return false; }
+  state.user = Object.assign({}, state.user, res.user, { wajibGanti: false });
+  sessionStorage.setItem('cbt_user', JSON.stringify(state.user));
+  toast('Password diganti. Ingat password baru Anda.', 'success');
+  return true;
+}
+let _sesiGuruDiberitahu = 0;
+function sesiGuruBerakhir_(pesan) {
+  if (Date.now() - _sesiGuruDiberitahu < 5000) return;
+  _sesiGuruDiberitahu = Date.now();
+  setTimeout(() => { toast(pesan, 'error'); if (state.user && state.user.role === 'guru') { state.user = null; try { localStorage.removeItem('cbt_user'); sessionStorage.removeItem('cbt_user'); } catch (e) {} setTimeout(() => location.reload(), 2500); } }, 0);
+}
 async function api(action, payload) {
   const body = Object.assign({ action }, payload || {});
+  if (state.user && state.user.role === 'guru' && state.user.token) body.tokenGuru = state.user.token;
+  if (state.user && state.user.role === 'siswa' && state.user.token) body.tokenSiswa = state.user.token;
+  if (action === 'cekToken') state.tokenUjian = body.token;
+  if (action === 'mulaiUjian' && state.tokenUjian) body.token = state.tokenUjian;
   mulaiLoading();
   try {
     if (!modeServerAktif()) {
@@ -2854,7 +2883,10 @@ async function api(action, payload) {
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(body)
         });
-        return await res.json();
+        const hasil = await res.json();
+        if (hasil && hasil.sesiGuruHabis) sesiGuruBerakhir_(hasil.error);
+        if (hasil && hasil.sesiSiswaHabis && action !== 'logout') sesiSiswaBerakhir_(hasil.error);
+        return hasil;
       } catch (err) {
         errTerakhir = err;
         if (percobaan < MAKS_PERCOBAAN_API) {
@@ -2875,7 +2907,15 @@ async function api(action, payload) {
 // kapan pun CONFIG.API_URL kosong, supaya aplikasi "siap pakai" tanpa
 // perlu deploy Google Apps Script terlebih dahulu.
 // ============================================================================
+const ulangLokal_ = (u) => { try { return JSON.parse(u.ambang_json || '{}').ulang === true; } catch (e) { return false; } };
+const latihan_ = (s) => !!s && s.latihan === 'ya';
 const LocalBackend = (function () {
+  function ringkasLatihanLokal_(s) {
+    const skd = skdParse_(s.skor_json) || {};
+    return { sesiId: s.id, waktu: s.selesai || s.mulai, total: skd.total != null ? skd.total : (Number(s.nilai) || 0),
+      twk: skd.twk != null ? skd.twk : null, tiu: skd.tiu != null ? skd.tiu : null, tkp: skd.tkp != null ? skd.tkp : null,
+      lulus: !!skd.lulus, pelanggaran: Number(s.pelanggaran) || 0 };
+  }
   const DB_KEY = 'cbt_local_db_v1';
   let db = null;
 
@@ -2896,6 +2936,8 @@ const LocalBackend = (function () {
     db.sesi = db.sesi || [];
     db.log = db.log || [];
     db.buktiOrek = db.buktiOrek || [];
+    db.materi = db.materi || [];
+    db.foto = db.foto || {};
     db.config = db.config || {};
     if (db.guru.length === 0) {
       db.guru.push({ id: 'G001', username: 'admin', password: 'admin123', nama: 'Administrator', tema_json: JSON.stringify(defaultTemaLocal()) });
@@ -2979,8 +3021,8 @@ var SKD_PRESET = {
   umum: { nama: 'Formasi Umum', twk: 65, tiu: 80, tkp: 166, total: 311 },
   disabilitas: { nama: 'Penyandang Disabilitas / Putra-Putri Papua', twk: 0, tiu: 60, tkp: 0, total: 286 },
   cumlaude: { nama: 'Lulusan Terbaik (Cumlaude) / Diaspora', twk: 0, tiu: 85, tkp: 0, total: 311 },
-  dokter: { nama: 'Formasi Dokter', twk: 0, tiu: 80, tkp: 0, total: 311 },
-  abk: { nama: 'ABK / Rescuer / Pengamat Gunung Api', twk: 0, tiu: 70, tkp: 0, total: 286 }
+  dokter: { nama: 'Formasi Dokter (aturan lama, cek dulu)', twk: 0, tiu: 80, tkp: 0, total: 311 },
+  abk: { nama: 'ABK / Rescuer / Pengamat Gunung Api (aturan lama, cek dulu)', twk: 0, tiu: 70, tkp: 0, total: 286 }
 };
 function skdSubtes_(soal) {
   var sub = String((soal && soal.subtes) || '').trim().toUpperCase();
@@ -3043,7 +3085,7 @@ function skdRingkas_(rows, ambang) {
 
   function riwayatSiswaLokal_(D, siswaId) {
     const out = [];
-    D.sesi.forEach(s => { if (String(s.siswa_id) !== String(siswaId) || s.status === 'berlangsung') return; const u = D.ujian.find(x => x.id === s.ujian_id); if (u) out.push({ sesi: s, ujian: u }); });
+    D.sesi.forEach(s => { if (String(s.siswa_id) !== String(siswaId) || s.status === 'berlangsung' || latihan_(s)) return; const u = D.ujian.find(x => x.id === s.ujian_id); if (u) out.push({ sesi: s, ujian: u }); });
     out.sort((x, y) => new Date(x.sesi.selesai || x.sesi.mulai) - new Date(y.sesi.selesai || y.sesi.mulai));
     return out;
   }
@@ -3185,6 +3227,14 @@ function skdRingkas_(rows, ambang) {
     return items;
   }
 
+  function pesanPemeliharaan_(D) { return (D.config.pemeliharaan || {}).pesan || 'Aplikasi sedang dalam pemeliharaan. Coba lagi nanti.'; }
+  function buangLokal_(D, ids) {
+    const pindah = D.siswa.filter(s => ids.includes(s.id));
+    D.sampah = (D.sampah || []).concat(pindah); D.siswa = D.siswa.filter(s => !ids.includes(s.id));
+    return pindah.length;
+  }
+  function menitKumpulLokal_(D) { const m = D.config ? D.config.kumpulOtomatisMenit : undefined; return m === undefined ? 10 : Number(m) || 0; }
+
   function hitungDanSelesaikanSesi(D, sesi, jawaban, statusAkhir) {
     const hasil = hitungNilaiDariJawaban_(D, sesi, jawaban);
     sesi.status = statusAkhir;
@@ -3208,6 +3258,7 @@ function skdRingkas_(rows, ambang) {
       const aktif = kelasAktifUjian_(ujian); if (aktif === null) return { ok: true };
       const sw = DB.siswa.find(x => x.id === siswaId); const kelas = sw ? String(sw.kelas || '') : '';
       if (aktif.indexOf(normKelas_(kelas)) >= 0) return { ok: true };
+      if ((ujian.izin_siswa || []).includes(siswaId)) return { ok: true };
       return { ok: false, error: 'Token ujian ini belum diaktifkan untuk kelas ' + (kelas.trim() || 'Anda') + '. Tunggu jadwal dari guru/pengawas.' };
     }
   function infoBlokirLokal(s) {
@@ -3216,6 +3267,8 @@ function skdRingkas_(rows, ambang) {
   function pesanBlokirLokal(b) {
     return 'Akun Anda sedang diblokir oleh guru, jadi belum bisa mengikuti ujian.' + (b.alasan ? ' Alasan: ' + b.alasan + '.' : '') + ' Hubungi guru untuk membuka blokir.';
   }
+
+  function waktuLokalMenit_() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16).replace('T', ' '); }
 
   async function route(action, data) {
     const D = muat();
@@ -3233,6 +3286,8 @@ function skdRingkas_(rows, ambang) {
         if (role === 'siswa') {
           const siswa = D.siswa.find(s => String(s.username).trim().toLowerCase() === username.toLowerCase() && String(s.password).trim() === password.trim());
           if (!siswa) return { ok: false, error: 'Username atau password siswa salah.' };
+          if (siswa.nonaktif) return { ok: false, error: 'Akun Anda dinonaktifkan sementara. Hubungi guru.' };
+          if ((D.config.pemeliharaan || {}).aktif) return { ok: false, error: pesanPemeliharaan_(D) };
           const lockAktif = D.config.deviceLockAktif !== false; // default Aktif (perilaku lama) kecuali sudah pernah dimatikan
           const now = new Date();
           const lastPing = siswa.last_ping ? new Date(siswa.last_ping) : null;
@@ -3266,6 +3321,57 @@ function skdRingkas_(rows, ambang) {
         }
         return { ok: true, blokir: blokirPing };
       }
+      // --- Materi belajar & foto profil (Mode Lokal) ---
+      case 'getMateri': {
+        const n = waktuLokalMenit_();
+        return { ok: true, data: D.materi.map(m => Object.assign({}, m, { url: m.url, tayang: m.status === 'terbit' || (m.status === 'jadwal' && m.jadwal && m.jadwal <= n) })).reverse() };
+      }
+      case 'getMateriSiswa': {
+        const n = waktuLokalMenit_(), s = D.siswa.find(x => String(x.id) === String(data.siswaId)) || {};
+        const norm = v => String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' ');
+        return { ok: true, data: D.materi.filter(m => (m.status === 'terbit' || (m.status === 'jadwal' && m.jadwal && m.jadwal <= n)) && (!m.kelas.length || m.kelas.map(norm).includes(norm(s.kelas)))).reverse() };
+      }
+      case 'simpanMateri': {
+        const judul = String(data.judul || '').trim().slice(0, 150);
+        if (!judul) return { ok: false, error: 'Judul materi wajib diisi.' };
+        const status = ['terbit', 'sembunyi', 'jadwal'].includes(data.status) ? data.status : 'terbit';
+        const jadwal = String(data.jadwal || '').replace('T', ' ').slice(0, 16);
+        if (status === 'jadwal' && !jadwal) return { ok: false, error: 'Isi tanggal dan jam terbit.' };
+        const isi = { judul, deskripsi: String(data.deskripsi || '').trim().slice(0, 1000), subtes: ['TWK', 'TIU', 'TKP'].includes(data.subtes) ? data.subtes : 'Umum',
+          kelas: String(data.kelas || '').split(',').map(k => k.trim()).filter(Boolean), status, jadwal: status === 'jadwal' ? jadwal : '' };
+        const url = String(data.url || '').trim(), linkSah = /^https?:\/\/[^\s"'<>]+$/i.test(url);
+        const lama = data.id ? D.materi.find(m => m.id === data.id) : null;
+        if (data.id) {
+          if (!lama) return { ok: false, error: 'Materi tidak ditemukan.' };
+          if (lama.tipe === 'link') { if (!linkSah) return { ok: false, error: 'Link harus diawali http:// atau https://' }; isi.url = url; }
+          Object.assign(lama, isi); simpan(); return { ok: true, id: lama.id };
+        }
+        Object.assign(isi, { id: genId('M'), dibuat: new Date().toISOString(), tipe: data.tipe === 'file' ? 'file' : 'link' });
+        if (isi.tipe === 'file') {
+          const nama = String(data.namaFile || ''), ext = (nama.split('.').pop() || '').toLowerCase();
+          const jenis = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/octet-stream', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/octet-stream', xls: 'application/vnd.ms-excel', xlsx: 'application/octet-stream', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', txt: 'text/plain', mp3: 'audio/mpeg', mp4: 'video/mp4' };
+          if (!Object.prototype.hasOwnProperty.call(jenis, ext)) return { ok: false, error: 'Jenis file tidak didukung.' };
+          const b64 = String(data.base64 || ''), bytes = Math.floor(b64.length * 3 / 4);
+          if (!bytes || bytes > 1.5 * 1024 * 1024) return { ok: false, error: 'Mode Lokal hanya menampung file sampai 1,5 MB. Pakai link, atau gunakan mode Server.' };
+          Object.assign(isi, { namaFile: nama, bytes, url: 'data:' + jenis[ext] + ';base64,' + b64 });
+        } else {
+          if (!linkSah) return { ok: false, error: 'Link harus diawali http:// atau https://' };
+          isi.url = url;
+        }
+        D.materi.push(isi);
+        if (!tulisSekarang()) { D.materi.pop(); return { ok: false, error: 'Penyimpanan perangkat penuh, materi tidak tersimpan.' }; }
+        return { ok: true, id: isi.id };
+      }
+      case 'hapusMateri': { D.materi = D.materi.filter(m => m.id !== data.id); simpan(); return { ok: true }; }
+      case 'getFotoProfil': return { ok: true, thumb: D.foto[data.siswaId] || '' };
+      case 'simpanFotoProfil': {
+        const t = String(data.thumb || '');
+        if (t.length > 45000 || !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+\/]+={0,2}$/.test(t)) return { ok: false, error: 'Foto tidak sah. Pilih file gambar lain.' };
+        D.foto[data.siswaId] = t; simpan(); return { ok: true, thumb: t };
+      }
+      case 'hapusFotoProfil':
+      case 'hapusFotoProfilGuru': { delete D.foto[data.siswaId]; simpan(); return { ok: true }; }
+      case 'getDaftarFoto': return { ok: true, data: D.siswa.filter(s => D.foto[s.id]).map(s => ({ siswaId: s.id, nama: s.nama, kelas: s.kelas, thumb: D.foto[s.id] })) };
       case 'getPengaturanTokenSiswa': return { ok: true, aktif: D.config.tampilTokenSiswa !== false };
       case 'simpanPengaturanTokenSiswa': {
         D.config.tampilTokenSiswa = data.aktif === true || String(data.aktif).toLowerCase() === 'true';
@@ -3368,7 +3474,7 @@ function skdRingkas_(rows, ambang) {
         if (!ujian) return { ok: false, error: 'Ujian tidak ditemukan.' };
         const siswaMap = {}; D.siswa.forEach(x => { siswaMap[x.id] = x; });
         const terbaik = {};
-        D.sesi.filter(x => x.ujian_id === data.ujianId && x.status !== 'berlangsung').forEach(x => {
+        D.sesi.filter(x => x.ujian_id === data.ujianId && x.status !== 'berlangsung' && !latihan_(x)).forEach(x => {
           const skd = skdParse_(x.skor_json);
           const total = (skd && skd.total != null) ? Number(skd.total) : (Number(x.nilai) || 0);
           const a = new Date(x.mulai).getTime(), b = new Date(x.selesai).getTime();
@@ -3387,8 +3493,99 @@ function skdRingkas_(rows, ambang) {
         if (sebagaiSiswa) { const m = daftar.find(e => String(e.siswaId) === String(data.siswaId)); if (m) saya = { peringkat: m.peringkat, total: m.total, twk: m.twk, tiu: m.tiu, tkp: m.tkp, lulus: m.lulus, durasi: m.durasi }; }
         const limit = Math.max(0, Number(data.limit) || 0);
         let entri = limit ? daftar.slice(0, limit) : daftar;
-        entri = entri.map(e => sebagaiSiswa ? { peringkat: e.peringkat, nama: e.nama, kelas: e.kelas, twk: e.twk, tiu: e.tiu, tkp: e.tkp, total: e.total, lulus: e.lulus, durasi: e.durasi, saya: String(e.siswaId) === String(data.siswaId) } : e);
+        entri = entri.map(e => sebagaiSiswa ? { foto: D.foto[e.siswaId] || '', peringkat: e.peringkat, nama: e.nama, kelas: e.kelas, twk: e.twk, tiu: e.tiu, tkp: e.tkp, total: e.total, lulus: e.lulus, durasi: e.durasi, saya: String(e.siswaId) === String(data.siswaId) } : e);
         return { ok: true, data: { judul: ujian.judul, total: daftar.length, entri, saya, kelasList } };
+      }
+      case 'unduhCadangan': {
+        const salin = JSON.parse(JSON.stringify(D)); delete salin.guru;
+        return { ok: true, cadangan: { aplikasi: 'cbt-skd', mode: 'lokal', dibuat: new Date().toISOString(), data: salin } };
+      }
+      case 'pulihkanCadangan': {
+        let c = null; try { c = JSON.parse(data.cadangan); } catch (e) { c = null; }
+        const d = c && c.data;
+        if (!c || c.mode !== 'lokal' || !d || !['siswa', 'bankSoal', 'ujian', 'sesi'].every(k => Array.isArray(d[k]))) return { ok: false, error: 'Berkas bukan cadangan Mode Lokal yang lengkap.' };
+        Object.keys(D).forEach(k => { if (k !== 'guru') delete D[k]; });
+        Object.assign(D, d, { guru: D.guru });
+        ['log', 'buktiOrek', 'materi'].forEach(k => { D[k] = D[k] || []; }); D.foto = D.foto || {}; D.config = D.config || {};
+        simpan(); tulisSekarang(); return { ok: true };
+      }
+      case 'getPerkembangan': {
+        const U = {}; D.ujian.forEach(u => U[u.id] = u);
+        return { ok: true, data: D.siswa.map(x => ({ id: x.id, nama: x.nama || '', kelas: x.kelas || '',
+          riwayat: D.sesi.filter(s => s.siswa_id === x.id && s.status !== 'berlangsung' && U[s.ujian_id]).map(s => {
+            const k = skdParse_(s.skor_json) || {}, am = skdAmbang_(U[s.ujian_id]);
+            return { waktu: s.selesai || s.mulai, judul: U[s.ujian_id].judul, latihan: latihan_(s), twk: k.twk ?? null, tiu: k.tiu ?? null, tkp: k.tkp ?? null,
+              total: Number(k.total != null ? k.total : s.nilai) || 0, batas: am && am.total ? Number(am.total) : 0, lulus: String(s.lulus) === 'true' };
+          }).sort((p, q) => new Date(p.waktu) - new Date(q.waktu)) })) };
+      }
+      case 'getKelola': {
+        const ring = s => ({ id: s.id, nama: s.nama || '', kelas: s.kelas || '', username: s.username });
+        const nama = {}; D.siswa.forEach(s => nama[s.id] = s.nama);
+        return { ok: true,
+          siswa: D.siswa.map(s => Object.assign(ring(s), { blokir: infoBlokirLokal(s).aktif, nonaktif: !!s.nonaktif, pernahIkut: D.sesi.some(x => x.siswa_id === s.id) })),
+          sampah: (D.sampah || []).map(ring),
+          ujian: D.ujian.map(u => ({ id: u.id, judul: u.judul, izin: u.izin_siswa || [], semuaKelas: kelasAktifUjian_(u) === null })),
+          jejak: D.materi.map(m => ({ judul: m.judul, nama: (D.jejak || []).filter(j => j.materi_id === m.id && nama[j.siswa_id]).map(j => nama[j.siswa_id]) })),
+          pemeliharaan: { aktif: !!(D.config.pemeliharaan || {}).aktif, pesan: pesanPemeliharaan_(D) }, sertifikat: D.config.sertifikat || {} };
+      }
+      case 'sampahSiswa': {
+        const ids = JSON.parse(data.ids || '[]'); let jumlah = 0, dilewati = 0;
+        if (data.aksi === 'buang') jumlah = buangLokal_(D, ids);
+        else D.sampah = (D.sampah || []).filter(s => {
+          if (!ids.includes(s.id)) return true;
+          if (data.aksi === 'pulihkan') {
+            if (D.siswa.some(x => String(x.username).toLowerCase() === String(s.username).toLowerCase())) { dilewati++; return true; }
+            D.siswa.push(s);
+          }
+          jumlah++; return false;
+        });
+        simpan(); return { ok: true, jumlah, dilewati };
+      }
+      case 'setNonaktif': {
+        const ids = JSON.parse(data.ids || '[]'); D.siswa.forEach(s => { if (ids.includes(s.id)) s.nonaktif = String(data.nonaktif) === 'true'; });
+        simpan(); return { ok: true, jumlah: ids.length };
+      }
+      case 'ubahKelas': {
+        const n = v => String(v || '').trim().toLowerCase(), ke = String(data.ke || '').trim(); let jumlah = 0;
+        if (!data.dari || !ke) return { ok: false, error: 'Nama kelas tidak boleh kosong.' };
+        D.siswa.forEach(s => { if (n(s.kelas) === n(data.dari)) { s.kelas = ke; if (String(data.nonaktif) === 'true') s.nonaktif = true; jumlah++; } });
+        const ganti = k => (n(k) === n(data.dari) ? ke : k);
+        D.ujian.forEach(u => { if (u.token_kelas) { try { u.token_kelas = JSON.stringify(JSON.parse(u.token_kelas).map(ganti)); } catch (e) { /* abaikan */ } } });
+        D.materi.concat(D.pengumuman || []).forEach(m => { if (Array.isArray(m.kelas)) m.kelas = m.kelas.map(ganti); });
+        simpan(); return { ok: true, jumlah };
+      }
+      case 'simpanIzinSiswa': {
+        const u = D.ujian.find(x => x.id === data.ujianId); if (!u) return { ok: false, error: 'Ujian tidak ditemukan.' };
+        u.izin_siswa = JSON.parse(data.ids || '[]'); simpan(); return { ok: true };
+      }
+      case 'simpanPemeliharaan': D.config.pemeliharaan = { aktif: String(data.aktif) === 'true', pesan: String(data.pesan || '') }; simpan(); return { ok: true };
+      case 'simpanSertifikat': D.config.sertifikat = { nama: data.nama, jabatan: data.jabatan, kota: data.kota }; simpan(); return { ok: true };
+      case 'getPengaturanSertifikat': return Object.assign({ ok: true }, D.config.sertifikat || {});
+      case 'catatMateri': {
+        D.jejak = D.jejak || [];
+        if (!D.jejak.some(j => j.materi_id === data.materiId && j.siswa_id === data.siswaId)) { D.jejak.push({ materi_id: data.materiId, siswa_id: data.siswaId }); simpan(); }
+        return { ok: true };
+      }
+      case 'getKumpulOtomatis': return { ok: true, menit: menitKumpulLokal_(D) };
+      case 'simpanKumpulOtomatis': {
+        const m = Number(data.menit);
+        if (!Number.isInteger(m) || (m !== 0 && (m < 5 || m > 240))) return { ok: false, error: 'Isi 0 (mati) atau 5 sampai 240 menit.' };
+        D.config = D.config || {}; D.config.kumpulOtomatisMenit = m; simpan();
+        return { ok: true, menit: m };
+      }
+      case 'kumpulkanDitinggalSekarang': {
+        const jeda = menitKumpulLokal_(D); if (!jeda) return { ok: false, error: 'Kumpul otomatis sedang dimatikan.' };
+        let jumlah = 0;
+        D.sesi.filter(s => s.status === 'berlangsung').forEach(s => {
+          const u = D.ujian.find(x => x.id === s.ujian_id); const durasi = u ? (Number(u.durasi_menit) || 0) * 60000 : 0;
+          if (!durasi) return;
+          const batas = new Date(s.mulai).getTime() + durasi + (Number(s.tambahan_detik) || 0) * 1000;
+          if (Date.now() < batas + jeda * 60000) return;
+          hitungDanSelesaikanSesi(D, s, JSON.parse(s.jawaban_json || '{}'), 'selesai');
+          s.selesai = new Date(batas).toISOString(); jumlah++;
+        });
+        if (jumlah) simpan();
+        return { ok: true, jumlah };
       }
       case 'getBankSoal': {
         let list = clone(D.bankSoal);
@@ -3436,7 +3633,7 @@ function skdRingkas_(rows, ambang) {
         return { ok: true, data: list };
       }
       case 'getRekapNilai': {
-        const sesiList = D.sesi.filter(s => s.ujian_id === data.ujianId && s.status !== 'berlangsung');
+        const sesiList = D.sesi.filter(s => s.ujian_id === data.ujianId && s.status !== 'berlangsung' && !latihan_(s));
         const siswaMap = {}; D.siswa.forEach(s => siswaMap[s.id] = s);
         const rekap = sesiList.map(s => {
           const siswa = siswaMap[s.siswa_id] || {};
@@ -3473,7 +3670,7 @@ function skdRingkas_(rows, ambang) {
         const soalIds = String(ujian.soal_ids || '').split(',').filter(Boolean);
         const soalMap = {}; D.bankSoal.forEach(s => soalMap[s.id] = s);
         const siswaMap = {}; D.siswa.forEach(s => siswaMap[s.id] = s);
-        const sesiList = D.sesi.filter(s => s.ujian_id === data.ujianId && s.status !== 'berlangsung');
+        const sesiList = D.sesi.filter(s => s.ujian_id === data.ujianId && s.status !== 'berlangsung' && (data.sumber === 'latihan') === latihan_(s));
         const totalPeserta = sesiList.length;
 
         const agregat = {};
@@ -3525,6 +3722,10 @@ function skdRingkas_(rows, ambang) {
         return { ok: true, totalPeserta, soal: analisisSoal, siswa: jawabanSiswa };
       }
       case 'getLogPelanggaran': {
+        if (data.sesiId) {
+          const daftar = D.log.filter(l => String(l.sesi_id) === String(data.sesiId)).sort((a, b) => new Date(a.waktu) - new Date(b.waktu));
+          return { ok: true, data: daftar.map(l => ({ waktu: l.waktu, jenis: l.jenis, detail: l.detail || '' })) };
+        }
         let logs = clone(D.log);
         if (data.ujianId) logs = logs.filter(l => l.ujian_id === data.ujianId);
         return { ok: true, data: logs };
@@ -3551,7 +3752,7 @@ function skdRingkas_(rows, ambang) {
         const siswaMap = {}; D.siswa.forEach(s => siswaMap[s.id] = s);
         const durasiMs = (Number(ujian.durasi_menit) || 0) * 60000;
         const now = new Date();
-        const hasil = D.sesi.filter(s => s.ujian_id === data.ujianId).map(s => {
+        const hasil = D.sesi.filter(s => s.ujian_id === data.ujianId && !latihan_(s)).map(s => {
           const siswa = siswaMap[s.siswa_id] || {};
           let urutan = {}; try { urutan = JSON.parse(s.urutan_json || '{}'); } catch (e) {}
           const totalSoal = (urutan.order || []).length;
@@ -3635,6 +3836,7 @@ function skdRingkas_(rows, ambang) {
         s.blokir = aktif ? 'ya' : '';
         s.blokir_alasan = aktif ? String(data.alasan || '').trim().slice(0, 200) : '';
         s.blokir_sejak = aktif ? new Date().toISOString() : '';
+        if (String(data.hentikan) === 'true' && String(data.aktif) === 'true') D.sesi.filter(x => x.siswa_id === data.siswaId && x.status === 'berlangsung').forEach(x => hitungDanSelesaikanSesi(D, x, JSON.parse(x.jawaban_json || '{}'), 'diblokir'));
         simpan();
         return { ok: true, aktif };
       }
@@ -3647,7 +3849,7 @@ function skdRingkas_(rows, ambang) {
         return { ok: true };
       }
       case 'hapusSiswa': {
-        D.siswa = D.siswa.filter(s => s.id !== data.id);
+        buangLokal_(D, [data.id]);
         simpan();
         return { ok: true };
       }
@@ -3655,7 +3857,7 @@ function skdRingkas_(rows, ambang) {
         const kelas = String(data.kelas || '');
         if (!kelas) return { ok: false, error: 'Nama kelas tidak boleh kosong.' };
         const sebelum = D.siswa.length;
-        D.siswa = D.siswa.filter(s => s.kelas !== kelas);
+        buangLokal_(D, D.siswa.filter(s => s.kelas === kelas).map(s => s.id));
         simpan();
         return { ok: true, count: sebelum - D.siswa.length };
       }
@@ -3752,17 +3954,24 @@ function skdRingkas_(rows, ambang) {
         if (sBlokirMulai && infoBlokirLokal(sBlokirMulai).aktif) return { ok: false, error: pesanBlokirLokal(infoBlokirLokal(sBlokirMulai)) };
         const ujian = D.ujian.find(u => u.id === data.ujianId);
         if (!ujian) return { ok: false, error: 'Ujian tidak ditemukan.' };
-        let existing = D.sesi.find(s => s.ujian_id === data.ujianId && s.siswa_id === data.siswaId);
+        const milik = D.sesi.filter(s => s.ujian_id === data.ujianId && s.siswa_id === data.siswaId);
+        const akhir = milik[milik.length - 1];
+        let existing = akhir && akhir.status !== 'selesai' ? akhir : milik.filter(s => !latihan_(s)).pop();
+        const mulaiAcak = Date.now(); let ulangan = false;
+        if (existing && existing.status === 'selesai' && !latihan_(existing) && ulangLokal_(ujian) &&
+          !(modeBuktiLokal(ujian) === 'wajib' && !(D.buktiOrek || []).some(b => b.sesi_id === existing.id))) { existing = null; ulangan = true; }
         if (existing && existing.status === 'selesai') {
           // Pemulihan: bukti WAJIB tapi belum ada foto sama sekali -> arahkan ke halaman unggah
-          const perluBuktiL = modeBuktiLokal(ujian) === 'wajib' && !(D.buktiOrek || []).some(b => b.sesi_id === existing.id);
+          const perluBuktiL = !latihan_(existing) && modeBuktiLokal(ujian) === 'wajib' && !(D.buktiOrek || []).some(b => b.sesi_id === existing.id);
           if (perluBuktiL) {
             return { ok: true, perluBukti: perluBuktiL, sesiId: existing.id, nilai: existing.nilai, lulus: existing.lulus, buktiOrek: perluBuktiL ? 'wajib' : '', judul: ujian.judul };
           }
           return { ok: false, error: 'Anda sudah menyelesaikan ujian ini.' };
         }
+        if (sBlokirMulai && sBlokirMulai.nonaktif) return { ok: false, error: 'Akun Anda dinonaktifkan sementara. Hubungi guru.' };
+        if ((D.config.pemeliharaan || {}).aktif && !(existing && existing.status === 'berlangsung')) return { ok: false, error: pesanPemeliharaan_(D) };
         if (existing && existing.status === 'diblokir') return { ok: false, error: 'Sesi ujian Anda telah diblokir karena pelanggaran. Hubungi guru.' };
-        if (!existing) { const izK = izinKelasLokal_(ujian, data.siswaId, D); if (!izK.ok) return { ok: false, error: izK.error }; }
+        if (!existing && !ulangan) { const izK = izinKelasLokal_(ujian, data.siswaId, D); if (!izK.ok) return { ok: false, error: izK.error }; }
 
         const soalIds = String(ujian.soal_ids || '').split(',').filter(Boolean);
         const soalMap = {}; D.bankSoal.forEach(s => soalMap[s.id] = s);
@@ -3780,21 +3989,21 @@ function skdRingkas_(rows, ambang) {
           const kel = { TWK: [], TIU: [], TKP: [], LAIN: [] };
           order.forEach(sid => { const st = soalMap[sid] ? skdSubtes_(soalMap[sid]) : ''; (kel[st] || kel.LAIN).push(sid); });
           order = [];
-          ['TWK', 'TIU', 'TKP', 'LAIN'].forEach(k => { order = order.concat(acakSoal ? shuffleSeeded(kel[k], data.siswaId + data.ujianId + k) : kel[k]); });
+          ['TWK', 'TIU', 'TKP', 'LAIN'].forEach(k => { order = order.concat(acakSoal ? shuffleSeeded(kel[k], data.siswaId + data.ujianId + k + (ulangan ? mulaiAcak : '')) : kel[k]); });
           const opsiAcakMap = {};
           order.forEach(sid => {
             const soal = soalMap[sid];
             if (soal && (soal.tipe === 'pilihan_ganda' || soal.tipe === 'checkbox' || soal.tipe === 'benar_salah' || soal.tipe === 'tkp')) {
               const opsi = JSON.parse(soal.opsi_json || '[]');
               let idxArr = opsi.map((_, i) => i);
-              if (String(ujian.acak_opsi) === 'true' || ujian.acak_opsi === true) idxArr = shuffleSeeded(idxArr, data.siswaId + data.ujianId + sid);
+              if (String(ujian.acak_opsi) === 'true' || ujian.acak_opsi === true) idxArr = shuffleSeeded(idxArr, data.siswaId + data.ujianId + sid + (ulangan ? mulaiAcak : ''));
               opsiAcakMap[sid] = idxArr;
             }
           });
           urutan = { order, opsiAcak: opsiAcakMap };
           jawaban = {}; ragu = [];
           const mulai = new Date().toISOString();
-          sesiObj = { id: genId('SES'), ujian_id: data.ujianId, siswa_id: data.siswaId, device_id: data.deviceId, mulai, selesai: '', status: 'berlangsung', pelanggaran: 0, urutan_json: JSON.stringify(urutan), jawaban_json: '{}', ragu_json: '[]', nilai: '', lulus: '', last_ping: mulai };
+          sesiObj = { latihan: ulangan ? 'ya' : '', id: genId('SES'), ujian_id: data.ujianId, siswa_id: data.siswaId, device_id: data.deviceId, mulai, selesai: '', status: 'berlangsung', pelanggaran: 0, urutan_json: JSON.stringify(urutan), jawaban_json: '{}', ragu_json: '[]', nilai: '', lulus: '', last_ping: mulai };
           D.sesi.push(sesiObj);
         }
         simpan();
@@ -3821,7 +4030,8 @@ function skdRingkas_(rows, ambang) {
         return {
           ok: true, sesiId: sesiObj.id, soal: soalUntukSiswa, jawabanTersimpan: jawaban, raguTersimpan: ragu,
           sisaDetik: Math.max(Math.floor(sisaMs / 1000), 0),
-          maxPelanggaran: Number(ujian.max_pelanggaran) || 999,
+          latihan: ulangan || latihan_(existing),
+          maxPelanggaran: (ulangan || latihan_(existing)) ? 999 : (Number(ujian.max_pelanggaran) || 999),
           pelanggaranSaatIni: existing ? Number(existing.pelanggaran) || 0 : 0
         };
       }
@@ -3842,7 +4052,7 @@ function skdRingkas_(rows, ambang) {
         const ujian = D.ujian.find(u => u.id === sesi.ujian_id);
         const maxPelanggaran = ujian ? Number(ujian.max_pelanggaran) || 999 : 999;
         simpan();
-        if (sesi.pelanggaran >= maxPelanggaran) {
+        if (sesi.pelanggaran >= maxPelanggaran && !latihan_(sesi)) {
           const jawaban = JSON.parse(data.jawaban || sesi.jawaban_json || '{}');
           const hasil = hitungDanSelesaikanSesi(D, sesi, jawaban, 'diblokir');
           return { ok: true, blokir: true, pelanggaran: sesi.pelanggaran, nilai: hasil.nilai, lulus: hasil.lulus };
@@ -3857,14 +4067,10 @@ function skdRingkas_(rows, ambang) {
         }
         return { ok: true };
       }
-      case 'getLogPelanggaran': {
-        const daftar = D.log.filter(l => String(l.sesi_id) === String(data.sesiId)).sort((a, b) => new Date(a.waktu) - new Date(b.waktu));
-        return { ok: true, data: daftar.map(l => ({ waktu: l.waktu, jenis: l.jenis, detail: l.detail || '' })) };
-      }
       case 'submitUjian': {
         const sesi = D.sesi.find(s => s.id === data.sesiId);
         if (!sesi) return { ok: false, error: 'Sesi tidak ditemukan.' };
-        const modeBuktiSub = modeBuktiLokal(D.ujian.find(u => u.id === sesi.ujian_id));
+        const modeBuktiSub = latihan_(sesi) ? '' : (modeBuktiLokal(D.ujian.find(u => u.id === sesi.ujian_id)));
         if (sesi.status === 'selesai') return { ok: true, nilai: sesi.nilai, lulus: sesi.lulus, sudahSelesai: true, buktiOrek: modeBuktiSub };
         const jawaban = JSON.parse(data.jawaban || '{}');
         const hasil = hitungDanSelesaikanSesi(D, sesi, jawaban, 'selesai');
@@ -3890,27 +4096,49 @@ function skdRingkas_(rows, ambang) {
         const now = new Date(); const soalMap = {}; D.bankSoal.forEach(s => soalMap[s.id] = s);
         const list = [];
         D.ujian.forEach(u => {
-          if (u.status !== 'aktif') return;
-          if (u.mulai && now < new Date(u.mulai)) return;
           const batas = u.selesai ? new Date(new Date(u.selesai).getTime() + (Number(u.toleransi_menit) || 0) * 60000) : null;
-          if (batas && now > batas) return;
-          const sesi = D.sesi.find(b => b.ujian_id === u.id && String(b.siswa_id) === String(data.siswaId));
+          const terbuka = u.status === 'aktif' && !(u.mulai && now < new Date(u.mulai)) && !(batas && now > batas);
+          if (!terbuka && !ulangLokal_(u)) return;
+          const semuaSesi = D.sesi.filter(b => b.ujian_id === u.id && String(b.siswa_id) === String(data.siswaId));
+          const sesi = semuaSesi.filter(b => !latihan_(b)).pop();
+          const latihan = semuaSesi.filter(latihan_);
+          const selesaiResmi = !!sesi && sesi.status !== 'berlangsung';
+          if (!terbuka && !(ulangLokal_(u) && selesaiResmi)) return;
           if (!sesi && !izinKelasLokal_(u, data.siswaId, D).ok) return;
           const kom = { twk: 0, tiu: 0, tkp: 0, lain: 0 };
           String(u.soal_ids || '').split(',').filter(Boolean).forEach(sid => { const st = soalMap[sid] ? skdSubtes_(soalMap[sid]).toLowerCase() : ''; if (kom[st] !== undefined) kom[st]++; else kom.lain++; });
           list.push({ id: u.id, judul: u.judul, deskripsi: u.deskripsi || '', durasi: Number(u.durasi_menit) || 0, mulai: u.mulai || '', selesai: u.selesai || '',
             komposisi: kom, totalSoal: kom.twk + kom.tiu + kom.tkp + kom.lain, ambang: skdAmbang_(u),
-            status: sesi ? (sesi.status === 'berlangsung' ? 'berlangsung' : 'selesai') : 'belum', sesiId: sesi ? sesi.id : '' });
+            status: sesi ? (sesi.status === 'berlangsung' ? 'berlangsung' : 'selesai') : 'belum', sesiId: sesi ? sesi.id : '', bolehUlang: ulangLokal_(u) && !!sesi && sesi.status === 'selesai', latihanBerjalan: latihan.some(b => b.status === 'berlangsung'),
+            latihan: latihan.filter(b => b.status === 'selesai').map(ringkasLatihanLokal_) });
         });
         return { ok: true, data: list };
       }
-      case 'getRiwayatSkd': { return { ok: true, data: riwayatSiswaLokal_(D, data.siswaId).map(ringkasRiwayatLokal_) }; }
+      case 'getRekapLatihan': {
+        const hasil = [];
+        D.sesi.filter(s => latihan_(s) && s.status === 'selesai').forEach(s => {
+          const u = D.ujian.find(x => x.id === s.ujian_id), sw = D.siswa.find(x => x.id === s.siswa_id);
+          if (u && sw) hasil.push(Object.assign(ringkasLatihanLokal_(s), { siswaId: s.siswa_id, nama: sw.nama, kelas: sw.kelas || '-', ujianId: u.id, judul: u.judul }));
+        });
+        return { ok: true, data: hasil };
+      }
+      case 'getRiwayatSkd': {
+        const riwayat = riwayatSiswaLokal_(D, data.siswaId).map(ringkasRiwayatLokal_);
+        const kelasMap = {}; D.siswa.forEach(x => { kelasMap[x.id] = String(x.kelas || '').trim().toLowerCase(); });
+        riwayat.forEach(r => {
+          const best = {};
+          D.sesi.filter(s => s.ujian_id === r.ujianId && s.status !== 'berlangsung' && !latihan_(s) && kelasMap[s.siswa_id] === kelasMap[data.siswaId])
+            .forEach(s => { const n = Number(s.nilai) || 0; if (best[s.siswa_id] === undefined || n > best[s.siswa_id]) best[s.siswa_id] = n; });
+          const v = Object.values(best); r.rataKelas = v.length > 1 ? Math.round(v.reduce((x, y) => x + y, 0) / v.length * 10) / 10 : null;
+        });
+        return { ok: true, data: riwayat };
+      }
       case 'getTrenSkd': {
         const hasil = [];
         D.ujian.forEach(u => {
           if (data.guruId && u.guru_id && String(u.guru_id) !== String(data.guruId)) return;
           let n = 0; const a = { twk: 0, tiu: 0, tkp: 0, total: 0 }; let waktu = '';
-          D.sesi.filter(s => s.ujian_id === u.id && s.status !== 'berlangsung').forEach(s => {
+          D.sesi.filter(s => s.ujian_id === u.id && s.status !== 'berlangsung' && !latihan_(s)).forEach(s => {
             const sw = D.siswa.find(x => x.id === s.siswa_id) || {};
             if (data.kelas && String(sw.kelas || '') !== String(data.kelas)) return;
             const skd = skdParse_(s.skor_json); if (!skd) return;
@@ -3966,8 +4194,8 @@ const SKD_PRESET = {
   umum: { nama: 'Formasi Umum', twk: 65, tiu: 80, tkp: 166, total: 311 },
   disabilitas: { nama: 'Penyandang Disabilitas / Putra-Putri Papua', twk: 0, tiu: 60, tkp: 0, total: 286 },
   cumlaude: { nama: 'Lulusan Terbaik (Cumlaude) / Diaspora', twk: 0, tiu: 85, tkp: 0, total: 311 },
-  dokter: { nama: 'Formasi Dokter', twk: 0, tiu: 80, tkp: 0, total: 311 },
-  abk: { nama: 'ABK / Rescuer / Pengamat Gunung Api', twk: 0, tiu: 70, tkp: 0, total: 286 }
+  dokter: { nama: 'Formasi Dokter (aturan lama, cek dulu)', twk: 0, tiu: 80, tkp: 0, total: 311 },
+  abk: { nama: 'ABK / Rescuer / Pengamat Gunung Api (aturan lama, cek dulu)', twk: 0, tiu: 70, tkp: 0, total: 286 }
 };
 function skdSubtes_(soal) { // sama dengan blok SKD di LocalBackend / Code.gs
   { const sub = String((soal && soal.subtes) || '').trim().toUpperCase(); if (sub === 'TWK' || sub === 'TIU' || sub === 'TKP') return sub; } // subtes yang ditetapkan pada soal diutamakan
@@ -4043,6 +4271,11 @@ const Auth = {
       }
       state.user = res.user;
       sessionStorage.setItem('cbt_user', JSON.stringify(res.user));
+      _sesiSiswaDiberitahu = false;
+
+      if (res.user.role === 'guru' && res.user.wajibGanti && !(await wajibGantiSandi_(password))) {
+        state.user = null; sessionStorage.removeItem('cbt_user'); return;
+      }
 
       if (res.user.role === 'guru') {
         UI.tampilkan('guru-portal');
@@ -4076,6 +4309,7 @@ const Auth = {
 
   pulihkanSesiLogin() {
     let raw = sessionStorage.getItem('cbt_user');
+    if (raw && raw.indexOf('"wajibGanti":true') >= 0) { sessionStorage.removeItem('cbt_user'); raw = null; }
     if (!raw) {
       // Tab dimatikan/dimuat ulang browser (mis. saat kamera dibuka) dan sessionStorage hilang:
       // bila siswa masih punya unggahan bukti tertunda, pulihkan akunnya dari catatan tersebut.
@@ -4719,6 +4953,7 @@ const UI = {
     document.getElementById('ujian-toleransi').value = ujian ? ujian.toleransi_menit : 10;
     { let amb = null; try { amb = ujian && ujian.ambang_json ? JSON.parse(ujian.ambang_json) : null; } catch (e) { amb = null; } const p = SKD_PRESET[(amb && amb.formasi)] || SKD_PRESET.umum;
       document.getElementById('ujian-formasi').value = (amb && SKD_PRESET[amb.formasi]) ? amb.formasi : 'umum';
+      document.getElementById('ujian-ulang').checked = !!(amb && amb.ulang);
       document.getElementById('ujian-amb-twk').value = amb ? amb.twk : p.twk; document.getElementById('ujian-amb-tiu').value = amb ? amb.tiu : p.tiu;
       document.getElementById('ujian-amb-tkp').value = amb ? amb.tkp : p.tkp; document.getElementById('ujian-amb-total').value = amb ? amb.total : p.total; }
     document.getElementById('ujian-max-pelanggaran').value = ujian ? ujian.max_pelanggaran : 3;
@@ -6012,9 +6247,9 @@ const Guru = {
     const items = [
       { text: 'TEMPLATE IMPORT SOAL SKD CPNS — Simulasi CAT', heading: true },
       { text: 'Isi tabel di bawah, SATU BARIS = SATU SOAL. Jangan mengubah baris judul kolom. Hapus baris contoh sebelum mengimpor.' },
-      { text: 'Subtes (atau Kategori): TWK, TIU, atau TKP — semua soal tetap masuk ke mapel yang sedang dibuka, tidak dipecah. Topik: materi/sub-materi, mis. Pancasila, UUD 1945, Pola Bilangan, Kecukupan Data, Pelayanan Publik (dipakai untuk analisis materi yang kurang per peserta). Paket (sub-kategori / try out) dipilih saat impor.' },
-      { text: 'Tipe PG (TWK/TIU): isi Opsi A–E dan Kunci satu huruf (benar = 5 poin, salah/kosong = 0). Tipe TKP: isi Opsi A–E dan kolom Kunci dengan SKOR 1–5 tiap opsi berurutan A..E, mis. 5,4,3,2,1 (opsi paling tepat = 5). Tipe Kecukupan (soal Kecukupan Data TIU): cukup isi Pertanyaan (termasuk PERNYATAAN (1) dan (2)) dan Kunci A–E; kelima pilihan baku terisi otomatis.' },
-      { text: 'Soal bertabel (mis. Pola Bilangan): pada file Word, tempel/buat tabel langsung di dalam sel Pertanyaan, atau pakai kolom Gambar. Tabel di sel tetap terbaca. Rumus: cukup Insert > Equation (otomatis dikonversi saat impor), atau ketik LaTeX di antara tanda $ ... $, mis. $\\frac{1}{2}$ atau $x^{2}$ (rumus besar di baris sendiri: $$ ... $$). Pangkat/indeks biasa: Superscript/Subscript. Gambar boleh ditempel di kolom Gambar. Pembahasan opsional.' },
+      { text: 'Subtes (atau Kategori): TWK, TIU, atau TKP — semua soal tetap masuk ke mapel yang sedang dibuka, tidak dipecah. Topik: tulis sesuai materi kisi-kisi KepmenPANRB 674/2026 (dipakai untuk analisis materi yang kurang per peserta). TWK: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, Bahasa Indonesia. TIU: Verbal - Silogisme / Penalaran Induktif / Analitis; Numerik - Berhitung / Deret Angka / Perbandingan Kuantitatif / Soal Cerita; Figural - Serial / Analogi / Penalaran Matriks. TKP: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Teknologi Informasi dan Komunikasi, Profesionalisme, Anti Radikalisme. Paket (sub-kategori / try out) dipilih saat impor.' },
+      { text: 'Tipe PG (TWK/TIU): isi Opsi A–E dan Kunci satu huruf (benar = 5 poin, salah/kosong = 0). Tipe TKP: isi Opsi A–E dan kolom Kunci dengan SKOR 1–5 tiap opsi berurutan A..E, mis. 5,4,3,2,1 (opsi paling tepat = 5). Tipe Kecukupan (soal kecukupan data; format tambahan, bukan materi yang tercantum di kisi-kisi 674/2026): cukup isi Pertanyaan (termasuk PERNYATAAN (1) dan (2)) dan Kunci A–E; kelima pilihan baku terisi otomatis.' },
+      { text: 'Soal bertabel (mis. deret dalam tabel): pada file Word, tempel/buat tabel langsung di dalam sel Pertanyaan, atau pakai kolom Gambar. Tabel di sel tetap terbaca. Rumus: cukup Insert > Equation (otomatis dikonversi saat impor), atau ketik LaTeX di antara tanda $ ... $, mis. $\\frac{1}{2}$ atau $x^{2}$ (rumus besar di baris sendiri: $$ ... $$). Pangkat/indeks biasa: Superscript/Subscript. Gambar boleh ditempel di kolom Gambar. Pembahasan opsional.' },
       { table: { headers: SKD_TEMPLATE_HEADERS_, rows: SKD_TEMPLATE_ROWS_ } }
     ];
     unduhDocx_('Template_Import_Soal_SKD.docx', items);
@@ -6291,7 +6526,7 @@ const Guru = {
         durasi_menit: Number(document.getElementById('ujian-durasi').value),
         toleransi_menit: Number(document.getElementById('ujian-toleransi').value),
         nilai_lulus: Number(document.getElementById('ujian-amb-total').value) || 0,
-        ambang_json: JSON.stringify({ formasi: document.getElementById('ujian-formasi').value, twk: Number(document.getElementById('ujian-amb-twk').value) || 0, tiu: Number(document.getElementById('ujian-amb-tiu').value) || 0, tkp: Number(document.getElementById('ujian-amb-tkp').value) || 0, total: Number(document.getElementById('ujian-amb-total').value) || 0, target: { twk: targetSkd.TWK, tiu: targetSkd.TIU, tkp: targetSkd.TKP }, sumber: (document.getElementById('ujian-sumber') || {}).value || '' }),
+        ambang_json: JSON.stringify({ ulang: document.getElementById('ujian-ulang').checked, formasi: document.getElementById('ujian-formasi').value, twk: Number(document.getElementById('ujian-amb-twk').value) || 0, tiu: Number(document.getElementById('ujian-amb-tiu').value) || 0, tkp: Number(document.getElementById('ujian-amb-tkp').value) || 0, total: Number(document.getElementById('ujian-amb-total').value) || 0, target: { twk: targetSkd.TWK, tiu: targetSkd.TIU, tkp: targetSkd.TKP }, sumber: (document.getElementById('ujian-sumber') || {}).value || '' }),
         max_pelanggaran: Number(document.getElementById('ujian-max-pelanggaran').value),
         mulai: document.getElementById('ujian-mulai').value ? new Date(document.getElementById('ujian-mulai').value).toISOString() : '',
         selesai: document.getElementById('ujian-selesai').value ? new Date(document.getElementById('ujian-selesai').value).toISOString() : '',
@@ -6520,9 +6755,9 @@ const Guru = {
     // Siswa yang SEMUA jawabannya benar: jangan cetak soal satu pun (tidak perlu membocorkan/menghabiskan halaman) -- cukup keterangan.
     const semuaBenar = items.length > 0 && nomorBelum.length === 0;
     const kartu = (tampil.length && !semuaBenar)
-      ? tampil.map(x => ExamEngine.htmlItemDetail_(x.it, x.no, { guru: true })).join('')
+      ? tampil.map(x => ExamEngine.htmlItemDetail_(x.it, x.no, { guru: !(opsi && opsi.siswa) })).join('')
       : '<p class="cp-kosong">Semua jawaban siswa ini benar. Tidak ada soal yang perlu dievaluasi.</p>';
-    const status = `<span class="cp-status ${lulus ? 'cp-lulus' : 'cp-remedial'}">${lulus ? 'Lulus' : 'Remedial'}</span> <span class="cp-status cp-kat-${kategoriNilai_(r.nilai).kode}">${labelKategori_(r.nilai)}</span>`;
+    const status = `<span class="cp-status ${lulus ? 'cp-lulus' : 'cp-remedial'}">${lulus ? 'Lulus' : 'Remedial'}</span>`;
     const ringkas = `<div class="cp-ringkas"><span class="cp-chip"><strong>${items.length}</strong> soal</span>${chip(hitung('benar'), 'benar')}${chip(hitung('sebagian'), 'sebagian benar')}${chip(hitung('salah'), 'salah')}${chip(hitung('kosong'), 'tidak dijawab')}${chip(hitung('manual'), 'perlu dikoreksi')}</div>
       <p class="cp-evaluasi">${nomorBelum.length ? `<strong>Perlu dievaluasi (nomor pada lembar siswa ini):</strong> ${nomorBelum.join(', ')}.` : '<strong>Semua jawaban benar.</strong>'}</p>
       ${semuaBenar ? '' : `<h3 class="cp-sub">${filter === 'semua' ? 'Seluruh Soal' : 'Soal yang Perlu Dievaluasi'} (${tampil.length})</h3>`}
@@ -6959,7 +7194,7 @@ const Guru = {
     tampilkanInfoFilter_('kelas-log-info', new Set(data.map(l => l.siswa_id)).size, new Set(semua.map(l => l.siswa_id)).size, data.length + ' catatan');
     if (data.length === 0) { cont.innerHTML = '<p class="subtitle">Tidak ada pelanggaran yang cocok dengan kelas/pencarian ini.</p>'; return; }
     cont.innerHTML = `<table class="ledger"><thead><tr><th>Siswa</th><th>Kelas</th><th>Jenis Pelanggaran</th><th>Waktu</th></tr></thead><tbody>` +
-      data.map(l => `<tr><td>${escapeHtml_(l.nama)}</td><td>${escapeHtml_(l.kelas)}</td><td>${labelPelanggaran(l.jenis)}</td><td>${formatTanggal(l.waktu)}</td></tr>`).join('') +
+      data.map(l => `<tr><td>${escapeHtml_(l.nama)}</td><td>${escapeHtml_(l.kelas)}</td><td>${escapeHtml_(labelPelanggaran(l.jenis))}</td><td>${formatTanggal(l.waktu)}</td></tr>`).join('') +
       `</tbody></table>`;
   },
 
@@ -6969,7 +7204,8 @@ const Guru = {
     const contSoal = document.getElementById('tabel-analisis-soal');
     const contJawaban = document.getElementById('tabel-analisis-jawaban');
     if (!ujianId) { contSoal.innerHTML = 'Pilih ujian terlebih dahulu.'; contJawaban.innerHTML = ''; return false; }
-    const res = await api('getAnalisisSoal', { ujianId });
+    const sumber = (document.getElementById('sumber-analisis') || {}).value || '';
+    const res = await api('getAnalisisSoal', { ujianId, sumber });
     if (!res.ok) return gagalMuat_(contSoal, 'Gagal memuat: ' + res.error);
     state.guru._analisisSoal = res.soal;
     state.guru._analisisSiswa = res.siswa;
@@ -6982,7 +7218,8 @@ const Guru = {
 
   renderAnalisisSoal() {
     const cont = document.getElementById('tabel-analisis-soal');
-    const data = state.guru._analisisSoal || [];
+    let data = state.guru._analisisSoal || [];
+    if ((document.getElementById('urut-salah') || {}).checked) data = data.slice().sort((a, b) => a.persenBenar - b.persenBenar);
     const totalPeserta = state.guru._analisisTotalPeserta || 0;
     if (totalPeserta === 0) { cont.innerHTML = '<p class="subtitle">Belum ada siswa yang menyelesaikan ujian ini, jadi analisis butir soal belum bisa dihitung.</p>'; return; }
     const badgeKesulitan = { mudah: 'ok', sedang: 'warn', sulit: 'no' };
@@ -7283,6 +7520,7 @@ const Guru = {
     if (res.ok) {
       state.user.nama = res.user.nama;
       state.user.username = res.user.username;
+      if (res.user.token) { state.user.token = res.user.token; sessionStorage.setItem('cbt_user', JSON.stringify(state.user)); }
       document.getElementById('guru-nama-label').textContent = res.user.nama; const gbn = document.getElementById('guru-band-nama'); if (gbn) gbn.textContent = res.user.nama;
       toast('Akun berhasil diperbarui.' + (passwordBaru ? ' Silakan gunakan password baru saat login berikutnya.' : ''), 'success');
       Guru.muatFormAkun();
@@ -8096,7 +8334,7 @@ function labelKesulitan(k) {
   return { mudah: 'Mudah', sedang: 'Sedang', sulit: 'Sulit' }[k] || 'Sedang';
 }
 function labelPelanggaran(j) {
-  return { keluar_fullscreen: 'Keluar dari mode layar penuh', pindah_tab: 'Berpindah tab / aplikasi', keluar_aplikasi: 'Keluar dari aplikasi' }[j] || j;
+  return { keluar_fullscreen: 'Keluar dari mode layar penuh', pindah_tab: 'Berpindah tab / aplikasi', keluar_aplikasi: 'Keluar dari aplikasi', screenshot: 'Screenshot terdeteksi', alarm_keluar: 'Alarm keluar ujian', gangguan_singkat: 'Gangguan singkat (tidak dihitung)', keluar_berulang: 'Gangguan fokus berulang', tombol_terlarang: 'Tombol terlarang', kembali: 'Kembali ke ujian' }[j] || j;
 }
 function formatTanggal(iso) {
   if (!iso) return '-';
@@ -8230,6 +8468,9 @@ const Siswa = {
     state.sisaDetik = res.sisaDetik;
     state.maxPelanggaran = res.maxPelanggaran;
     state.pelanggaran = res.pelanggaranSaatIni;
+    state.latihan = !!res.latihan;
+    const ind = document.getElementById('pelanggaran-indikator');
+    if (ind) ind.textContent = state.latihan ? `Latihan · Pelanggaran: ${state.pelanggaran}` : `Pelanggaran: ${state.pelanggaran}/${state.maxPelanggaran}`;
     state.idxSoal = 0;
 
     // gabungkan jawaban dari server dengan cache lokal (jaga-jaga koneksi sempat putus)
@@ -9568,8 +9809,8 @@ const ExamEngine = {
     AntiCheat.nonaktifkan();
     KumpulUI.tampilKirim(alasan);
     const res = await api('submitUjian', { sesiId: state.sesiId, jawaban: JSON.stringify(state.jawaban) });
-    hapusCacheLokal(state.sesiId);
     if (res.ok) {
+      hapusCacheLokal(state.sesiId);
       // NILAI SUDAH TERSIMPAN di server di titik ini (submitUjian sukses). Bila guru mengaktifkan bukti
       // orak-orik, siswa diarahkan ke halaman unggah foto DULU; nilai akhir (lulus/remedial) baru tampil setelahnya.
       const modeBukti = res.buktiOrek === 'wajib' || res.buktiOrek === 'opsional' ? res.buktiOrek : '';
@@ -9858,20 +10099,61 @@ const AntiCheat = {
   },
 
   _hiddenSejak: 0,
+  // MASA TOLERANSI GANGGUAN: notifikasi / pesan WA / telepon / alarm yang membuat halaman ujian tersembunyi atau kehilangan
+  // fokus SESAAT (selesai sendiri dalam beberapa detik) TIDAK dihitung pelanggaran dan tidak membunyikan alarm; hanya dicatat
+  // sebagai "gangguan singkat" untuk guru. Bila gangguan berlangsung LEBIH LAMA dari masa toleransi, baru dihitung pelanggaran + alarm.
+  // Atur di config.js: window.CBT_TOLERANSI_GANGGUAN_DETIK = 8;  (0 = tanpa toleransi, maks 60)
+  toleransiMs() {
+    const d = Number(window.CBT_TOLERANSI_GANGGUAN_DETIK);
+    const dasar = (isNaN(d) ? 8 : Math.max(0, Math.min(60, d))) * 1000;
+    // v43z473: iPhone/iPad punya dialog sistem (mis. "Urungkan Pengetikan" saat perangkat bergetar/tergoyang) yang merebut fokus
+    // beberapa detik tanpa ulah siswa. Di perangkat iOS toleransinya diperpanjang (bawaan 20 dtk; atur: window.CBT_TOLERANSI_IOS_DETIK,
+    // 0 - 60; 0 = sama dengan perangkat lain). Tidak berlaku bila toleransi dasar 0 (guru sengaja meminta tanpa toleransi).
+    if (dasar > 0 && AntiCheat.perangkatIOS()) {
+      const i = Number(window.CBT_TOLERANSI_IOS_DETIK);
+      const ios = (window.CBT_TOLERANSI_IOS_DETIK == null || isNaN(i) ? 20 : Math.max(0, Math.min(60, i))) * 1000;
+      return Math.max(dasar, ios);
+    }
+    return dasar;
+  },
+  // iPhone, iPad, iPod; iPad/iPhone mode "Situs Desktop" melapor Macintosh tetapi punya layar sentuh (Mac asli: 0 titik sentuh).
+  perangkatIOS() {
+    try {
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return true;
+      return /Macintosh|MacIntel/i.test(ua + ' ' + (navigator.platform || '')) && (navigator.maxTouchPoints || 0) > 1;
+    } catch (e) { return false; }
+  },
+  _tolTimer: null, _hidLapor: false, _lapor: null,
   onVisibilityChange() {
     if (!AntiCheat.aktif) return;
+    const tol = AntiCheat.toleransiMs();
     if (document.hidden) {
       AntiCheat._hiddenSejak = Date.now();
-      AntiCheat.laporPelanggaran('pindah_tab', 'Layar Anda mati atau Anda meninggalkan halaman ujian (pindah tab/aplikasi).');
+      AntiCheat._hidLapor = false;
+      clearTimeout(AntiCheat._tolTimer);
+      AntiCheat._lapor = () => {
+        if (!AntiCheat.aktif || AntiCheat._hidLapor) return;
+        AntiCheat._hidLapor = true;
+        AntiCheat.laporPelanggaran('pindah_tab', 'Layar Anda mati atau Anda meninggalkan halaman ujian (pindah tab/aplikasi).');
+      };
+      if (tol <= 0) AntiCheat._lapor(); else AntiCheat._tolTimer = setTimeout(AntiCheat._lapor, tol);
     } else if (AntiCheat._hiddenSejak) {
-      const detik = Math.round((Date.now() - AntiCheat._hiddenSejak) / 1000);
+      clearTimeout(AntiCheat._tolTimer);
+      const ms = Date.now() - AntiCheat._hiddenSejak;
+      // pewaktu bisa tertahan sistem saat layar mati: bila pergi lebih lama dari toleransi, hitung sekarang
+      if (!AntiCheat._hidLapor && ms > tol && AntiCheat._lapor) AntiCheat._lapor();
+      const detik = Math.round(ms / 1000);
+      const lama = detik >= 60 ? Math.floor(detik / 60) + ' menit ' + (detik % 60) + ' detik' : detik + ' detik';
       AntiCheat._hiddenSejak = 0;
-      AntiCheat.catat('kembali', 'Pergi selama ' + (detik >= 60 ? Math.floor(detik / 60) + ' menit ' + (detik % 60) + ' detik' : detik + ' detik'));
+      if (AntiCheat._hidLapor) AntiCheat.catat('kembali', 'Pergi selama ' + lama);
+      else AntiCheat.catat('gangguan_singkat', 'Halaman terganggu ± ' + lama + ' (mis. notifikasi/telepon/alarm). Tidak dihitung pelanggaran.');
     }
   },
 
   onBlur() {
-    if (AntiCheat.aktif && document.hidden) AntiCheat.laporPelanggaran('keluar_aplikasi', 'Anda keluar dari aplikasi ujian.');
+    // Hilang fokus saat halaman tersembunyi sudah ditangani onVisibilityChange (dengan masa toleransi).
+    if (AntiCheat.aktif && document.hidden && AntiCheat.toleransiMs() <= 0) AntiCheat.laporPelanggaran('keluar_aplikasi', 'Anda keluar dari aplikasi ujian.');
   },
 
   // Satu "kejadian" (mis. satu kali layar mati) cuma dihitung SATU pelanggaran, walau browser
@@ -9887,7 +10169,7 @@ const AntiCheat = {
     const res = await api('lapor', { sesiId: state.sesiId, jenis, jawaban: JSON.stringify(state.jawaban) });
     if (res.ok) {
       state.pelanggaran = res.pelanggaran;
-      document.getElementById('pelanggaran-indikator').textContent = `Pelanggaran: ${state.pelanggaran}/${state.maxPelanggaran}`;
+      document.getElementById('pelanggaran-indikator').textContent = state.latihan ? `Latihan · Pelanggaran: ${state.pelanggaran}` : `Pelanggaran: ${state.pelanggaran}/${state.maxPelanggaran}`;
       document.getElementById('anticheat-sisa').textContent = state.maxPelanggaran >= 999 ? '' : `Sisa pelanggaran: ${Math.max(state.maxPelanggaran - state.pelanggaran, 0)}. Jika sisa habis, ujian diblokir dan jawaban dikirim otomatis.`;
       if (res.blokir) {
         state.submitting = true;

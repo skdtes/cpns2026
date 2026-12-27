@@ -320,3 +320,33 @@ section.skd-card { padding: 22px 24px; } .skd-card-flat { background: #f8fafd; b
   #cetak-area .opsi-list.opsi-grid .opsi-item { display: inline-block; width: 19%; vertical-align: top; text-align: center; margin: 0 .5% 4px; }
   #cetak-area .opsi-list.opsi-grid .opsi-konten img { max-height: 26mm; max-width: 100%; margin: 2px auto 0; }
 }
+
+/* ---------- layar ujian mengikuti alur CAT BKN ---------- */
+.skd-exam .cat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.skd-exam .cat-judul { flex: 1 1 180px; min-width: 0; } .skd-exam .cat-judul h1 { margin: 0; font-size: 18px; }
+.cat-sim { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: #ffe08a; color: #3d2f00; }
+.skd-exam .cat-info { flex: 3 1 360px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 14px; }
+.cat-info small, .skd-exam .skd-exam-timer small { display: block; font-size: 11px; opacity: .8; font-weight: 500; }
+.cat-info b { font-size: 13.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.skd-exam .cat-head .skd-exam-timer { flex-direction: column; gap: 0; }
+.skd-exam .cat-selesai { background: #dc3545; color: #fff; border: 0; font-weight: 700; padding: 12px 18px; border-radius: 8px; }
+.skd-exam .cat-selesai:disabled { background: #8b93a7; opacity: .7; cursor: not-allowed; }
+.skd-exam .skd-exam-body { position: relative; }
+.cat-onoff { grid-column: 1 / -1; justify-self: start; border: 0; border-radius: 8px; background: #0d6efd; color: #fff; font-weight: 700; padding: 8px 16px; cursor: pointer; width: auto; margin: 0 0 -8px; }
+.skd-exam .skd-navpanel.cat-off { display: none; }
+.skd-exam .skd-exam-body.cat-nav-off { grid-template-columns: minmax(0, 1fr); }
+.skd-exam .soal-grid button { display: flex !important; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+.skd-exam .soal-grid button small { font-size: 11px; font-weight: 700; min-height: 11px; }
+.cat-hal { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 13px; }
+.cat-hal button { width: 44px; height: 34px; border: 1px solid #c7ced8; border-radius: 8px; background: #fff; color: #1e3a8a; cursor: pointer; margin: 0; padding: 0; }
+.cat-hal button:disabled { opacity: .35; cursor: default; }
+.cat-belum-simpan { margin: 8px 0 0; min-height: 1.2em; font-size: 13px; color: #8a5a00; font-weight: 600; }
+.skd-exam #btn-lewatkan { order: 2; margin-left: auto; }
+.skd-exam [hidden] { display: none !important; }
+#cat-biodata { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 10px 0; }
+#cat-biodata small { display: block; font-size: 12px; color: #6c757d; }
+@media (min-width: 901px) { .skd-exam .skd-navpanel { top: 116px; max-height: calc(100vh - 150px); } .skd-exam .skd-qpanel { scroll-margin-top: 116px; } }
+@media (max-width: 900px) { .skd-exam .exam-watermark { position: static; margin: 0 auto 12px; width: fit-content; } .skd-exam .cat-judul { flex-basis: 100%; } .skd-exam .cat-info { flex-basis: 100%; } .skd-exam .cat-head .skd-exam-timer { flex: 1; } }
+
+.cert-ttd{position:absolute;right:7%;bottom:11%;text-align:center;font-size:10pt;line-height:1.35;z-index:2}
+.cert-ttd-ruang{height:14mm}

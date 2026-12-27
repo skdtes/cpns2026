@@ -6,6 +6,23 @@ peserta meniru CAT BKN. Dibangun di atas mesin CBT sebelumnya (GitHub Pages + Go
 > Aplikasi ini **simulasi latihan**, bukan aplikasi resmi BKN. Logo CAT BKN dipakai sebagai identitas visual simulasi. Sertifikat yang dihasilkan
 > bertuliskan "hasil simulasi latihan" dan bukan dokumen resmi.
 
+## v17 — Fitur dari CBT TKA (tahap 1), server tetap Google Apps Script
+**Pasang:** (1) Apps Script: ganti isi `Code.gs`, lalu Deploy › Manage deployments › New version. (2) GitHub: unggah berkas yang berubah. Jangan menimpa `config.js`.
+
+**Baru**
+* Kunci ujian: layar tetap menyala, wajib layar penuh, alarm saat keluar, screenshot keyboard dicatat, watermark nama.
+* Gangguan singkat (notifikasi/telepon, bawaan 8 detik) tidak dihitung; gangguan berulang dihitung.
+* Peringatan menjawab terlalu cepat.
+* Portal guru: Rekap Keikutsertaan, Pengumuman, Saran & Masukan.
+* Pasang di HP (`pwa.js`, `sw.js`).
+
+**Aturan CPNS**
+* Leaderboard: nilai total sama diurutkan TKP, TIU, TWK, lalu waktu.
+* Preset Dokter dan ABK/Rescuer diberi tanda "aturan lama, cek dulu". Angkanya tidak diubah.
+
+Data lama tidak diubah. Sheet baru `Pengumuman` dan `Saran` dibuat otomatis.
+
+
 ## Memasang / memperbarui
 1. **Apps Script:** ganti isi `Code.gs`, lalu *Deploy › Manage deployments › New version*. Kolom baru dibuat otomatis:
    `Ujian.ambang_json` dan `Sesi.skor_json` (sheet lama tetap utuh).
@@ -114,3 +131,105 @@ Seluruh fitur survei (Survei Karakter/Sulingjar) dan identitas ANBK/TKA/sekolah.
 ## Catatan pengujian
 Logika penilaian, alur peserta, impor Word (termasuk tabel bersarang, TKP, Kecukupan Data), hasil, dashboard, sertifikat, kartu, dan analisis materi
 diuji otomatis pada Mode Lokal (jsdom) dan aksi server diuji dengan sheet tiruan. Tampilan visual belum dibandingkan piksel-demi-piksel dengan CAT BKN di browser nyata.
+
+## v18
+**Code.gs berubah — salin ulang ke Apps Script lalu Deploy > Manage deployments > Edit > New version** (URL tetap).
+Unggah juga semua berkas web. Setelah itu guru yang sedang masuk perlu login ulang.
+
+- **Akses guru diamankan.** Perintah guru (bank soal, data peserta, nilai, pengumuman, dll.) kini hanya diterima
+  bila disertai token dari login guru. Token berlaku 6 jam sejak terakhir dipakai.
+- **Ganti password bawaan `admin123`.** Pengamanan ini tidak berguna bila password bawaan masih dipakai.
+- **Latihan boleh diulang.** Opsi per ujian di form ujian. Peserta mendapat tombol "Ulangi Latihan".
+  Tiap percobaan tersimpan sebagai riwayat tersendiri dan ikut muncul di Rekap Nilai;
+  papan peringkat mengambil nilai terbaik tiap peserta.
+
+## v19 — Latihan disamakan dengan CBT TKA
+**Code.gs berubah — salin ulang ke Apps Script lalu Deploy > Manage deployments > Edit > New version** (URL tetap).
+Kolom `latihan` di sheet Sesi dibuat otomatis. Unggah juga semua berkas web (ada berkas baru `latihan-guru.js`).
+
+Menggantikan perilaku v18:
+- Percobaan pertama = nilai resmi. Setelah selesai, bila ujian ditandai **Jadikan Latihan Siswa**, peserta mendapat tombol **Latihan**.
+- Latihan tidak masuk Rekap Nilai, Leaderboard, Analisis Soal, Analisis Materi, riwayat/grafik, maupun Pemantauan.
+- Latihan tanpa token dan tetap tersedia setelah jadwal ujian lewat. Cabut centangnya untuk menutup latihan.
+- Pelanggaran saat latihan dicatat tetapi tidak memblokir.
+- Peserta melihat **Riwayat latihan**; guru melihat menu **Latihan Siswa**.
+- Berbeda dari TKA: latihan tetap dinilai di server (kunci jawaban tidak dikirim ke HP peserta).
+
+## v20 — Tutup celah keamanan
+**Code.gs berubah — salin ulang ke Apps Script lalu Deploy > Manage deployments > Edit > New version** (URL tetap).
+Unggah juga semua berkas web. Semua peserta dan guru perlu login ulang. Pasang di luar jam ujian.
+
+- Catatan pelanggaran tidak lagi bisa dipakai menyisipkan skrip ke dashboard guru.
+- Ujian resmi baru hanya dimulai bila token, status, dan jadwal benar (diperiksa server).
+- Perintah peserta wajib memakai token login (berlaku 12 jam); peserta hanya bisa mengakses datanya sendiri.
+- Jawaban yang dikirim lewat dari waktu ujian + 3 menit tidak dinilai; sesi diblokir/selesai tidak bisa ditimpa.
+- Login salah 10 kali, atau token ujian salah 15 kali: tunggu 10 menit.
+- Password `admin123` wajib diganti saat login (minimal 8 karakter).
+- Teks kiriman tidak dijalankan sebagai rumus Google Sheets; server tidak lagi menerima aksi lewat URL (GET).
+- Perbaikan bug lama: unggah foto orak-orik gagal di server karena pengaturan folder/batas foto tidak ada.
+
+## v21 — Portal peserta bergaya CBT TKA
+
+- Menu samping: Dashboard, Ujian Saya, Simulasi Selesai, Latihan, Grafik Perkembangan, Riwayat, Leaderboard, Analisis Materi, Saran, Keluar. Berkas baru: `portal-skd.js`, `portal-skd.css`.
+- Unduh PDF Pembahasan (menu Simulasi Selesai): pilih semua soal atau yang salah saja, lalu pada dialog cetak pilih "Simpan sebagai PDF". Izin detail jawaban dan pembahasan dari guru tetap berlaku.
+- Perbaikan: cetak/PDF detail jawaban siswa di portal guru gagal karena galat program.
+- `Code.gs`: menambah garis rata-rata kelas pada grafik peserta. Perbarui deployment (Deploy → Manage deployments → Edit → New version) agar garis itu muncul.
+
+## v22 — Disesuaikan dengan KepmenPANRB 674 Tahun 2026 (ditetapkan 20 November 2026)
+
+- Pilihan Topik di Bank Soal mengikuti kisi-kisi per subtes. Perubahan dari 2024: TIU verbal "analogi" menjadi "penalaran induktif"; TIU figural "ketidaksamaan" menjadi "penalaran matriks".
+- Form ujian: "Pemeriksaan kisi-kisi" (jumlah 30/35/45, materi yang belum ada, topik di luar kisi-kisi, TKP 5 pilihan). Hanya keterangan.
+- Ambang batas tidak berubah: umum TWK 65, TIU 80, TKP 166; cum laude/diaspora total 311 dan TIU 85; disabilitas/putra-putri Papua total 286 dan TIU 60.
+- Tombol "Lewatkan" menjadi "Lewatkan Soal Ini" seperti simulasi CAT BKN.
+- Soal dan penilaian tidak diubah. `Code.gs` tidak berubah.
+
+## v23 — Materi Belajar dan Foto Profil
+
+**Wajib deploy ulang Code.gs**: salin `Code.gs` baru ke Apps Script, lalu Deploy → Manage deployments → Edit → New version. Sheet `Materi` dan `FotoProfil` dibuat otomatis.
+
+- **Materi Belajar** (peserta) dan **Materi & Foto** (guru): unggah file (PDF, Word, PowerPoint, Excel, gambar, teks, MP3, MP4; maks. 8 MB) atau tempel link; pilih kelompok TWK/TIU/TKP/Umum, kelas penerima, dan jadwal terbit (WITA).
+- File materi disimpan di folder Google Drive `CBT_SKD_Materi` dan bisa dibuka siapa saja yang memegang tautannya, termasuk bila materinya kemudian disembunyikan. Jangan unggah kunci jawaban atau dokumen rahasia.
+- **Profil Saya**: dibuka dari menu samping, atau (di HP) dengan mengetuk nama di kanan atas. Foto diperkecil di perangkat lalu disimpan di sheet `FotoProfil`, bukan di Drive. Foto tampil di leaderboard 10 besar; guru bisa menghapusnya.
+- Mode Lokal: file materi dibatasi 1,5 MB.
+
+## v24 — Layar ujian mengikuti alur CAT BKN
+
+Acuan: "Buku Panduan CAT" BKN terbitan 2018 (bkn.go.id). Tampilan CAT terbaru bisa berbeda; cocokkan dengan cat.bkn.go.id/simulasi. Hanya file web yang berubah, Code.gs tidak.
+
+- Jawaban baru tersimpan setelah **Simpan dan Lanjutkan**. **Lewatkan Soal Ini** tidak menyimpan pilihan. Saat waktu habis, pilihan yang belum disimpan tidak ikut dinilai.
+- Tombol Ragu-ragu dan Sebelumnya disembunyikan.
+- Kotak nomor: merah belum dijawab, hijau sudah dijawab beserta hurufnya. Ada tombol On/Off.
+- Kepala layar: nomor peserta (username), nama, batas waktu, jumlah soal, dijawab, belum dijawab, sisa waktu.
+- **Selesai Ujian** aktif setelah semua soal dijawab, dengan konfirmasi Ya/Tidak.
+- Pilihan aplikasi ini sendiri (tidak disebut di panduan): setelah soal terakhir kembali ke nomor 1; nomor dikelompokkan per 40; ukuran teks, anti-curang, dan watermark tetap ada.
+- Keterangan "Pusat Pengembangan Sistem Seleksi" diganti menjadi "Latihan · bukan aplikasi resmi BKN".
+- Perbaikan: popup "menjawab terlalu cepat" sebelumnya tampil tanpa gaya.
+
+## v26
+
+* Jawaban dikirim ke server pada setiap "Simpan dan Lanjutkan"; pengiriman yang gagal diulang otomatis. Yang dinilai setelah waktu habis hanya jawaban yang sempat sampai di server.
+* Kumpul otomatis sesi yang ditinggal (Pengaturan guru, bawaan 10 menit, isi 0 untuk mematikan).
+* Analisis Soal: pilihan sumber (simulasi resmi / latihan) dan urutan "paling sering salah".
+* Bank Soal: Unduh Soal (cetak/PDF dan Word), dengan atau tanpa kunci.
+* Perbaikan: cadangan jawaban di perangkat tidak lagi terhapus bila pengiriman gagal.
+* Code.gs berubah: tempel ulang, lalu Deploy > Manage deployments > Edit > New version.
+
+## v27
+
+* Menu guru "Kelola Peserta": blokir manual, token untuk peserta terpilih, nonaktifkan akun, sampah peserta, saring data ganda, ganti nama/arsip kelas, jejak materi, mode pemeliharaan, tanda tangan sertifikat.
+* Menghapus peserta atau kelas sekarang memindahkannya ke sampah (bisa dipulihkan).
+* Analisis Materi: Laporan PDF.
+* Code.gs berubah (ada sheet baru SampahSiswa dan JejakMateri, dibuat otomatis): tempel ulang lalu deploy versi baru.
+
+## v28
+
+* Pengaturan: Unduh dan Pulihkan Cadangan Data. Akun guru, berkas di Drive, dan pengaturan server tidak ikut; berkas cadangan memuat password peserta. Pulihkan hanya saat tidak ada ujian berjalan.
+* Menu guru "Perkembangan Siswa": riwayat dan grafik skor tiap peserta.
+* Code.gs berubah: tempel ulang lalu deploy versi baru.
+
+## v29
+
+* Perbaikan: tab Log Pelanggaran (per ujian) kosong di server GAS karena ada fungsi ganda di Code.gs.
+* Perbaikan: Detail Pelanggaran per siswa di Mode Lokal.
+* Daftar ujian guru dan Perkembangan Siswa lebih ringan membaca sheet Sesi.
+* Code.gs berubah: tempel ulang lalu deploy versi baru.

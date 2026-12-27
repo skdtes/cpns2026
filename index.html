@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="skd.css?v=80">
+<link rel="stylesheet" href="skd.css?v=82">
 <!-- Font Awesome: ikon sidebar & tombol (gaya dashboard modern) -->
 <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <!-- KaTeX: render persamaan matematika (LaTeX) di dalam soal -->
@@ -56,6 +56,8 @@
 <!-- SheetJS (baca/tulis .xlsx) & Mammoth (baca .docx) HANYA dipakai Portal Guru, jadi TIDAK lagi
      dimuat di sini (dulu ~1,5 MB memblokir halaman untuk SETIAP siswa). Keduanya dimuat otomatis
      saat dibutuhkan lewat muatPustaka_() di app.js. -->
+<link rel="stylesheet" href="tambahan.css?v=2">
+<link rel="stylesheet" href="portal-skd.css?v=3">
 </head>
 <body>
 
@@ -165,13 +167,20 @@
       <button class="nav-tab" data-tab="tab-bank-soal" onclick="UI.gantiTabGuru('tab-bank-soal')"><i class="fa-solid fa-layer-group nav-ico"></i><span>Bank Soal</span></button>
       <button class="nav-tab" data-tab="tab-ujian" onclick="UI.gantiTabGuru('tab-ujian')"><i class="fa-solid fa-calendar-days nav-ico"></i><span>Kelola Ujian</span></button>
       <button class="nav-tab" data-tab="tab-rekap" onclick="UI.gantiTabGuru('tab-rekap')"><i class="fa-solid fa-clipboard-check nav-ico"></i><span>Rekap Nilai</span></button>
+      <button class="nav-tab" data-tab="tab-rekap-ikut" onclick="UI.gantiTabGuru('tab-rekap-ikut')"><i class="fa-solid fa-user-check nav-ico"></i><span>Rekap Keikutsertaan</span></button>
       <button class="nav-tab" data-tab="tab-leaderboard" onclick="UI.gantiTabGuru('tab-leaderboard')"><i class="fa-solid fa-trophy nav-ico"></i><span>Leaderboard</span></button>
       <button class="nav-tab" data-tab="tab-materi" onclick="UI.gantiTabGuru('tab-materi')"><i class="fa-solid fa-bullseye nav-ico"></i><span>Analisis Materi</span></button>
       <button class="nav-tab" data-tab="tab-analisis" onclick="UI.gantiTabGuru('tab-analisis')"><i class="fa-solid fa-chart-pie nav-ico"></i><span>Analisis Soal</span></button>
       <button class="nav-tab" data-tab="tab-pelanggaran" onclick="UI.gantiTabGuru('tab-pelanggaran')"><i class="fa-solid fa-triangle-exclamation nav-ico"></i><span>Log Pelanggaran</span></button>
       <button class="nav-tab" data-tab="tab-pemantauan" onclick="UI.gantiTabGuru('tab-pemantauan')"><i class="fa-solid fa-eye nav-ico"></i><span>Pemantauan Peserta</span></button>
       <button class="nav-tab" data-tab="tab-siswa" onclick="UI.gantiTabGuru('tab-siswa')"><i class="fa-solid fa-users nav-ico"></i><span>Data Siswa</span></button>
+      <button class="nav-tab" data-tab="tab-bahan" onclick="UI.gantiTabGuru('tab-bahan')"><i class="fa-solid fa-book-open nav-ico"></i><span>Materi &amp; Foto</span></button>
       <button class="nav-tab" data-tab="tab-login" onclick="UI.gantiTabGuru('tab-login')"><i class="fa-solid fa-lock nav-ico"></i><span>Status Login</span></button>
+      <button class="nav-tab" data-tab="tab-pengumuman" onclick="UI.gantiTabGuru('tab-pengumuman')"><i class="fa-solid fa-bullhorn nav-ico"></i><span>Pengumuman</span></button>
+      <button class="nav-tab" data-tab="tab-latihan-guru" onclick="UI.gantiTabGuru('tab-latihan-guru')"><i class="fa-solid fa-graduation-cap nav-ico"></i><span>Latihan Siswa</span></button>
+      <button class="nav-tab" data-tab="tab-saran" onclick="UI.gantiTabGuru('tab-saran')"><i class="fa-solid fa-comment-dots nav-ico"></i><span>Saran &amp; Masukan</span></button>
+      <button class="nav-tab" data-tab="tab-perkembangan" onclick="UI.gantiTabGuru('tab-perkembangan')"><i class="fa-solid fa-chart-line nav-ico"></i><span>Perkembangan Siswa</span></button>
+      <button class="nav-tab" data-tab="tab-kelola" onclick="UI.gantiTabGuru('tab-kelola')"><i class="fa-solid fa-users-gear nav-ico"></i><span>Kelola Peserta</span></button>
       <button class="nav-tab" data-tab="tab-pengaturan" onclick="UI.gantiTabGuru('tab-pengaturan')"><i class="fa-solid fa-gear nav-ico"></i><span>Pengaturan</span></button>
     </nav>
 
@@ -184,7 +193,7 @@
   <main class="main">
     <div class="skd-guru-band">
       <img class="agb-logo" src="icons/bkn.png" alt="CAT BKN">
-      <span class="agb-teks"><b class="app-brand-nama">Simulasi CAT SKD CPNS</b><small>Portal Guru &middot; Pusat Pengembangan Sistem Seleksi</small></span>
+      <span class="agb-teks"><b class="app-brand-nama">Simulasi CAT SKD CPNS</b><small>Portal Guru &middot; Latihan · bukan aplikasi resmi BKN</small></span>
       <span class="agb-user"><i class="agb-ico fa-solid fa-user"></i><span id="guru-band-nama">Portal Guru</span></span>
     </div>
     <!-- ---------- TAB: DASHBOARD ---------- -->
@@ -240,6 +249,16 @@
     <section id="tab-bank-soal" class="hidden">
       <h2>Bank Soal</h2>
       <p class="subtitle">Kelola soal per Mapel: pilihan ganda, pilihan ganda kompleks, benar/salah, mencocokkan, dan essay.</p>
+
+      <div class="panel">
+        <div class="toolbar">
+          <h3 style="margin:0">Unduh Soal</h3>
+          <select id="us-subtes" aria-label="Subtes" style="max-width:200px"><option value="">TWK, TIU, TKP</option><option>TWK</option><option>TIU</option><option>TKP</option></select>
+          <label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="us-kunci" style="width:auto"> Sertakan kunci dan pembahasan</label>
+          <button type="button" class="secondary" onclick="UnduhSoal.unduh('pdf')">🖨 Cetak / PDF</button>
+          <button type="button" class="secondary" onclick="UnduhSoal.unduh('word')">⬇ Word</button>
+        </div>
+      </div>
 
       <!-- ============ LEVEL A: GRID MAPEL ============ -->
       <div id="grid-mapel-view">
@@ -435,6 +454,7 @@
     <!-- ---------- TAB: REKAP NILAI ---------- -->
     <section id="tab-rekap" class="hidden">
       <h2>Rekap Nilai</h2>
+      <button type="button" class="secondary small" onclick="Kelola.buka()" style="margin-bottom:.5rem">🚫 Blokir Manual</button>
       <p class="subtitle">Pilih ujian untuk melihat rekap nilai seluruh siswa dan mengunduhnya.</p>
       <div class="panel">
         <div class="toolbar">
@@ -469,6 +489,7 @@
           <select id="materi-siswa" onchange="Skd.muatAnalisisMateriGuru()" style="min-width:240px"><option value="">Pilih peserta...</option></select>
           <select id="materi-ujian" onchange="Skd.muatAnalisisMateriGuru()" title="Batasi pada satu simulasi"><option value="">Semua simulasi</option></select>
           <button type="button" class="secondary" onclick="Skd.ringkasanKelasMateri()"><i class="fa-solid fa-users-viewfinder"></i> Ringkasan Kelas</button>
+          <button type="button" class="secondary" onclick="Kelola.laporanMateri()">🖨 Laporan PDF</button>
         </div>
         <div id="materi-isi"><p class="subtitle">Pilih peserta untuk melihat analisis materinya.</p></div>
       </div>
@@ -485,6 +506,8 @@
       <div class="panel">
         <div class="toolbar">
           <select id="pilih-ujian-analisis" onchange="Guru.muatAnalisisSoal()" style="max-width:320px"></select>
+          <select id="sumber-analisis" onchange="Guru.muatAnalisisSoal()" aria-label="Sumber data" style="max-width:220px"><option value="">Simulasi resmi</option><option value="latihan">Latihan ulang</option></select>
+          <label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="urut-salah" style="width:auto" onchange="Guru.renderAnalisisSoal()"> Soal paling sering salah di atas</label>
           <button type="button" class="secondary btn-segarkan" title="Ambil data terbaru tanpa mengubah pilihan ujian &amp; kelas" onclick="Guru.segarkan('tab-analisis', this)"><i class="fa-solid fa-rotate"></i> Segarkan</button><span class="segar-info" id="segar-info-tab-analisis" aria-live="polite"></span>
         </div>
       </div>
@@ -532,6 +555,7 @@
     <!-- ---------- TAB: PEMANTAUAN UJIAN (live monitoring) ---------- -->
     <section id="tab-pemantauan" class="hidden">
       <h2>🖥 Pemantauan Ujian</h2>
+      <button type="button" class="secondary small" onclick="Kelola.buka()" style="margin-bottom:.5rem">🚫 Blokir Manual</button>
       <p class="subtitle">
         Pilih ujian untuk melihat siapa saja yang sedang mengerjakan/​sudah selesai, sisa waktu, jumlah soal yang
         sudah terjawab, dan jumlah pelanggaran anti-cheat -- lengkap dengan aksi untuk tiap siswa.
@@ -680,9 +704,257 @@
     </section>
 
     <!-- ---------- TAB: PENGATURAN ---------- -->
+    <section id="tab-rekap-ikut" class="hidden am-scope">
+      <header class="menu-hero">
+        <div class="menu-hero-teks">
+        <h2>Rekap Keikutsertaan</h2>
+      <p class="subtitle">Lihat siapa yang <strong>sudah</strong> dan <strong>belum</strong> mengikuti simulasi/ujian. Pilih satu simulasi atau <em>Semua simulasi</em>, lalu pilih kelas (atau semua kelas), dan unduh hasilnya sebagai <strong>PDF</strong>. "Sudah ikut" berarti siswa sudah menyelesaikan ujian itu.</p>
+        </div>
+        <span class="menu-hero-medali" aria-hidden="true"><i class="fa-solid fa-user-check"></i></span>
+      </header>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="toolbar-actions" style="align-items:center">
+            <button type="button" class="secondary btn-segarkan" id="ri-segarkan" title="Ambil data terbaru" onclick="RekapIkut.muat(this)"><i class="fa-solid fa-rotate"></i> Segarkan</button><span class="segar-info" id="segar-info-tab-rekap-ikut" aria-live="polite"></span><span class="segar-info" id="ri-info" aria-live="polite"></span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="secondary" onclick="RekapIkut.unduhPdf()" title="Unduh rekap sesuai pilihan yang tampil sebagai PDF"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</button>
+          </div>
+        </div>
+        <div class="am-label">Simulasi / Ujian</div>
+        <div class="filter-bar" style="margin-bottom:.4rem"><select id="ri-ujian" onchange="RekapIkut.pilihUjian(this.value)" title="Pilih simulasi"></select></div>
+        <div class="am-label">Kelas</div>
+        <div class="am-chips" id="ri-chips-kelas"></div>
+        <div class="filter-bar" style="margin-bottom:0">
+          <select id="ri-status" onchange="RekapIkut.pilihStatus(this.value)" title="Tampilkan siswa"><option value="belum">Tampilkan: Belum ikut</option><option value="sudah">Tampilkan: Sudah ikut</option><option value="semua">Tampilkan: Semua siswa</option></select>
+          <input type="search" id="ri-cari" placeholder="🔍 Cari nama siswa..." oninput="RekapIkut.render()" autocomplete="off">
+          <span class="filter-info" id="ri-info-hasil"></span>
+        </div>
+      </div>
+      <div id="ri-stats" class="ri-stats"></div>
+      <div id="ri-kelas"></div>
+      <div class="panel"><div id="ri-tabel">Memuat Rekap Keikutsertaan... Jika tidak muncul, pastikan berkas <code>rekap-ikut.js</code> ikut diunggah ke repositori.</div></div>
+    </section>
+
+    <section id="tab-pengumuman" class="hidden">
+      <header class="menu-hero">
+        <div class="menu-hero-teks">
+        <h2>Pengumuman</h2>
+        <p class="subtitle">Tulis pengumuman untuk <strong>semua siswa</strong> atau <strong>kelas tertentu</strong>. Pengumuman muncul sebagai pop-up dan kartu di Daftar Simulasi akun peserta. Bisa <strong>dijadwalkan</strong> dan <strong>dinonaktifkan</strong> kapan saja.</p>
+        </div>
+        <span class="menu-hero-medali" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span>
+      </header>
+      <div class="panel pm-form">
+        <h3 id="pm-judul-form">Tulis Pengumuman</h3>
+        <label class="pm-label">Judul<input type="text" id="pm-judul" maxlength="120" placeholder="mis. Jadwal Simulasi SKD"></label>
+        <label class="pm-label">Isi pengumuman<textarea id="pm-isi" rows="6" maxlength="5000" placeholder="Tulis pengumuman di sini..."></textarea></label>
+        <div class="pm-dua">
+          <label class="pm-label">Penerima<select id="pm-penerima"><option value="semua">Semua siswa</option><option value="kelas">Kelas tertentu</option></select></label>
+          <div class="pm-label pm-grup">Tayang sampai tanggal (opsional)
+            <div class="pm-tgl" id="pm-tgl">
+              <input type="hidden" id="pm-sampai">
+              <button type="button" class="pm-tgl-btn" id="pm-tgl-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="pm-kal"><i class="fa-regular fa-calendar-days pm-tgl-ico" aria-hidden="true"></i><span id="pm-tgl-teks" class="kosong">Pilih tanggal</span><i class="fa-solid fa-chevron-down pm-tgl-panah" aria-hidden="true"></i></button>
+              <button type="button" class="pm-tgl-x hidden" id="pm-tgl-x" aria-label="Hapus tanggal"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+              <div class="pm-kal hidden" id="pm-kal" role="dialog" aria-label="Pilih tanggal"></div>
+            </div>
+          </div>
+        </div>
+        <div id="pm-daftar-kelas" class="hidden"></div>
+        <div class="pm-dua">
+          <div class="pm-label pm-grup">Jadwalkan mulai tayang (opsional)
+            <div class="pm-tgl" id="pm-mulai-tgl">
+              <input type="hidden" id="pm-mulai">
+              <button type="button" class="pm-tgl-btn" id="pm-mulai-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="pm-mulai-kal"><i class="fa-regular fa-clock pm-tgl-ico" aria-hidden="true"></i><span id="pm-mulai-teks" class="kosong">Langsung tayang</span><i class="fa-solid fa-chevron-down pm-tgl-panah" aria-hidden="true"></i></button>
+              <button type="button" class="pm-tgl-x hidden" id="pm-mulai-x" aria-label="Hapus jadwal"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+              <div class="pm-kal hidden" id="pm-mulai-kal" role="dialog" aria-label="Pilih tanggal mulai tayang"></div>
+            </div>
+          </div>
+          <label class="pm-label">Jam mulai tayang<input type="time" id="pm-jam" disabled></label>
+        </div>
+        <div class="pm-dua" style="grid-template-columns: repeat(auto-fill, minmax(max(240px, calc(50% - .55rem)), 1fr))">
+          <label class="pm-label">Jam berakhir tayang<input type="time" id="pm-jam-akhir" disabled title="Aktif setelah &quot;Tayang sampai tanggal&quot; dipilih. Kosongkan = tayang sampai akhir hari itu."></label>
+        </div>
+        <p class="pm-ringkas" id="pm-ringkas" aria-live="polite"></p>
+        <div class="pm-tombol">
+          <button type="button" class="secondary small hidden" id="pm-batal"><span>Batal Ubah</span></button>
+          <button type="button" class="secondary small" id="pm-pratinjau"><i class="fa-regular fa-eye"></i> <span>Pratinjau</span></button>
+          <button type="button" class="secondary small" id="pm-draf" title="Simpan dulu tanpa ditayangkan ke siswa. Aktifkan nanti dari daftar di bawah."><i class="fa-regular fa-floppy-disk"></i> <span>Simpan Nonaktif</span></button>
+          <button type="button" class="accent small" id="pm-kirim"><i class="fa-solid fa-paper-plane"></i> <span>Kirim Pengumuman</span></button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="pm-kepala"><h3>Daftar Pengumuman</h3>
+          <span class="pm-kepala-aksi">
+            <button type="button" class="danger small hidden" id="pm-bersih"><i class="fa-solid fa-broom"></i> <span>Hapus yang Berakhir</span></button>
+            <button type="button" class="secondary small" id="pm-segarkan"><i class="fa-solid fa-rotate"></i> Segarkan</button>
+          </span>
+        </div>
+        <div class="pm-filter hidden" id="pm-filter" role="group" aria-label="Saring pengumuman menurut status"></div>
+        <div id="pm-daftar">Memuat...</div>
+      </div>
+    </section>
+
+    <section id="tab-latihan-guru" class="hidden am-scope">
+      <header class="menu-hero">
+        <div class="menu-hero-teks">
+        <h2>Latihan Siswa</h2>
+        <p class="subtitle">Percobaan latihan peserta. Nilai ini hanya untuk pembinaan dan <strong>tidak masuk</strong> Rekap Nilai maupun Leaderboard.</p>
+        </div>
+        <span class="menu-hero-medali" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+      </header>
+      <div class="panel">
+        <div class="row">
+          <div class="field"><label>Simulasi</label><select id="lg-ujian" onchange="LatihanGuru.render()"></select></div>
+          <div class="field"><label>Kelas</label><select id="lg-kelas" onchange="LatihanGuru.render()"></select></div>
+          <div class="field"><label>&nbsp;</label><button type="button" class="secondary" onclick="LatihanGuru.muat()"><i class="fa-solid fa-rotate"></i> Segarkan</button></div>
+        </div>
+        <div id="lg-isi"></div>
+      </div>
+    </section>
+
+    <section id="tab-bahan" class="hidden">
+      <h2>Materi Belajar &amp; Foto Peserta</h2>
+      <p class="subtitle">Unggah file atau tempel link untuk dibaca peserta di menu <strong>Materi Belajar</strong>.</p>
+      <div class="panel">
+        <h3 id="mb-judul-form">Tambah Materi</h3>
+        <div class="row">
+          <div class="field"><label for="mb-judul">Judul</label><input type="text" id="mb-judul" maxlength="150" placeholder="mis. Ringkasan Empat Konsensus Kebangsaan"></div>
+          <div class="field"><label for="mb-subtes">Kelompok</label><select id="mb-subtes"><option>Umum</option><option>TWK</option><option>TIU</option><option>TKP</option></select></div>
+        </div>
+        <div class="field"><label for="mb-deskripsi">Keterangan (opsional)</label><textarea id="mb-deskripsi" rows="2" maxlength="1000"></textarea></div>
+        <div class="row">
+          <div class="field"><label for="mb-tipe">Jenis</label><select id="mb-tipe" onchange="MateriFoto.aturForm()"><option value="file">Unggah file</option><option value="link">Link (Drive, YouTube, web)</option></select></div>
+          <div class="field" id="mb-isi-file"><label for="mb-file">File (maks. 8 MB)</label><input type="file" id="mb-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.txt,.mp3,.mp4"></div>
+          <div class="field hidden" id="mb-isi-link"><label for="mb-url">Alamat link</label><input type="url" id="mb-url" placeholder="https://..."></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="mb-status">Tampilkan</label><select id="mb-status" onchange="MateriFoto.aturForm()"><option value="terbit">Terbit sekarang</option><option value="jadwal">Terjadwal</option><option value="sembunyi">Sembunyikan dulu</option></select></div>
+          <div class="field hidden" id="mb-isi-jadwal"><label for="mb-jadwal">Terbit mulai (WITA)</label><input type="datetime-local" id="mb-jadwal"></div>
+        </div>
+        <div class="field"><label>Kelas penerima (tidak dicentang = semua kelas)</label><div id="mb-kelas" class="mb-kelas"></div></div>
+        <button type="button" class="accent small" id="mb-simpan" onclick="MateriFoto.simpan()"><i class="fa-solid fa-floppy-disk"></i> Simpan Materi</button>
+        <button type="button" class="secondary small hidden" id="mb-batal" onclick="MateriFoto.batal()">Batal Ubah</button>
+      </div>
+      <div class="panel"><h3>Daftar Materi</h3><div id="mb-daftar"></div></div>
+      <div class="panel"><h3>Foto Profil Peserta</h3><p class="subtitle">Periksa foto yang dipasang peserta dan hapus yang tidak pantas.</p>
+        <button type="button" class="secondary small" onclick="MateriFoto.muatFoto()"><i class="fa-solid fa-images"></i> Tampilkan Foto</button><div id="mb-foto"></div></div>
+    </section>
+
+    <section id="tab-saran" class="hidden am-scope">
+      <header class="menu-hero">
+        <div class="menu-hero-teks">
+        <h2>Saran &amp; Masukan Siswa</h2>
+        <p class="subtitle">Kumpulan pesan dan saran dari siswa tentang <strong>guru</strong>, <strong>soal</strong>, maupun <strong>aplikasi</strong>. Lihat per kelas atau seluruh siswa, saring menurut waktu, lalu unduh sebagai <strong>PDF</strong>. Pesan bisa dihapus satu per satu atau sekaligus.</p>
+        </div>
+        <span class="menu-hero-medali" aria-hidden="true"><i class="fa-solid fa-comment-dots"></i></span>
+      </header>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="toolbar-actions" style="align-items:center">
+            <button type="button" class="secondary btn-segarkan" id="sr-segarkan" title="Ambil data terbaru" onclick="Saran.muat(this)"><i class="fa-solid fa-rotate"></i> Segarkan</button><span class="segar-info" id="sr-info" aria-live="polite"></span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="secondary" id="sr-btn-pdf" onclick="Saran.unduhPdf()" title="Unduh pesan yang sedang tampil sebagai PDF"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</button>
+            <button type="button" class="secondary sr-danger" id="sr-btn-hapus-semua" onclick="Saran.hapusSemua()" title="Hapus seluruh pesan dari semua kelas"><i class="fa-regular fa-trash-can"></i> Hapus Semua</button>
+          </div>
+        </div>
+        <div class="am-label">Kelas</div>
+        <div class="am-chips" id="sr-chips-kelas"></div>
+        <div class="am-label">Kategori</div>
+        <div class="am-chips" id="sr-chips-kat"></div>
+        <div class="am-label">Waktu &amp; Pencarian</div>
+        <div class="filter-bar" style="margin-bottom:0">
+          <select id="sr-waktu" onchange="Saran.pilihWaktu(this.value)" title="Saring pesan menurut waktu"></select>
+          <input type="search" id="sr-cari" placeholder="🔍 Cari nama atau isi pesan..." oninput="Saran.cari(this.value)" autocomplete="off">
+        </div>
+        <span class="sr-info-hasil" id="sr-info-hasil"></span>
+      </div>
+      <div id="sr-stats" class="sr-stats"></div>
+      <div id="sr-daftar" class="sr-daftar">Memuat Saran &amp; Masukan... Jika tidak muncul, pastikan berkas <code>saran.js</code> ikut diunggah ke repositori.</div>
+    </section>
+
+    <section id="tab-perkembangan" class="hidden">
+      <h2>Perkembangan Siswa</h2>
+      <div class="panel"><div class="filter-bar">
+        <input type="search" id="pk-cari" placeholder="Cari nama" oninput="Cadangan.gambar()" autocomplete="off">
+        <select id="pk-kelas" onchange="Cadangan.gambar()" aria-label="Kelas"><option value="">Semua Kelas</option></select>
+        <select id="pk-sumber" onchange="Cadangan.gambar()" aria-label="Sumber"><option value="">Simulasi resmi</option><option value="latihan">Latihan ulang</option></select>
+        <button type="button" class="secondary" onclick="Cadangan.muat()">Segarkan</button>
+      </div></div>
+      <div id="pk-detail"></div>
+      <div class="panel"><div id="pk-isi"></div></div>
+    </section>
+
+    <section id="tab-kelola" class="hidden">
+      <h2>Kelola Peserta</h2>
+      <p class="subtitle">Centang peserta, lalu pilih tindakan. Menghapus akun di Data Siswa juga masuk ke Sampah di bawah.</p>
+      <div class="panel">
+        <div class="filter-bar">
+          <input type="search" id="kl-cari" placeholder="Cari nama atau username" oninput="Kelola.daftar()" autocomplete="off">
+          <select id="kl-kelas" onchange="Kelola.daftar()" aria-label="Kelas"><option value="">Semua Kelas</option></select>
+          <select id="kl-saring" onchange="Kelola.daftar()" aria-label="Saring"><option value="">Semua peserta</option><option value="belum">Belum pernah ikut ujian</option><option value="ganda">Data ganda (nama dan kelas sama)</option><option value="nonaktif">Akun nonaktif</option><option value="blokir">Diblokir</option></select>
+          <span class="filter-info" id="kl-info"></span>
+        </div>
+        <div class="toolbar-actions"><button type="button" class="secondary small" onclick="Kelola.semua(true)">Centang semua yang tampil</button><button type="button" class="secondary small" onclick="Kelola.semua(false)">Lepas centang</button></div>
+        <div id="kl-daftar" style="max-height:340px;overflow:auto">Memuat...</div>
+      </div>
+      <div class="panel"><h3>Blokir Manual</h3>
+        <div class="field"><label for="kl-alasan">Alasan</label><input type="text" id="kl-alasan" maxlength="200" placeholder="mis. membuka aplikasi lain saat ujian"></div>
+        <label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="kl-henti" style="width:auto"> Kumpulkan juga ujian yang sedang berjalan</label><br>
+        <button type="button" class="danger" onclick="Kelola.blokir(true)">Blokir terpilih</button> <button type="button" class="secondary" onclick="Kelola.blokir(false)">Buka blokir</button>
+      </div>
+      <div class="panel"><h3>Token untuk Peserta Terpilih (susulan)</h3>
+        <div class="field"><label for="kl-ujian">Ujian</label><select id="kl-ujian" onchange="Kelola.infoUjian()"></select></div>
+        <p class="subtitle" id="kl-ujian-info"></p>
+        <button type="button" onclick="Kelola.susulan(true)">Izinkan terpilih</button> <button type="button" class="secondary" onclick="Kelola.susulan(false)">Cabut izin</button>
+      </div>
+      <div class="panel"><h3>Akun</h3>
+        <button type="button" class="secondary" onclick="Kelola.nonaktif(true)">Nonaktifkan</button> <button type="button" class="secondary" onclick="Kelola.nonaktif(false)">Aktifkan</button> <button type="button" class="danger" onclick="Kelola.buang()">Pindahkan ke sampah</button>
+      </div>
+      <div class="panel"><h3>Sampah Peserta</h3><div id="kl-sampah" style="max-height:240px;overflow:auto"></div>
+        <button type="button" class="secondary" onclick="Kelola.sampah('pulihkan')">Pulihkan</button> <button type="button" class="danger" onclick="Kelola.sampah('hapus')">Hapus permanen</button>
+      </div>
+      <div class="panel"><h3>Ganti Nama atau Arsipkan Kelas</h3>
+        <div class="field"><label for="kl-dari">Kelas asal</label><select id="kl-dari"></select></div>
+        <div class="field"><label for="kl-ke">Nama kelas baru</label><input type="text" id="kl-ke" maxlength="60"></div>
+        <button type="button" onclick="Kelola.gantiKelas(false)">Ganti nama kelas</button> <button type="button" class="secondary" onclick="Kelola.gantiKelas(true)">Arsipkan kelas</button>
+      </div>
+      <div class="panel"><h3>Jejak Materi</h3><div id="kl-jejak"></div></div>
+      <div class="panel"><h3>Mode Pemeliharaan</h3>
+        <p class="subtitle">Peserta tidak bisa login atau memulai ujian baru. Ujian yang sedang berjalan tetap bisa diselesaikan.</p>
+        <label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="kl-mt" style="width:auto"> Aktifkan</label>
+        <div class="field"><label for="kl-mt-pesan">Pesan untuk peserta</label><input type="text" id="kl-mt-pesan" maxlength="200"></div>
+        <button type="button" onclick="Kelola.pemeliharaan()">Simpan</button>
+      </div>
+      <div class="panel"><h3>Tanda Tangan Sertifikat</h3>
+        <p class="subtitle">Kosongkan nama bila sertifikat tidak memakai tanda tangan.</p>
+        <div class="field"><label for="kl-ttd-nama">Nama penanda tangan</label><input type="text" id="kl-ttd-nama" maxlength="80"></div>
+        <div class="field"><label for="kl-ttd-jabatan">Jabatan</label><input type="text" id="kl-ttd-jabatan" maxlength="80"></div>
+        <div class="field"><label for="kl-ttd-kota">Kota</label><input type="text" id="kl-ttd-kota" maxlength="80"></div>
+        <button type="button" onclick="Kelola.sertifikat()">Simpan</button>
+      </div>
+    </section>
+
     <section id="tab-pengaturan" class="hidden">
       <h2>Pengaturan</h2>
       <p class="subtitle">Kelola akun, tampilan, dan koneksi data aplikasi.</p>
+
+      <div class="panel">
+        <h3>💾 Cadangan Data</h3>
+        <p class="subtitle">Berisi soal, ujian, peserta, dan nilai. Akun guru, foto dan berkas materi di Drive, serta pengaturan sertifikat, pemeliharaan dan kumpul otomatis tidak ikut. Berkasnya memuat password peserta, jadi simpan di tempat aman. Pulihkan hanya saat tidak ada ujian berjalan.</p>
+        <button type="button" onclick="Cadangan.unduh()">⬇ Unduh Cadangan</button>
+        <button type="button" class="danger" onclick="document.getElementById('input-cadangan').click()">⬆ Pulihkan Cadangan</button>
+        <input type="file" id="input-cadangan" accept=".json,application/json" class="hidden" onchange="Cadangan.pulihkan(this)">
+      </div>
+
+      <div class="panel">
+        <h3>⏱ Kumpul Otomatis Sesi Ditinggal</h3>
+        <p class="subtitle">Bila waktu ujian sudah habis tetapi peserta tidak mengirim (HP mati atau aplikasi ditutup), server mengumpulkannya. Yang dinilai hanya jawaban yang sudah tersimpan. Isi 0 untuk mematikan.</p>
+        <div class="field"><label for="ko-menit">Tunggu setelah waktu habis (menit)</label><input type="number" id="ko-menit" min="0" max="240" step="1"></div>
+        <p class="subtitle" id="ko-status" aria-live="polite">Memuat...</p>
+        <button type="button" onclick="KumpulOtomatis.simpan()">Simpan</button>
+        <button type="button" class="secondary" onclick="KumpulOtomatis.sekarang()">Kumpulkan sekarang</button>
+      </div>
 
       <div class="panel">
         <h3>👤 Akun Saya</h3>
@@ -1130,20 +1402,20 @@
       <div id="pilihan-soal-ujian" style="max-height:220px;overflow-y:auto;border:1px solid var(--c-line);padding:.6rem;border-radius:3px"></div>
     </div>
     <div class="row">
-      <div class="field"><label>Durasi (menit)</label><input type="number" id="ujian-durasi" value="100"></div>
+      <div class="field"><label>Durasi (menit)</label><input type="number" id="ujian-durasi" value="100"><small class="subtitle">SKD: 100 menit; 130 menit untuk disabilitas sensorik netra.</small></div>
       <div class="field"><label>Toleransi keterlambatan (menit)</label><input type="number" id="ujian-toleransi" value="10"></div>
       <input type="hidden" id="ujian-kkm" value="311">
       <div class="field"><label>Maksimal pelanggaran sebelum diblokir</label><input type="number" id="ujian-max-pelanggaran" value="3"></div>
     </div>
     <div class="field skd-ambang-box">
-      <label>Ambang Batas Kelulusan SKD <span class="subtitle" style="display:inline">— mengikuti aturan SKD CPNS terbaru (Kepmen PANRB); ubah bila ada keputusan baru</span></label>
+      <label>Ambang Batas Kelulusan SKD <span class="subtitle" style="display:inline">— mengikuti KepmenPANRB 674 Tahun 2026; ubah bila ada keputusan baru</span></label>
       <div class="row">
         <div class="field" style="flex:2"><select id="ujian-formasi" onchange="Guru.terapkanPresetAmbang()">
           <option value="umum">Formasi Umum (TWK 65 · TIU 80 · TKP 166 · Total 311)</option>
           <option value="disabilitas">Penyandang Disabilitas / Putra-Putri Papua (TIU 60 · Total 286)</option>
           <option value="cumlaude">Lulusan Terbaik (Cumlaude) / Diaspora (TIU 85 · Total 311)</option>
-          <option value="dokter">Formasi Dokter (TIU 80 · Total 311)</option>
-          <option value="abk">ABK / Rescuer / Pengamat Gunung Api (TIU 70 · Total 286)</option>
+          <option value="dokter">Formasi Dokter (tidak tercantum di 674/2026)</option>
+          <option value="abk">ABK / Rescuer / Pengamat Gunung Api (tidak tercantum di 674/2026)</option>
         </select></div>
         <div class="field"><label>TWK min</label><input type="number" id="ujian-amb-twk" min="0" value="65"></div>
         <div class="field"><label>TIU min</label><input type="number" id="ujian-amb-tiu" min="0" value="80"></div>
@@ -1159,6 +1431,7 @@
     <div class="row">
       <div class="field"><label><input type="checkbox" id="ujian-acak-soal" checked style="width:auto"> Acak urutan soal per siswa (di dalam tiap subtes)</label></div>
       <div class="field"><label><input type="checkbox" id="ujian-acak-opsi" style="width:auto"> Acak urutan opsi jawaban per siswa (CAT BKN asli tidak mengacak)</label></div>
+      <div class="field"><label><input type="checkbox" id="ujian-ulang" style="width:auto"> Jadikan Latihan Siswa (setelah ujian resmi, peserta boleh berlatih berulang; tidak masuk rekap)</label></div>
     </div>
     <div class="field">
       <label>Instruksi Remedial Tambahan (opsional, ditampilkan di bawah pesan, hanya untuk siswa yang belum lulus)</label>
@@ -1218,23 +1491,24 @@
 </div>
 
 <!-- ======================= DAFTAR SIMULASI (setelah login peserta) ======================= -->
-<div id="daftar-screen" class="skd-page hidden">
-  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Pusat Pengembangan Sistem Seleksi</p></div></div><div class="skd-userbox"><span class="skd-hello"><i class="fa-solid fa-circle-user"></i> Hello, <b class="skd-user-nama">-</b></span>
-      <button type="button" class="skd-btn skd-btn-ghost" onclick="Skd.tampilDashboard()"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
-      <button type="button" class="skd-btn skd-btn-ghost" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div></div></header>
-  <main class="skd-wrap">
-    <div id="siswa-blokir-banner" class="skd-blokir hidden" role="alert"><b>Akun Anda sedang diblokir</b> <span>Anda belum bisa mengikuti simulasi selama blokir ini aktif.</span> <span id="siswa-blokir-alasan"></span></div>
-    <h2 class="skd-h2"><i class="fa-solid fa-laptop"></i> Daftar Simulasi</h2>
-    <p class="skd-muted">Silakan pilih menu Simulasi Ujian yang tersedia.</p>
-    <div id="skd-daftar" class="skd-grid-sim"><p class="skd-muted">Memuat...</p></div>
-  </main>
+<div id="daftar-screen" class="hidden">
+  <header class="sw-hd"><div class="sw-hd-in"><div class="sw-brand"><img src="icons/bkn.png" alt="CAT BKN"><div><b>SIMULASI CAT SKD CPNS</b><span>Latihan · bukan aplikasi resmi BKN</span></div></div>
+    <button type="button" class="sw-user" onclick="PortalSkd.buka('profil')" aria-label="Buka profil" title="Profil saya"><i class="fa-solid fa-circle-user"></i><b class="skd-user-nama">-</b></button></div></header>
+  <div class="sw-wrap">
+    <aside class="sw-card sw-side" id="sw-side" aria-label="Menu peserta"></aside>
+    <main class="sw-kanan skd-wrap">
+      <div id="siswa-blokir-banner" class="skd-blokir hidden" role="alert"><b>Akun Anda sedang diblokir</b> <span>Anda belum bisa mengikuti simulasi selama blokir ini aktif.</span> <span id="siswa-blokir-alasan"></span></div>
+      <div class="sw-main" id="sw-isi" aria-live="polite"></div>
+      <div id="sw-ujianku" class="sw-main hidden"><div id="skd-daftar" class="skd-grid-sim"><p class="skd-muted">Memuat...</p></div></div>
+    </main>
+  </div>
   <div id="konfirmasi-ujian" class="hidden"><span id="konf-judul-ujian"></span><span id="konf-info-ujian"></span></div><span id="siswa-nama-label" class="hidden"></span>
   <footer class="skd-foot">Aplikasi simulasi latihan SKD CPNS &middot; bukan aplikasi resmi BKN</footer>
 </div>
 
 <!-- ======================= INFO SIMULASI ======================= -->
 <div id="info-screen" class="skd-page hidden">
-  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Pusat Pengembangan Sistem Seleksi</p></div></div><div class="skd-userbox"><span class="skd-hello"><i class="fa-solid fa-circle-user"></i> Hello, <b class="skd-user-nama">-</b></span>
+  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Latihan · bukan aplikasi resmi BKN</p></div></div><div class="skd-userbox"><span class="skd-hello"><i class="fa-solid fa-circle-user"></i> Hello, <b class="skd-user-nama">-</b></span>
       <button type="button" class="skd-btn skd-btn-ghost" onclick="Skd.tampilDashboard()"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
       <button type="button" class="skd-btn skd-btn-ghost" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div></div></header>
   <main class="skd-wrap skd-info">
@@ -1242,6 +1516,9 @@
       <div class="skd-card-h skd-h-blue"><i class="fa-solid fa-circle-info"></i> <span id="info-judul">-</span></div>
       <div class="skd-card-b">
         <p class="skd-desc" id="info-deskripsi">-</p>
+        <h4 class="skd-h4">Data Peserta</h4>
+        <div id="cat-biodata"></div>
+        <p class="skd-muted">Cocokkan data di atas. Jika tidak sesuai, lapor kepada pengawas.</p>
         <div class="skd-cols">
           <div><h4 class="skd-h4">Informasi Ujian</h4>
             <table class="skd-tbl-info"><tbody>
@@ -1258,7 +1535,7 @@
         <ul class="skd-perhatian">
           <li class="ok"><i class="fa-solid fa-check"></i> Pastikan koneksi internet stabil</li>
           <li class="ok"><i class="fa-solid fa-check"></i> Siapkan alat tulis untuk coret-coretan</li>
-          <li class="ok"><i class="fa-solid fa-check"></i> Jawaban akan tersimpan otomatis</li>
+          <li class="ok"><i class="fa-solid fa-check"></i> Jawaban tersimpan setelah menekan <b>Simpan dan Lanjutkan</b></li>
           <li class="no"><i class="fa-solid fa-xmark"></i> Jangan refresh atau tutup browser</li>
           <li class="no"><i class="fa-solid fa-xmark"></i> Ujian hanya dapat dikerjakan 1 kali</li>
           <li class="wait"><i class="fa-solid fa-clock"></i> Waktu akan berjalan otomatis setelah mulai</li>
@@ -1282,30 +1559,39 @@
 
 <!-- ======================= LAYAR UJIAN (tampilan CAT BKN) ======================= -->
 <div id="ujian-screen" class="skd-page skd-exam hidden">
-  <header class="skd-exam-head">
-    <div class="skd-exam-title"><h1 id="ujian-judul-aktif">-</h1><p>Peserta: <span id="ujian-peserta">-</span></p></div>
-    <div class="skd-exam-prog"><span class="skd-prog-teks"><b id="u-prog-teks">1 / 1</b></span><div class="skd-prog-bar"><i id="exam-progress-fill"></i></div></div>
-    <div class="skd-exam-timer"><i class="fa-solid fa-clock"></i> <b id="timer-display">--:--:--</b></div>
+  <header class="skd-exam-head cat-head">
+    <div class="cat-judul"><h1 id="ujian-judul-aktif">-</h1><span class="cat-sim">SIMULASI &middot; bukan CAT resmi BKN</span></div>
+    <div class="cat-info">
+      <div><small>Nomor Peserta</small><b id="cat-nomor">-</b></div><div><small>Nama</small><b id="ujian-peserta">-</b></div>
+      <div><small>Batas Waktu</small><b id="cat-batas">-</b></div><div><small>Jumlah Soal</small><b id="cat-jumlah">0</b></div>
+      <div><small>Dijawab</small><b id="cat-dijawab">0</b></div><div><small>Belum Dijawab</small><b id="cat-belum">0</b></div>
+    </div>
+    <div class="skd-exam-timer"><small>Sisa Waktu</small><b id="timer-display">--:--:--</b></div>
+    <button type="button" class="skd-btn cat-selesai" id="cat-selesai" onclick="CatAsli.selesai()" disabled title="Aktif setelah semua soal dijawab">Selesai Ujian</button>
+    <span class="hidden"><b id="u-prog-teks"></b><i id="exam-progress-fill"></i></span>
   </header>
+
   <div class="skd-exam-body">
+    <button type="button" class="cat-onoff" id="cat-onoff" onclick="CatAsli.navigasi()" aria-pressed="true" title="Tampilkan/sembunyikan nomor soal">On/Off</button>
     <aside class="skd-navpanel" id="skd-navpanel">
       <h3><i class="fa-solid fa-list"></i> Navigasi Soal <button type="button" class="skd-navtoggle" onclick="Skd.toggleNav()" aria-label="Tampilkan/sembunyikan navigasi"><i class="fa-solid fa-chevron-down"></i></button></h3>
       <div class="soal-grid" id="soal-grid"></div>
-      <div class="skd-legend"><span><i class="lg lg-ans"></i>Dijawab <b id="lg-jawab">0</b></span><span><i class="lg lg-rag"></i>Ragu-ragu <b id="lg-ragu">0</b></span><span><i class="lg lg-no"></i>Belum <b id="lg-kosong">0</b></span></div>
+      <div class="cat-hal hidden" id="cat-hal"><button type="button" id="cat-prev" onclick="CatAsli.geser(-1)" aria-label="Kelompok nomor sebelumnya">&#9664;</button><span id="cat-hal-teks"></span><button type="button" id="cat-next" onclick="CatAsli.geser(1)" aria-label="Kelompok nomor berikutnya">&#9654;</button></div>
+      <div class="skd-legend"><span><i class="lg lg-ans"></i>Dijawab <b id="lg-jawab">0</b></span><span><i class="lg lg-no"></i>Belum <b id="lg-kosong">0</b></span></div>
       <span id="nav-progress-teks" class="hidden"></span>
       <span id="pelanggaran-indikator" class="pelanggaran-indikator"></span>
     </aside>
     <section class="skd-qpanel">
-      <div class="skd-q-top"><h2 id="u-nomor">Soal 1 dari 1</h2><span class="skd-badge-subtes" id="u-subtes"></span>
+      <div class="skd-q-top"><span class="skd-badge-subtes" id="u-subtes"></span><h2 id="u-nomor">Soal nomor 1</h2>
         <div class="skd-font" role="group" aria-label="Ukuran teks soal"><span class="skd-font-lbl"><i class="fa-solid fa-text-height"></i> Ukuran teks</span><button type="button" id="skala-kecil" class="skd-fs" onclick="SkalaSoal.ubah(-1)" aria-label="Perkecil teks" title="Perkecil teks">A<small>&minus;</small></button><button type="button" id="skala-sedang" class="skd-fs skd-fs-nilai" onclick="SkalaSoal.reset()" aria-label="Ukuran normal" title="Klik untuk kembali ke ukuran normal"><span id="skala-nilai">100%</span></button><button type="button" id="skala-besar" class="skd-fs" onclick="SkalaSoal.ubah(1)" aria-label="Perbesar teks" title="Perbesar teks">A<small>+</small></button></div>
       </div>
       <div class="question-card" id="question-card">Memuat soal...</div>
+      <p class="cat-belum-simpan" id="cat-belum-simpan" role="status"></p>
       <div class="skd-nav">
         <button type="button" id="btn-soal-next" class="skd-btn skd-btn-save" onclick="Siswa.soalBerikutnya()"><i class="fa-solid fa-floppy-disk"></i> <span>Simpan dan Lanjutkan</span></button>
-        <label class="skd-btn skd-btn-orange skd-ragu" title="Tandai ragu-ragu"><input type="checkbox" id="chk-ragu" onchange="Siswa.toggleRagu()"><i class="fa-solid fa-flag"></i> <span>Ragu-ragu</span></label>
-        <button type="button" id="btn-soal-prev" class="skd-btn skd-btn-outline" onclick="Siswa.soalSebelumnya()"><i class="fa-solid fa-backward-step"></i> <span>Sebelumnya</span></button>
-        <button type="button" id="btn-lewatkan" class="skd-btn skd-btn-outline-red" onclick="Skd.lewatkan()"><i class="fa-solid fa-forward"></i> <span>Lewatkan</span></button>
-        <button type="button" class="skd-btn skd-btn-grey skd-btn-sm" onclick="ExamEngine.simpanSekarang()" title="Simpan jawaban sekarang"><i class="fa-regular fa-floppy-disk"></i></button>
+        <label hidden class="skd-btn skd-btn-orange skd-ragu" title="Tandai ragu-ragu"><input type="checkbox" id="chk-ragu" onchange="Siswa.toggleRagu()"><i class="fa-solid fa-flag"></i> <span>Ragu-ragu</span></label>
+        <button hidden type="button" id="btn-soal-prev" class="skd-btn skd-btn-outline" onclick="Siswa.soalSebelumnya()"><i class="fa-solid fa-backward-step"></i> <span>Sebelumnya</span></button>
+        <button type="button" id="btn-lewatkan" class="skd-btn skd-btn-outline-red" onclick="CatAsli.lewati()"><i class="fa-solid fa-forward"></i> <span>Lewatkan Soal Ini</span></button>
       </div>
     </section>
   </div>
@@ -1321,18 +1607,18 @@
 
 <!-- ======================= KONFIRMASI SELESAI TES ======================= -->
 <div id="modal-kumpul" class="skd-page skd-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="kumpul-judul">
-  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Pusat Pengembangan Sistem Seleksi</p></div></div></div></header>
+  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Latihan · bukan aplikasi resmi BKN</p></div></div></div></header>
   <main class="skd-center">
     <section class="skd-card skd-card-selesai">
       <h2 id="kumpul-judul">Konfirmasi Tes</h2>
-      <p class="skd-p">Terimakasih telah berpartisipasi dalam tes ini. Silahkan tekan tombol <mark class="skd-mark skd-mark-red">SELESAI TES</mark> untuk mengakhiri tes. Atau tekan tombol <mark class="skd-mark skd-mark-green">KEMBALI</mark> untuk kembali ke halaman tes.</p>
+      <p class="skd-p">Apakah Anda yakin ingin mengakhiri ujian? Setelah diakhiri, jawaban tidak dapat diubah lagi.</p>
       <span id="kumpul-ikon" class="hidden"></span><span id="kumpul-sub" class="hidden"></span>
-      <div class="skd-ringkas"><span>Terjawab <b id="kumpul-n-jawab">0</b></span><span>Belum dijawab <b id="kumpul-n-kosong">0</b></span><span>Ragu-ragu <b id="kumpul-n-ragu">0</b></span><span><i class="fa-regular fa-clock"></i> Sisa waktu <b id="kumpul-waktu">00:00</b></span></div>
+      <div class="skd-ringkas hidden"><span>Terjawab <b id="kumpul-n-jawab">0</b></span><span>Belum dijawab <b id="kumpul-n-kosong">0</b></span><span>Ragu-ragu <b id="kumpul-n-ragu">0</b></span><span><i class="fa-regular fa-clock"></i> Sisa waktu <b id="kumpul-waktu">00:00</b></span></div>
       <div id="kumpul-peringatan" class="skd-peringatan hidden"><p id="kumpul-peringatan-teks"></p><div class="kumpul-chips" id="kumpul-chips"></div></div>
       <label id="kumpul-cek-wrap" class="skd-cek hidden"><input type="checkbox" id="kumpul-cek" onchange="KumpulUI.cekBerubah()"><span>Saya mengerti soal yang belum dijawab akan dinilai kosong dan jawaban tidak dapat diubah lagi.</span></label>
       <div class="skd-aksi">
-        <button type="button" class="skd-btn skd-btn-red" id="kumpul-btn-ya" onclick="KumpulUI.kirim()">SELESAI TES</button>
-        <button type="button" class="skd-btn skd-btn-green" onclick="KumpulUI.tutup()">KEMBALI</button>
+        <button type="button" class="skd-btn skd-btn-red" id="kumpul-btn-ya" onclick="KumpulUI.kirim()">Ya (Saya sudah selesai menjawab soal)</button>
+        <button type="button" class="skd-btn skd-btn-green" onclick="KumpulUI.tutup()">Tidak (Saya ingin melanjutkan menjawab soal)</button>
       </div>
     </section>
   </main>
@@ -1350,7 +1636,7 @@
 
 <!-- ======================= UNGGAH BUKTI ORAK-ORIK (setelah nilai terkirim, sebelum nilai tampil) ======================= -->
 <div id="bukti-screen" class="skd-page skd-legacy hidden">
-  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Pusat Pengembangan Sistem Seleksi</p></div></div></div></header>
+  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Latihan · bukan aplikasi resmi BKN</p></div></div></div></header>
   <div class="bukti-card">
     <div class="bukti-terkirim"><i class="fa-solid fa-circle-check"></i><div><b>Jawaban Anda sudah terkirim</b><span id="bukti-terkirim-sub">Nilai Anda sudah tersimpan aman di server.</span></div></div>
     <p class="hasil-eyebrow">Langkah Terakhir</p>
@@ -1393,7 +1679,7 @@
 
 <!-- ======================= DETAIL JAWABAN (siswa) ======================= -->
 <div id="detail-screen" class="skd-page skd-legacy hidden">
-  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Pusat Pengembangan Sistem Seleksi</p></div></div><div class="skd-userbox"><span class="skd-hello"><i class="fa-solid fa-circle-user"></i> Hello, <b class="skd-user-nama">-</b></span><button type="button" class="skd-btn skd-btn-ghost" onclick="Skd.tampilDashboard()"><i class="fa-solid fa-gauge-high"></i> Dashboard</button><button type="button" class="skd-btn skd-btn-ghost" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div></div></header>
+  <header class="skd-topbar"><div class="skd-topbar-in"><div class="skd-brand"><img class="skd-logo" src="icons/bkn.png" alt="CAT BKN"><div class="skd-brand-t"><h1>SIMULASI CAT SKD CPNS</h1><p>Latihan · bukan aplikasi resmi BKN</p></div></div><div class="skd-userbox"><span class="skd-hello"><i class="fa-solid fa-circle-user"></i> Hello, <b class="skd-user-nama">-</b></span><button type="button" class="skd-btn skd-btn-ghost" onclick="Skd.tampilDashboard()"><i class="fa-solid fa-gauge-high"></i> Dashboard</button><button type="button" class="skd-btn skd-btn-ghost" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div></div></header>
   <div class="detail-wrap">
     <div class="detail-top">
       <button type="button" class="secondary" onclick="ExamEngine.tutupDetailJawaban()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Hasil</button>
@@ -1426,7 +1712,23 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=85"></script>
-<script src="skd.js?v=81"></script>
+<script src="app.js?v=96"></script>
+<script src="skd.js?v=83"></script>
+<script src="portal-skd.js?v=4"></script>
+<script src="materi-foto.js?v=1"></script>
+<script src="kisi.js?v=1"></script>
+<script src="cat-asli.js?v=1"></script>
+<script src="antre-kirim.js?v=1"></script>
+<script src="unduh-soal.js?v=1"></script>
+<script src="kelola.js?v=2"></script>
+<script src="cadangan.js?v=1"></script>
+<script src="kunci-ujian.js?v=1"></script>
+<script src="gangguan-berulang.js?v=1"></script>
+<script src="peringatan-cepat.js?v=1"></script>
+<script src="rekap-ikut.js?v=1"></script>
+<script src="latihan-guru.js?v=1"></script>
+<script src="saran.js?v=1"></script>
+<script src="pengumuman.js?v=1"></script>
+<script src="pwa.js?v=1"></script>
 </body>
 </html>

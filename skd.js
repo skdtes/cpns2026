@@ -248,10 +248,14 @@ const Skd = (function () {
   const durTeks = (m) => m + ' menit';
   async function tampilDaftar() {
     const u = state.user; if (!u || u.role !== 'siswa') return;
-    UI.tampilkan('daftar-screen');
+    if (window.PortalSkd) return PortalSkd.beranda(); // portal bergaya CBT TKA
+    return muatDaftar();
+  }
+  async function muatDaftar() {
+    const u = state.user; if (!u || u.role !== 'siswa') return;
     const cont = $('skd-daftar'); cont.innerHTML = '<p class="skd-muted">Memuat...</p>';
     let res; try { res = await api('getUjianSiswa', { siswaId: u.id }); } catch (e) { res = { ok: false, error: 'Gagal terhubung ke server.' }; }
-    if (!res || !res.ok) { cont.innerHTML = `<div class="skd-card skd-kosong"><p>${esc((res && res.error) || 'Gagal memuat daftar simulasi.')}</p><button class="skd-btn skd-btn-primary" onclick="Skd.tampilDaftar()">Coba lagi</button></div>`; return; }
+    if (!res || !res.ok) { cont.innerHTML = `<div class="skd-card skd-kosong"><p>${esc((res && res.error) || 'Gagal memuat daftar simulasi.')}</p><button class="skd-btn skd-btn-primary" onclick="Skd.muatDaftar()">Coba lagi</button></div>`; return; }
     daftarCache = res.data || [];
     if (!daftarCache.length) { cont.innerHTML = '<div class="skd-card skd-kosong"><i class="fa-solid fa-hourglass-half"></i><p>Belum ada simulasi yang tersedia untuk Anda. Hubungi pengawas/guru untuk jadwal kelas Anda.</p></div>'; return; }
     cont.innerHTML = daftarCache.map((s, i) => {
@@ -260,10 +264,13 @@ const Skd = (function () {
       const aksi = s.status === 'selesai'
         ? `<button class="skd-btn skd-btn-green" onclick="Skd.lihatHasil('${esc(s.sesiId)}')"><i class="fa-solid fa-chart-column"></i> Lihat Hasil</button>`
         : `<button class="skd-btn skd-btn-primary" onclick="Skd.tampilInfo(${i})"><i class="fa-solid fa-circle-info"></i> ${s.status === 'berlangsung' ? 'Lanjutkan Ujian' : 'Lihat Detail &amp; Mulai Ujian'}</button>`;
+      const ulang = (s.bolehUlang || s.latihanBerjalan) ? ` <button class="skd-btn skd-btn-primary skd-ulang" onclick="Skd.mulaiLatihan(${i})"><i class="fa-solid fa-rotate-right"></i> ${s.latihanBerjalan ? 'Lanjutkan Latihan' : 'Latihan'}</button>` : '';
+      const riw = (s.latihan || []);
+      const riwayat = riw.length ? `<details class="skd-lat"><summary>Riwayat latihan (${riw.length})</summary><p class="skd-muted">Tidak masuk rekap nilai maupun leaderboard.</p>${riw.map((r, n) => `<button type="button" onclick="Skd.lihatHasil('${esc(r.sesiId)}')"><span>Latihan ${n + 1} · ${esc(fmtTgl(r.waktu, true))}</span><b>${esc(String(r.total))}</b></button>`).reverse().join('')}</details>` : '';
       const chip = s.status === 'selesai' ? '<span class="skd-chip st-selesai">Sudah dikerjakan</span>' : (s.status === 'berlangsung' ? '<span class="skd-chip st-jalan">Sedang berlangsung</span>' : '');
       return `<article class="skd-card skd-sim"><div class="skd-sim-ico"><i class="fa-solid fa-file-lines"></i></div>
         <h3>${esc(s.judul)} ${chip}</h3><p class="skd-muted">Detail Simulasi :</p>
-        <ul class="skd-sim-det"><li><i class="fa-solid fa-clock skd-ic-y"></i> Durasi: ${durTeks(s.durasi)}</li><li><i class="fa-solid fa-calendar-days skd-ic-c"></i> Tanggal Tersedia: ${esc(jadwal)}</li><li><i class="fa-solid fa-circle-question skd-ic-g"></i> Total Soal: ${s.totalSoal}</li><li><i class="fa-solid fa-trophy skd-ic-y"></i> Passing Grade: ${pass}</li></ul>${aksi}</article>`;
+        <ul class="skd-sim-det"><li><i class="fa-solid fa-clock skd-ic-y"></i> Durasi: ${durTeks(s.durasi)}</li><li><i class="fa-solid fa-calendar-days skd-ic-c"></i> Tanggal Tersedia: ${esc(jadwal)}</li><li><i class="fa-solid fa-circle-question skd-ic-g"></i> Total Soal: ${s.totalSoal}</li><li><i class="fa-solid fa-trophy skd-ic-y"></i> Passing Grade: ${pass}</li></ul>${aksi}${ulang}${riwayat}</article>`;
     }).join('');
   }
   function tampilInfo(i) {
@@ -277,6 +284,17 @@ const Skd = (function () {
     $('info-materi').innerHTML = [['TWK', k.twk], ['TIU', k.tiu], ['TKP', k.tkp]].filter(x => x[1]).map(x => `<li><i class="fa-solid fa-book skd-ic-b"></i> ${esc(NAMA_SUBTES[x[0]])}<span class="skd-pill">${x[1]} soal</span></li>`).join('') || `<li>${s.totalSoal} soal</li>`;
     $('input-token-ujian').value = ''; $('token-error').textContent = '';
     $('info-btn-teks').textContent = s.status === 'berlangsung' ? 'Lanjutkan Ujian' : 'Mulai Ujian Sekarang';
+  }
+  // Latihan: tanpa token dan tanpa jadwal (seperti menu Latihan di CBT TKA).
+  async function mulaiLatihan(i) {
+    const s = daftarCache[i]; if (!s) return;
+    if (!s.latihanBerjalan) {
+      const ya = await Dialog.konfirmasi({ judul: 'Mulai latihan?', pesan: `**${s.judul}**\nLatihan hanya untuk belajar: nilainya **tidak masuk** rekap nilai, leaderboard, maupun grafik perkembangan, tetapi bisa dilihat guru.`, tipe: 'info', teksYa: 'Mulai Latihan', teksBatal: 'Batal' });
+      if (!ya) return;
+    }
+    ujianPilih = s;
+    state.ujian = { id: s.id, judul: s.judul, durasiMenit: s.durasi };
+    await Siswa.mulaiUjian();
   }
   function mintaKonfirmasiMulai() {
     const t = $('input-token-ujian').value.trim();
@@ -409,6 +427,7 @@ const Skd = (function () {
 
   async function tampilDashboard() {
     const u = state.user; if (!u || u.role !== 'siswa') return;
+    if (window.PortalSkd) return PortalSkd.buka('dashboard');
     UI.tampilkan('dash-screen'); const box = $('dash-isi'); box.innerHTML = '<p class="skd-muted">Memuat...</p>';
     const [rw, an] = await Promise.all([api('getRiwayatSkd', { siswaId: u.id }), api('getAnalisisMateri', { siswaId: u.id })]);
     const r = rw && rw.ok ? rw.data : [];
@@ -455,9 +474,11 @@ const Skd = (function () {
         <p class="cert-note">Sertifikat ini adalah hasil <b>simulasi latihan</b> dan bukan dokumen resmi Badan Kepegawaian Negara.</p>
       </div></div></section>`;
   }
-  function cetakSertifikat(list, judul) {
+  async function cetakSertifikat(list, judul) {
     if (!list.length) { toast('Tidak ada hasil untuk dicetak.', 'error'); return; }
-    const html = '<div class="cert-wrap">' + list.map(htmlSertifikat).join('') + '</div>';
+    const t = await api('getPengaturanSertifikat', {});
+    const ttd = t && t.ok && t.nama ? `<div class="cert-ttd">${t.kota ? esc(t.kota) + ', ' : ''}${tglPanjang(new Date().toISOString())}<br>${esc(t.jabatan || '')}<div class="cert-ttd-ruang"></div><b>${esc(t.nama)}</b></div>` : '';
+    const html = '<div class="cert-wrap">' + list.map(htmlSertifikat).join('').split('<p class="cert-note">').join(ttd + '<p class="cert-note">') + '</div>';
     Guru._cetakArea_(html, judul || 'Sertifikat Simulasi SKD');
     const a = $('cetak-area'); if (a) a.classList.add('cert-area');
     // Cadangan untuk peramban yang belum mendukung ukuran pada @page bernama: paksa A4 landscape tanpa margin selama pencetakan.
@@ -661,7 +682,7 @@ const Skd = (function () {
   });
 
   return { setUser, isoTgl, tglPanjang, toggleSandi, pilihPortal, buatCaptcha, tutupModal, renderSoal, qrMatrix, qrSvg, bukaKartuLogin, cetakKartuLogin,
-    tampilDaftar, tampilInfo, mintaKonfirmasiMulai, mulaiUjian, lewatkan, toggleNav, tampilHasil, lihatHasil, tampilDashboard, muatLeaderboardSiswa, sertifikatSesi, sertifikatTerpilih,
+    tampilDaftar, muatDaftar, daftarSimulasi: () => daftarCache, statusMateri, tampilInfo, mulaiLatihan, mintaKonfirmasiMulai, mulaiUjian, lewatkan, toggleNav, tampilHasil, lihatHasil, tampilDashboard, muatLeaderboardSiswa, sertifikatSesi, sertifikatTerpilih,
     muatTrenDashboard, muatTabMateri, isiPilihanSiswaMateri, muatAnalisisMateriGuru, ringkasanKelasMateri, grafikGaris, htmlAnalisisMateri, barcode39, hashHex, htmlSertifikat,
     tampilKonfirmasiData: tampilDaftar};
 })();
