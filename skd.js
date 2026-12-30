@@ -126,7 +126,7 @@ const Skd = (function () {
   // ---------------- grafik garis (SVG, tanpa pustaka) ----------------
   // series: [{ nama, warna, data:[angka|null] }]; opt: { maks, tinggi, garis:[{y,label,warna}] }
   function grafikGaris(labels, series, opt) {
-    opt = opt || {}; const W = 760, H = opt.tinggi || 280, L = 46, R = 16, T = 18, B = 54;
+    opt = opt || {}; const W = window.innerWidth < 600 ? 380 : 760, H = opt.tinggi || 280, L = 46, R = 16, T = 18, B = 54; // layar sempit: bidang lebih kecil agar tulisan terbaca
     let maks = opt.maks || Math.max(10, ...series.map(s => Math.max(0, ...s.data.filter(v => v !== null && v !== undefined).map(Number))));
     maks = Math.ceil(maks / 50) * 50 || 50;
     const n = labels.length; const x = (i) => L + (n <= 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1));
@@ -135,11 +135,25 @@ const Skd = (function () {
     for (let g = 0; g <= 5; g++) { const v = maks * g / 5, yy = y(v); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="gl"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end" class="gt">${Math.round(v)}</text>`; }
     (opt.garis || []).forEach(g => { if (g.y > 0 && g.y <= maks) { const yy = y(g.y); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${g.warna || '#dc3545'}" stroke-dasharray="6 4" stroke-width="1.4"/><text x="${W - R}" y="${yy - 4}" text-anchor="end" class="gt" fill="${g.warna || '#dc3545'}">${esc(g.label)}</text>`; } });
     labels.forEach((lb, i) => { const t = String(lb).length > 16 ? String(lb).slice(0, 15) + '…' : String(lb); s += `<text x="${x(i)}" y="${H - B + 16}" text-anchor="middle" class="gt" transform="rotate(${n > 5 ? 28 : 0} ${x(i)} ${H - B + 16})">${esc(t)}</text>`; });
+    const angka = [];
     series.forEach(se => {
       const pts = se.data.map((v, i) => (v === null || v === undefined) ? null : [x(i), y(Number(v)), Number(v), i]).filter(Boolean);
       if (pts.length > 1) s += `<polyline fill="none" stroke="${se.warna}" stroke-width="2.6" stroke-linejoin="round" points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}"/>`;
       pts.forEach(p => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="#fff" stroke="${se.warna}" stroke-width="2.4"><title>${esc(se.nama)} — ${esc(labels[p[3]])}: ${nTeks(p[2])}</title></circle>`; });
-      const last = pts[pts.length - 1]; if (last) s += `<text x="${last[0]}" y="${last[1] - 9}" text-anchor="middle" class="gv" fill="${se.warna}">${nTeks(last[2])}</text>`;
+      const last = pts[pts.length - 1]; if (last) angka.push({ x: last[0], y: last[1] - 9, warna: se.warna, teks: nTeks(last[2]) });
+    });
+    // Angka yang berdekatan dipindah ke samping titiknya lalu dijajarkan ke bawah.
+    angka.sort((a, b) => a.y - b.y);
+    const rapat = angka.map((a) => angka.some(b => b !== a && Math.abs(a.x - b.x) < 34 && Math.abs(a.y - b.y) < 22));
+    let bawah = -Infinity;
+    angka.forEach((a, i) => {
+      let x2 = a.x, y2 = a.y, jangkar = 'middle';
+      if (rapat[i]) {
+        const kiri = a.x > W - 60;
+        x2 = a.x + (kiri ? -10 : 10); jangkar = kiri ? 'end' : 'start';
+        y2 = Math.max(a.y + 13, bawah + 13); bawah = y2;
+      }
+      s += `<text x="${x2}" y="${y2}" text-anchor="${jangkar}" class="gv" fill="${a.warna}">${a.teks}</text>`;
     });
     s += '</svg><div class="skd-legend-chart">' + series.map(se => `<span><i style="background:${se.warna}"></i>${esc(se.nama)}</span>`).join('') + '</div>';
     return s;

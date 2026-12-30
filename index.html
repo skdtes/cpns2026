@@ -13,10 +13,10 @@
      dan id="app-apple-icon" di bawah ini otomatis diganti ke logo itu juga
      (lihat terapkanBranding() di app.js) -- supaya ikon Layar Utama ikut
      memakai logo terbaru, tidak perlu edit file ini secara manual lagi. -->
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=1" id="app-favicon">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1" id="app-apple-icon">
+<link rel="manifest" href="manifest.json?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=2" id="app-favicon">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2" id="app-apple-icon">
 <meta name="application-name" content="CAT SKD CPNS">
 <meta name="theme-color" content="#2a4a82">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -58,6 +58,21 @@
      saat dibutuhkan lewat muatPustaka_() di app.js. -->
 <link rel="stylesheet" href="tambahan.css?v=2">
 <link rel="stylesheet" href="portal-skd.css?v=3">
+<link rel="stylesheet" href="mewah/tombol.css?v=1">
+<link rel="stylesheet" href="mewah/dialog-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/modal-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/tombol-semua-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/pilihan-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/memuat-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/proses-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/bank-soal-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/bilah-guru.css?v=1">
+<link rel="stylesheet" href="mewah/bilah-siswa.css?v=1">
+<link rel="stylesheet" href="mewah/nama-guru-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/keterangan-mewah.css?v=1">
+<link rel="stylesheet" href="mewah/tombol-mewah-siswa.css?v=1">
+<link rel="stylesheet" href="skd-mewah.css?v=9">
+<link rel="stylesheet" href="mewah/notif-mewah.css?v=1">
 </head>
 <body>
 
@@ -445,6 +460,8 @@
           <div class="toolbar-actions">
             <label class="lb-switch" title="Bila dimatikan, siswa tidak melihat papan peringkat di dashboard mereka"><input type="checkbox" id="lb-tampil-siswa" checked onchange="Guru.simpanLeaderboardSiswa(this.checked)"> Tampilkan ke siswa</label>
             <button type="button" class="secondary" onclick="Guru.muatLeaderboard()"><i class="fa-solid fa-rotate"></i> Segarkan</button>
+            <button type="button" class="secondary" onclick="LaporanGuru.cetakLeaderboard()"><i class="fa-solid fa-print"></i> Cetak / PDF</button>
+            <button type="button" class="secondary" onclick="LaporanGuru.unduhLeaderboard()"><i class="fa-solid fa-file-excel"></i> Excel</button>
           </div>
         </div>
         <div id="lb-isi"><div class="lb-kosong"><i class="fa-solid fa-trophy"></i><p>Pilih ujian untuk melihat peringkat peserta.</p></div></div>
@@ -471,7 +488,7 @@
           <button class="secondary" title="Hitung ulang nilai semua siswa di ujian ini memakai jawaban yang sudah tersimpan, tanpa mengulang ujian -- berguna kalau ada perbaikan pada logika penilaian (mis. soal dengan opsi teracak)." onclick="Guru.hitungUlangNilai()">🔄 Hitung Ulang Nilai</button>
         </div>
         <div class="filter-bar">
-          <input type="search" id="cari-rekap" placeholder="🔍 Cari nama siswa..." oninput="Guru.renderTabelRekap_()" autocomplete="off"><label class="filter-cek" id="lbl-blokir-rekap" title="Tampilkan hanya yang diblokir"><input type="checkbox" id="blokir-rekap" onchange="Guru.renderTabelRekap_()"> 🚫 Diblokir saja <span id="blokir-rekap-jml"></span></label><select id="status-rekap" onchange="Guru.renderTabelRekap_()" title="Filter hasil: lulus/remedial atau kategori nilai" style="width:auto"><option value="">Semua Hasil</option><option value="lulus">✅ Lulus</option><option value="remedial">🔁 Remedial</option><option value="kat:istimewa">🏅 Istimewa (≥ 95)</option><option value="kat:baik">👍 Baik (≥ 76,67)</option><option value="kat:memadai">➖ Memadai (50 – 76,66)</option><option value="kat:kurang">⚠️ Kurang (&lt; 50)</option></select>
+          <input type="search" id="cari-rekap" placeholder="🔍 Cari nama siswa..." oninput="Guru.renderTabelRekap_()" autocomplete="off"><label class="filter-cek" id="lbl-blokir-rekap" title="Tampilkan hanya yang diblokir"><input type="checkbox" id="blokir-rekap" onchange="Guru.renderTabelRekap_()"> 🚫 Diblokir saja <span id="blokir-rekap-jml"></span></label><select id="status-rekap" onchange="Guru.renderTabelRekap_()" title="Filter hasil: lulus atau tidak lulus" style="width:auto"><option value="">Semua Hasil</option><option value="lulus">✅ Lulus</option><option value="remedial">❌ Tidak Lulus</option></select>
           <select id="kelas-rekap" onchange="Guru.renderTabelRekap_()" title="Filter per kelas"><option value="">Semua Kelas</option></select>
           <span class="filter-info" id="kelas-rekap-info"></span>
         </div>
@@ -516,6 +533,14 @@
         <div class="toolbar">
           <h3 style="margin:0">Analisis Butir Soal</h3>
           <button class="secondary" onclick="Guru.unduhAnalisisSoalCSV()">⬇ Unduh Excel (.xlsx)</button>
+        </div>
+        <div class="filter-bar lg-salah">
+          <strong>Unduh soal yang sering salah:</strong>
+          <select id="ss-subtes" aria-label="Subtes"><option value="">TWK &amp; TIU</option><option value="TWK">TWK</option><option value="TIU">TIU</option><option value="TKP">TKP (jarang skor 5)</option></select>
+          <select id="ss-jumlah" aria-label="Jumlah soal"><option value="10">10 soal</option><option value="20">20 soal</option><option value="30">30 soal</option><option value="0">Semua</option></select>
+          <label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="ss-kunci" checked style="width:auto"> Sertakan kunci &amp; pembahasan</label>
+          <button type="button" class="secondary" onclick="LaporanGuru.unduhSering('pdf')"><i class="fa-solid fa-print"></i> PDF</button>
+          <button type="button" class="secondary" onclick="LaporanGuru.unduhSering('word')"><i class="fa-solid fa-file-word"></i> Word</button>
         </div>
         <div id="tabel-analisis-soal">Pilih ujian terlebih dahulu.</div>
       </div>
@@ -807,6 +832,7 @@
           <div class="field"><label>Simulasi</label><select id="lg-ujian" onchange="LatihanGuru.render()"></select></div>
           <div class="field"><label>Kelas</label><select id="lg-kelas" onchange="LatihanGuru.render()"></select></div>
           <div class="field"><label>&nbsp;</label><button type="button" class="secondary" onclick="LatihanGuru.muat()"><i class="fa-solid fa-rotate"></i> Segarkan</button></div>
+          <div class="field"><label>&nbsp;</label><button type="button" class="secondary" onclick="LatihanGuru.unduh()"><i class="fa-solid fa-file-excel"></i> Unduh Excel</button></div>
         </div>
         <div id="lg-isi"></div>
       </div>
@@ -1311,7 +1337,7 @@
     <div class="dsw-chips" id="dsw-chips"></div>
     <p class="dsw-evaluasi" id="dsw-evaluasi"></p>
     <div class="detail-tabs" id="dsw-tabs-soal">
-      <button type="button" class="detail-tab active" id="dsw-tab-salah" onclick="Guru.gantiFilterDetailSiswa('salah')">Yang Salah</button>
+      <button type="button" class="detail-tab active" id="dsw-tab-salah" onclick="Guru.gantiFilterDetailSiswa('salah')">Salah / Belum Maksimal</button>
       <button type="button" class="detail-tab" id="dsw-tab-semua" onclick="Guru.gantiFilterDetailSiswa('semua')">Semua Soal</button>
     </div>
     <div id="dsw-list"></div>
@@ -1689,7 +1715,7 @@
     <p class="detail-ringkas" id="detail-ringkas-p"><span>Nilai: <strong id="detail-nilai">0</strong></span> · <span id="detail-ringkas"></span></p>
     <p class="detail-info" id="detail-info-p">Periksa jawaban Anda. Jika menurut Anda kunci jawaban keliru, catat nomor soalnya dan sampaikan ke guru.</p>
     <div class="detail-tabs" id="detail-tabs-soal">
-      <button type="button" class="detail-tab active" id="detail-tab-salah" onclick="ExamEngine.gantiFilterDetail('salah')">Yang Salah</button>
+      <button type="button" class="detail-tab active" id="detail-tab-salah" onclick="ExamEngine.gantiFilterDetail('salah')">Salah / Belum Maksimal</button>
       <button type="button" class="detail-tab" id="detail-tab-semua" onclick="ExamEngine.gantiFilterDetail('semua')">Semua Soal</button>
     </div>
     <div id="detail-list"></div>
@@ -1712,23 +1738,30 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=96"></script>
-<script src="skd.js?v=83"></script>
-<script src="portal-skd.js?v=4"></script>
+<script src="app.js?v=101"></script>
+<script src="skd.js?v=84"></script>
+<script src="portal-skd.js?v=6"></script>
 <script src="materi-foto.js?v=1"></script>
 <script src="kisi.js?v=1"></script>
 <script src="cat-asli.js?v=1"></script>
 <script src="antre-kirim.js?v=1"></script>
-<script src="unduh-soal.js?v=1"></script>
+<script src="unduh-soal.js?v=2"></script>
 <script src="kelola.js?v=2"></script>
 <script src="cadangan.js?v=1"></script>
 <script src="kunci-ujian.js?v=1"></script>
 <script src="gangguan-berulang.js?v=1"></script>
 <script src="peringatan-cepat.js?v=1"></script>
 <script src="rekap-ikut.js?v=1"></script>
-<script src="latihan-guru.js?v=1"></script>
+<script src="latihan-guru.js?v=2"></script>
+<script src="laporan-guru.js?v=1"></script>
 <script src="saran.js?v=1"></script>
 <script src="pengumuman.js?v=1"></script>
-<script src="pwa.js?v=1"></script>
+<script src="mewah/tombol.js?v=1"></script>
+<script src="mewah/tombol-semua-mewah.js?v=1"></script>
+<script src="mewah/tombol-mewah-siswa.js?v=1"></script>
+<script src="mewah/pilihan-mewah.js?v=1"></script>
+<script src="mewah/memuat-mewah.js?v=1"></script>
+<script src="pwa.js?v=2"></script>
+<script src="mewah/notif-mewah.js?v=2"></script>
 </body>
 </html>

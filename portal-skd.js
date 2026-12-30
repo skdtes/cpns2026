@@ -62,10 +62,16 @@ const PortalSkd = (function () {
   function menu() {
     const u = state.user || {};
     $('sw-side').innerHTML = `<div class="sw-prof"><button type="button" class="sw-av" onclick="PortalSkd.buka('profil')" aria-label="Buka profil">${avatar()}</button><div><b>${esc(u.nama || u.username || '-')}</b><small>${u.kelas ? esc(u.kelas) + ' · ' : ''}${esc(u.username || '')}</small></div></div>
-      <nav class="sw-nav" aria-label="Menu peserta">${MENU.map((m) => `<button type="button" data-v="${m[0]}" class="${PS.view === m[0] ? 'on' : ''}" aria-label="${m[1]}" onclick="PortalSkd.buka('${m[0]}')"><i class="fa-solid ${m[2]}"></i><span class="sw-tf">${m[1]}</span><span class="sw-ts">${m[3]}</span></button>`).join('')}
+      <button type="button" class="sw-burger" aria-expanded="false" onclick="PortalSkd.togelMenu()"><i class="fa-solid fa-bars" aria-hidden="true"></i><b id="sw-burger-judul">Menu</b><span>Menu</span></button>
+      <nav class="sw-nav" aria-label="Menu peserta" onclick="if (event.target.closest('button')) PortalSkd.togelMenu(false)">${MENU.map((m) => `<button type="button" data-v="${m[0]}" class="${PS.view === m[0] ? 'on' : ''}" aria-label="${m[1]}" onclick="PortalSkd.buka('${m[0]}')"><i class="fa-solid ${m[2]}"></i><span class="sw-tf">${m[1]}</span><span class="sw-ts">${m[3]}</span></button>`).join('')}
       <button type="button" onclick="Saran.bukaSiswa()" aria-label="Saran"><i class="fa-solid fa-comment-dots"></i><span class="sw-tf">Saran</span><span class="sw-ts">Saran</span></button></nav>
       <div class="sw-extra"><button type="button" class="sw-profil-link${PS.view === 'profil' ? ' on' : ''}" onclick="PortalSkd.buka('profil')"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Profil Saya</span></button><button type="button" class="sw-keluar" onclick="PortalSkd.keluar()"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Keluar</span></button></div>
       <button type="button" class="sw-cta" onclick="PortalSkd.buka('ujianku')"><i class="fa-solid fa-play"></i> Mulai Simulasi</button>`;
+  }
+  function togelMenu(buka) {
+    const s = $('sw-side'); if (!s) return;
+    const b = s.classList.toggle('buka', buka);
+    const t = s.querySelector('.sw-burger'); if (t) t.setAttribute('aria-expanded', String(b));
   }
   const avatar = () => PS.foto ? `<img src="${PS.foto}" alt="">` : esc(inisial((state.user || {}).nama || (state.user || {}).username));
   async function keluar() {
@@ -82,6 +88,8 @@ const PortalSkd = (function () {
     if (!state.user || state.user.role !== 'siswa') return;
     const isi = $('sw-isi'), daftar = $('sw-ujianku'); if (!isi) return;
     document.querySelectorAll('#sw-side button[data-v]').forEach((b) => b.classList.toggle('on', b.dataset.v === PS.view));
+    const aktif = PS.view === 'profil' ? PROFIL : MENU.find((x) => x[0] === PS.view);
+    if ($('sw-burger-judul') && aktif) $('sw-burger-judul').textContent = aktif[1];
     daftar.classList.toggle('hidden', PS.view !== 'ujianku');
     if (PS.view === 'ujianku') { isi.innerHTML = bungkus(judul('Simulasi yang tersedia untuk Anda. Simulasi resmi memerlukan token dari pengawas.')); return; }
     document.querySelectorAll('#sw-side .sw-profil-link').forEach((b) => b.classList.toggle('on', PS.view === 'profil'));
@@ -260,7 +268,8 @@ const PortalSkd = (function () {
     const top = d.entri || [], me = d.saya;
     const pod = (e) => e ? `<div class="sw-pod g${Math.min(3, e.peringkat)}${e.saya ? ' saya' : ''}" data-p="${Math.min(3, e.peringkat)}"><span class="sw-medal">${e.peringkat}</span>${lbAv(e)}<b class="sw-pn">${esc(e.nama)}</b><small>${esc(e.kelas)}</small><strong>${num1(e.total)}</strong><small>TKP ${num1(e.tkp)} · TIU ${num1(e.tiu)} · TWK ${num1(e.twk)}</small></div>` : '';
     const kartu = me ? `<div class="sw-card sw-me-card"><div class="sw-rank"><div><b>#${me.peringkat}</b><small>Peringkat</small></div></div><div><h3>Peringkat Anda: ${me.peringkat} dari ${d.total}</h3><p>Skor total <b>${num1(me.total)}</b> (TWK ${num1(me.twk)}, TIU ${num1(me.tiu)}, TKP ${num1(me.tkp)}).</p></div></div>` : '';
-    box.innerHTML = kartu + (top.length ? `<div class="sw-podium">${[top[1], top[0], top[2]].map(pod).join('')}</div>
+    const sembunyi = d.disembunyikan ? '<div class="sw-card sw-panel"><p>Nama Anda tidak ditampilkan pada leaderboard simulasi ini oleh guru.</p></div>' : '';
+    box.innerHTML = sembunyi + kartu + (top.length ? `<div class="sw-podium">${[top[1], top[0], top[2]].map(pod).join('')}</div>
       <div class="sw-card sw-panel"><div class="sw-wrapt"><table class="sw-t sw-r"><thead><tr><th class="sw-c">Peringkat</th><th>Nama</th><th>Kelas</th><th class="sw-c">TWK</th><th class="sw-c">TIU</th><th class="sw-c">TKP</th><th class="sw-c">Total</th><th>Status</th></tr></thead><tbody>${top.map((e) => `<tr class="${e.saya ? 'sw-me' : ''}"><td class="sw-c sw-num" data-l="Peringkat">${e.peringkat}</td><td data-l="Nama"><span class="sw-lbn">${lbAv(e)}${esc(e.nama)}</span></td><td data-l="Kelas">${esc(e.kelas)}</td><td class="sw-c" data-l="TWK">${num1(e.twk)}</td><td class="sw-c" data-l="TIU">${num1(e.tiu)}</td><td class="sw-c" data-l="TKP">${num1(e.tkp)}</td><td class="sw-c sw-num" data-l="Total">${num1(e.total)}</td><td data-l="Status">${badge(e.lulus)}</td></tr>`).join('')}</tbody></table></div></div>` : kosong('fa-trophy', 'Belum ada data peringkat untuk pilihan ini.'));
   }
 
@@ -357,7 +366,7 @@ const PortalSkd = (function () {
   const tampilAsli = UI.tampilkan;
   UI.tampilkan = function (id) { if (id !== 'daftar-screen') PS.waktu = 0; return tampilAsli.apply(UI, arguments); };
 
-  return { buka, beranda, segarkan, keluar, unduh, latihan, seri, cari, materiSaring, unduhMateri, pasangFoto, hapusFoto,
+  return { togelMenu, buka, beranda, segarkan, keluar, unduh, latihan, seri, cari, materiSaring, unduhMateri, pasangFoto, hapusFoto,
     lbPilih: (v) => { PS.lbUjian = v; $('sw-lb').innerHTML = '<div class="sw-skel" style="height:200px"></div>'; muatLb(); },
     lbScope: (v) => { PS.lbScope = v; gambar(); } };
 })();

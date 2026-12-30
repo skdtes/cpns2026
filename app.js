@@ -931,7 +931,21 @@ const SKD_TEMPLATE_ROWS_ = [
   ['TIU', 'Numerik - Berhitung', 'PG', 'Nilai dari $\\frac{1}{2} + \\frac{1}{3}$ adalah ....', '', '$\\frac{2}{5}$', '$\\frac{5}{6}$', '$\\frac{1}{6}$', '$\\frac{3}{5}$', '$\\frac{2}{3}$', 'B', '5', 'Sedang', 'Samakan penyebut: $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.'],
   ['TIU', 'Numerik - Berhitung', 'PG', 'Jika $x^{2} - 5x + 6 = 0$, maka nilai $x$ yang memenuhi adalah ....', '', '$x = 1$ atau $x = 6$', '$x = 2$ atau $x = 3$', '$x = -2$ atau $x = -3$', '$x = 2$ atau $x = -3$', '$x = 5$ atau $x = 6$', 'B', '5', 'Sedang', '$(x-2)(x-3)=0$ sehingga $x=2$ atau $x=3$.'],
   ['TIU', 'Figural - Penalaran Matriks', 'PG', 'Baris 1: ▲ | ▲▲ | ▲▲▲. Baris 2: ■ | ■■ | ■■■. Baris 3: ● | ●● | ?. Isi yang tepat untuk tanda ? adalah .... (soal bergambar: tempel gambar di kolom Gambar)', '', '●', '●●', '●●●', '■■■', '▲▲▲', 'C', '5', 'Mudah', 'Jumlah bentuk bertambah satu ke kanan; bentuk mengikuti baris.'],
-  ['TKP', 'Pelayanan Publik', 'TKP', 'Seorang warga marah karena antrean layanan panjang. Sikap Anda adalah ....', '', 'Meminta maaf dan menjelaskan alur layanan', 'Mengabaikan keluhan tersebut', 'Menyuruhnya pulang dan datang lagi', 'Membalas dengan nada tinggi', 'Mencarikan petugas lain yang lebih senior', '5,1,2,1,4', '5', 'Sedang', 'Kolom Kunci TKP berisi skor tiap opsi A..E (1–5).'],
+  ['TKP', 'Pelayanan Publik', 'TKP', 'Seorang warga marah karena antrean layanan panjang. Sikap Anda adalah ....', '', 'Meminta maaf dan menjelaskan alur layanan', 'Mengabaikan keluhan tersebut', 'Menyuruhnya pulang dan datang lagi', 'Membalas dengan nada tinggi', 'Mencarikan petugas lain yang lebih senior', '5,1,3,2,4', '5', 'Sedang', 'Kolom Kunci TKP berisi skor tiap opsi A..E (1–5).'],
+  ['TWK', 'Nasionalisme', 'PG', 'Sikap yang mencerminkan cinta tanah air di tengah arus globalisasi adalah ....', '', 'Menolak semua budaya asing', 'Terbuka pada kemajuan dan tetap menjaga identitas bangsa', 'Mengutamakan produk luar negeri', 'Menganggap budaya daerah sudah usang', 'Menghindari pergaulan antarbangsa', 'B', '5', 'Sedang', 'Cinta tanah air diwujudkan dengan tetap mempertahankan identitas nasional.'],
+  ['TWK', 'Integritas', 'PG', 'Seorang bendahara diminta atasannya membuat kuitansi fiktif. Tindakan yang mencerminkan integritas adalah ....', '', 'Membuatnya karena perintah atasan', 'Membuatnya dengan nilai yang lebih kecil', 'Menolak dengan sopan dan menjelaskan aturannya', 'Meminta rekan lain yang membuatnya', 'Menunda tanpa memberi penjelasan', 'C', '5', 'Sedang', 'Integritas berarti jujur dan konsisten antara nilai dan tindakan.'],
+  ['TWK', 'Bela Negara', 'PG', 'Contoh bela negara oleh warga sipil dalam kehidupan sehari-hari adalah ....', '', 'Hanya mengikuti latihan militer', 'Menyebarkan kabar tanpa memeriksanya', 'Menjalankan profesi dengan sungguh-sungguh dan menaati hukum', 'Menunggu perintah saat ada ancaman', 'Mengutamakan kepentingan golongan', 'C', '5', 'Mudah', 'Bela negara juga dilakukan melalui pengabdian sesuai profesi.'],
+  ['TIU', 'Verbal - Silogisme', 'PG', 'Semua pegawai wajib mengikuti upacara. Sebagian pegawai adalah guru. Simpulan yang tepat adalah ....', '', 'Semua guru adalah pegawai', 'Sebagian guru wajib mengikuti upacara', 'Semua yang mengikuti upacara adalah guru', 'Guru tidak wajib mengikuti upacara', 'Sebagian pegawai tidak wajib mengikuti upacara', 'B', '5', 'Sedang', 'Guru yang termasuk pegawai wajib mengikuti upacara.'],
+  ['TIU', 'Verbal - Analitis', 'PG', 'Lima orang mengantre. A tepat di depan B. C paling belakang. D di depan A. E di antara B dan C. Yang berada paling depan adalah ....', '', 'A', 'B', 'C', 'D', 'E', 'D', '5', 'Sedang', 'Urutannya D, A, B, E, C.'],
+  ['TIU', 'Numerik - Perbandingan Kuantitatif', 'PG', 'x = 25% dari 80 dan y = 20% dari 100. Hubungan yang benar adalah ....', '', 'x > y', 'x < y', 'x = y', 'x = 2y', 'Tidak dapat ditentukan', 'C', '5', 'Mudah', 'x = 20 dan y = 20.'],
+  ['TIU', 'Numerik - Soal Cerita', 'PG', 'Sebuah mobil menempuh 180 km dalam 3 jam. Dengan kecepatan sama, jarak yang ditempuh dalam 5 jam adalah ....', '', '240 km', '270 km', '300 km', '320 km', '360 km', 'C', '5', 'Mudah', 'Kecepatan 60 km/jam, sehingga 5 jam = 300 km.'],
+  ['TIU', 'Figural - Serial', 'PG', 'Perhatikan urutan: ▲ ▶ ▼ ◀ ▲ .... Gambar berikutnya adalah .... (soal bergambar: tempel gambar di kolom Gambar)', '', '▲', '▶', '▼', '◀', '■', 'B', '5', 'Mudah', 'Segitiga berputar 90 derajat searah jarum jam.'],
+  ['TIU', 'Figural - Analogi', 'PG', '○ berbanding ● seperti □ berbanding .... (soal bergambar: tempel gambar di kolom Gambar)', '', '□', '○', '■', '▲', '●', 'C', '5', 'Mudah', 'Bentuk tetap, bagian dalamnya diisi penuh.'],
+  ['TKP', 'Jejaring Kerja', 'TKP', 'Unit lain meminta data untuk pekerjaan bersama, sementara Anda juga sedang sibuk. Sikap Anda adalah ....', '', 'Menyepakati waktu penyerahan lalu menepatinya', 'Meminta mereka mencari data sendiri', 'Memberi data seadanya tanpa diperiksa', 'Membantu setelah atasan menegur', 'Meminta rekan lain menanganinya sambil memberi penjelasan', '5,1,2,3,4', '5', 'Sedang', 'Kolom Kunci TKP berisi skor tiap opsi A..E (1–5).'],
+  ['TKP', 'Sosial Budaya', 'TKP', 'Rekan baru berasal dari daerah lain dengan kebiasaan yang berbeda. Sikap Anda adalah ....', '', 'Menunggu dia menyesuaikan diri sendiri', 'Mengajaknya berkenalan dan menghargai kebiasaannya', 'Menjadikan kebiasaannya bahan candaan', 'Bergaul seperlunya saat ada tugas', 'Memintanya mengikuti kebiasaan mayoritas', '3,5,1,4,2', '5', 'Sedang', 'Kolom Kunci TKP berisi skor tiap opsi A..E (1–5).'],
+  ['TKP', 'Teknologi Informasi dan Komunikasi', 'TKP', 'Kantor mulai memakai aplikasi layanan baru yang belum Anda kuasai. Sikap Anda adalah ....', '', 'Tetap memakai cara lama', 'Menunggu dilatih secara resmi', 'Mempelajari panduannya, mencoba, lalu berbagi dengan rekan', 'Meminta rekan mengerjakan bagian Anda', 'Mencoba sesekali bila diminta', '1,3,5,2,4', '5', 'Sedang', 'Kolom Kunci TKP berisi skor tiap opsi A..E (1–5).'],
+  ['TKP', 'Profesionalisme', 'TKP', 'Tenggat laporan besok, tetapi Anda menemukan kesalahan data. Sikap Anda adalah ....', '', 'Mengirim apa adanya', 'Memperbaiki data dan memberi tahu atasan kondisinya', 'Menghapus bagian yang salah', 'Meminta penundaan tanpa penjelasan', 'Memperbaiki sebagian yang mudah saja', '1,5,2,3,4', '5', 'Sedang', 'Kolom Kunci TKP berisi skor tiap opsi A..E (1–5).'],
+  ['TKP', 'Anti Radikalisme', 'TKP', 'Anda menerima ajakan di grup untuk memaksakan satu pandangan dengan kekerasan. Sikap Anda adalah ....', '', 'Ikut menyebarkannya', 'Diam saja di grup', 'Keluar dari grup tanpa berbuat apa pun', 'Menolak dengan santun dan melaporkannya kepada pihak berwenang', 'Menegur pengirimnya secara pribadi', '1,2,3,5,4', '5', 'Sedang', 'Kolom Kunci TKP berisi skor tiap opsi A..E (1–5).'],
   ['', '', '', '(tambahkan baris baru di bawah sini, ikuti pola di atas)', '', '', '', '', '', '', '', '', '', '']
 ];
 // Lembar "Petunjuk Rumus" pada template Excel: cara menulis rumus matematika agar tampil rapi di layar ujian.
@@ -1890,24 +1904,25 @@ function renderLeaderboard_(d, o) {
   if (!d) return '<p class="subtitle">Data tidak tersedia.</p>';
   if (d.nonaktif) return '<div class="lb-kosong"><i class="fa-solid fa-eye-slash"></i><p>Leaderboard sedang tidak ditampilkan oleh guru.</p></div>';
   const e = d.entri || [];
-  if (!e.length) return '<div class="lb-kosong"><i class="fa-solid fa-trophy"></i><p>Belum ada peserta yang menyelesaikan ujian ini.</p></div>';
+  const catatan = d.disembunyikan ? '<div class="lb-saya-kartu belum"><div><b>Nama Anda tidak ditampilkan</b><br><span>Guru tidak menyertakan Anda pada leaderboard ujian ini.</span></div></div>' : '';
+  if (!e.length) return catatan + '<div class="lb-kosong"><i class="fa-solid fa-trophy"></i><p>Belum ada peserta yang menyelesaikan ujian ini.</p></div>';
   const medali = ['emas', 'perak', 'perunggu'], urutPodium = [1, 0, 2];
   const pod = urutPodium.filter(i => e[i]).map(i => { const x = e[i];
     return `<div class="lb-pod ${medali[i]}${x.saya ? ' saya' : ''}"><i class="fa-solid fa-crown lb-pod-ico"></i><div class="lb-pod-no">${x.peringkat}</div><div class="lb-pod-nama" title="${escapeHtml_(x.nama)}">${escapeHtml_(x.nama)}</div><div class="lb-pod-kelas">${escapeHtml_(x.kelas)}</div><div class="lb-pod-skor">${lbAngka_(x.total)}</div><div class="lb-pod-waktu"><i class="fa-regular fa-clock"></i> ${lbWaktu_(x.durasi)}</div></div>`; }).join('');
   const baris = (x, nama) => `<tr class="${x.peringkat <= 3 ? 'lb-top lb-top' + x.peringkat : ''}${x.saya ? ' lb-saya' : ''}">
       <td class="lb-no"><span class="lb-no-bulat">${x.peringkat}</span></td><td class="lb-nama">${escapeHtml_(nama || x.nama)}${x.saya ? ' <span class="lb-anda">Anda</span>' : ''}</td><td>${escapeHtml_(x.kelas || '')}</td>
       <td class="lb-n">${lbAngka_(x.twk)}</td><td class="lb-n">${lbAngka_(x.tiu)}</td><td class="lb-n">${lbAngka_(x.tkp)}</td><td class="lb-n lb-total">${lbAngka_(x.total)}</td><td class="lb-w">${lbWaktu_(x.durasi)}</td>
-      <td><span class="badge ${x.lulus ? 'ok' : 'no'}">${x.lulus ? 'Memenuhi' : 'Belum'}</span></td></tr>`;
+      <td><span class="badge ${x.lulus ? 'ok' : 'no'}">${x.lulus ? 'Memenuhi' : 'Belum'}</span></td>${o.guru ? `<td><button type="button" class="secondary lb-sembunyi" data-id="${escapeHtml_(x.siswaId)}" data-nama="${escapeHtml_(x.nama)}" onclick="LaporanGuru.sembunyikan(this)" title="Jangan tampilkan peserta ini"><i class="fa-solid fa-eye-slash"></i></button></td>` : ''}</tr>`;
   let rows = e.map(x => baris(x)).join('');
   if (o.siswa && d.saya && !e.some(x => x.saya)) {
     const nm = (typeof state !== 'undefined' && state.user && (state.user.nama || state.user.username)) || 'Anda';
     rows += `<tr class="lb-pemisah"><td colspan="9">• • •</td></tr>` + baris(Object.assign({ saya: true, kelas: (state.user && state.user.kelas) || '' }, d.saya), nm);
   }
   let ringkas = `<div class="lb-ringkas"><span><i class="fa-solid fa-users"></i> ${d.total} peserta</span><span><i class="fa-solid fa-file-lines"></i> ${escapeHtml_(d.judul || '')}</span></div>`;
-  if (o.siswa) ringkas += d.saya
+  if (o.siswa) ringkas += d.disembunyikan ? catatan : d.saya
     ? `<div class="lb-saya-kartu"><div class="lb-saya-no">#${d.saya.peringkat}</div><div><b>Peringkat Anda</b><br><span>dari ${d.total} peserta · skor ${lbAngka_(d.saya.total)} · ${lbWaktu_(d.saya.durasi)}</span></div></div>`
     : '<div class="lb-saya-kartu belum"><div><b>Anda belum menyelesaikan ujian ini</b><br><span>Selesaikan ujian untuk masuk ke papan peringkat.</span></div></div>';
-  return ringkas + `<div class="lb-podium">${pod}</div><div class="table-scroll-x"><table class="ledger lb-tabel"><thead><tr><th class="lb-no">#</th><th>Nama</th><th>Kelas</th><th class="lb-n">TWK</th><th class="lb-n">TIU</th><th class="lb-n">TKP</th><th class="lb-n">Total</th><th>Waktu</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return ringkas + `<div class="lb-podium">${pod}</div><div class="table-scroll-x"><table class="ledger lb-tabel"><thead><tr><th class="lb-no">#</th><th>Nama</th><th>Kelas</th><th class="lb-n">TWK</th><th class="lb-n">TIU</th><th class="lb-n">TKP</th><th class="lb-n">Total</th><th>Waktu</th><th>Status</th>${o.guru ? '<th>Sembunyikan</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function ambilMetaMapel_(kategori, tandaiBuatan) {
@@ -3467,6 +3482,14 @@ function skdRingkas_(rows, ambang) {
         simpan();
         return { ok: true, aktif: D.config.leaderboardSiswa };
       }
+      case 'aturLeaderboard': {
+        if (!data.ujianId || !data.pesertaId) return { ok: false, error: 'Data tidak lengkap.' };
+        D.config.lbKecuali = D.config.lbKecuali || {};
+        const daftar = (D.config.lbKecuali[data.ujianId] || []).filter(x => x !== data.pesertaId);
+        if (data.sembunyi === true || data.sembunyi === 'true') daftar.push(data.pesertaId);
+        D.config.lbKecuali[data.ujianId] = daftar; simpan();
+        return { ok: true };
+      }
       case 'getLeaderboard': {
         const sebagaiSiswa = !!data.siswaId;
         if (sebagaiSiswa && D.config.leaderboardSiswa === false) return { ok: true, data: { nonaktif: true, entri: [], total: 0, saya: null, kelasList: [] } };
@@ -3484,7 +3507,8 @@ function skdRingkas_(rows, ambang) {
           const sw = siswaMap[x.siswa_id] || {};
           terbaik[x.siswa_id] = { siswaId: x.siswa_id, nama: sw.nama || '(tidak dikenal)', kelas: sw.kelas || '-', twk: skd ? skd.twk : null, tiu: skd ? skd.tiu : null, tkp: skd ? skd.tkp : null, total, lulus: skd ? !!skd.lulus : !!x.lulus, durasi };
         });
-        const semua = Object.values(terbaik);
+        const kecuali = (D.config.lbKecuali || {})[data.ujianId] || [], tersembunyi = [];
+        const semua = Object.values(terbaik).filter(e => { if (!kecuali.includes(e.siswaId)) return true; tersembunyi.push({ siswaId: e.siswaId, nama: e.nama, kelas: e.kelas, total: e.total }); return false; });
         const kelasList = [...new Set(semua.map(e => e.kelas))].sort();
         const daftar = data.kelas ? semua.filter(e => samaTeks_(e.kelas, data.kelas)) : semua;
         daftar.sort((x, y) => (y.total - x.total) || ((x.durasi === null ? 1e12 : x.durasi) - (y.durasi === null ? 1e12 : y.durasi)) || String(x.nama).localeCompare(String(y.nama)));
@@ -3494,7 +3518,10 @@ function skdRingkas_(rows, ambang) {
         const limit = Math.max(0, Number(data.limit) || 0);
         let entri = limit ? daftar.slice(0, limit) : daftar;
         entri = entri.map(e => sebagaiSiswa ? { foto: D.foto[e.siswaId] || '', peringkat: e.peringkat, nama: e.nama, kelas: e.kelas, twk: e.twk, tiu: e.tiu, tkp: e.tkp, total: e.total, lulus: e.lulus, durasi: e.durasi, saya: String(e.siswaId) === String(data.siswaId) } : e);
-        return { ok: true, data: { judul: ujian.judul, total: daftar.length, entri, saya, kelasList } };
+        const hasil = { judul: ujian.judul, total: daftar.length, entri, saya, kelasList };
+        if (!sebagaiSiswa) hasil.tersembunyi = tersembunyi;
+        else if (kecuali.includes(data.siswaId)) hasil.disembunyikan = true;
+        return { ok: true, data: hasil };
       }
       case 'unduhCadangan': {
         const salin = JSON.parse(JSON.stringify(D)); delete salin.guru;
@@ -3824,7 +3851,7 @@ function skdRingkas_(rows, ambang) {
           id: s.id, username: s.username, password: s.password, nama: s.nama, kelas: s.kelas,
           nisn: String(s.nisn || ''), jenis_kelamin: s.jenis_kelamin || '', tempat_lahir: s.tempat_lahir || '', tanggal_lahir: s.tanggal_lahir || '',
           online: !!s.device_id, deviceId: s.device_id || '', lastPing: s.last_ping || '',
-          blokir: infoBlokirLokal(s).aktif, blokirAlasan: s.blokir_alasan || '', blokirSejak: s.blokir_sejak || ''
+          blokir: infoBlokirLokal(s).aktif, blokirAlasan: s.blokir_alasan || '', blokirSejak: s.blokir_sejak || '', nonaktif: !!s.nonaktif
         }));
         if (data.kelas) list = list.filter(s => s.kelas === data.kelas);
         return { ok: true, data: list };
@@ -4237,9 +4264,9 @@ function terapkanBranding(branding) {
   // supaya tetap ada ikon walau belum sempat diganti.
   const favicon = document.getElementById('app-favicon');
   const appleIcon = document.getElementById('app-apple-icon');
-  if (favicon) favicon.href = logoUrl || 'icons/logo-test-32.png';
+  if (favicon) favicon.href = logoUrl || 'icons/icon-32.png?v=2';
   if (appleIcon) appleIcon.href = logoUrl || 'icons/apple-touch-icon.png';
-  // Nama di bawah ikon HP (iOS) dibiarkan tetap "TKA SPENDASER" (lihat index.html & manifest.json); tidak ditimpa nama aplikasi.
+  // Nama di bawah ikon HP (iOS) tetap "CAT SKD CPNS" (lihat index.html); tidak ditimpa nama aplikasi.
 }
 
 async function muatBrandingGlobal() {
@@ -5220,8 +5247,8 @@ const Guru = {
     const now = new Date();
     const statusU = u => {
       if (u.status !== 'aktif') return 'nonaktif';
-      if (!u.mulai || !u.selesai || now < new Date(u.mulai)) return 'terjadwal';
-      return now > new Date(u.selesai) ? 'selesai' : 'berlangsung';
+      if (u.mulai && now < new Date(u.mulai)) return 'terjadwal';
+      return u.selesai && now > new Date(u.selesai) ? 'selesai' : 'berlangsung';
     };
     const hit = { berlangsung: 0, terjadwal: 0, selesai: 0, nonaktif: 0 };
     ujian.forEach(u => hit[statusU(u)]++);
@@ -5463,7 +5490,7 @@ const Guru = {
     const kv = kel.value;
     kel.innerHTML = '<option value="">Semua kelas</option>' + (res.data.kelasList || []).map(k => `<option value="${escapeHtml_(k)}">${escapeHtml_(k)}</option>`).join('');
     if (kv && (res.data.kelasList || []).includes(kv)) kel.value = kv;
-    isi.innerHTML = renderLeaderboard_(res.data, {});
+    isi.innerHTML = renderLeaderboard_(res.data, { guru: true }) + LaporanGuru.htmlTersembunyi(res.data.tersembunyi);
   },
   async simpanLeaderboardSiswa(aktif) {
     const res = await api('simpanPengaturanLeaderboard', { aktif: !!aktif });
@@ -6485,7 +6512,7 @@ const Guru = {
     document.querySelectorAll('.chk-soal-ujian').forEach(c => { c.checked = pilih.has(c.value); });
     Guru.hitungPilihSkd();
     const kurang = ['TWK', 'TIU', 'TKP'].filter(st => (Guru._poolSkd && Guru._poolSkd[st] || []).length < want[st]);
-    if (kurang.length) toast('Soal ' + kurang.join(', ') + ' di Bank Soal kurang dari jumlah yang diminta; semua yang ada dipakai. Lihat keterangan merah di bawah.', 'error');
+    if (kurang.length) toast('Soal ' + kurang.join(', ') + ' di Bank Soal kurang dari jumlah yang diminta; semua yang ada dipakai. Lihat keterangan merah di bawah.', 'warn');
   },
   terapkanPresetAmbang() {
     const p = SKD_PRESET[document.getElementById('ujian-formasi').value] || SKD_PRESET.umum;
@@ -6607,9 +6634,7 @@ const Guru = {
     const angka = data.map(r => Number(r.nilai)).filter(n => !isNaN(n) && n !== null);
     const rata = angka.length ? (angka.reduce((a, b) => a + b, 0) / angka.length) : null;
     const jmlLulus = data.filter(r => String(r.lulus) === 'true').length;
-    const hitungKat = { istimewa: 0, baik: 0, memadai: 0, kurang: 0 };
-    data.forEach(r => { hitungKat[kategoriNilai_(r.nilai).kode]++; });
-    tampilkanInfoFilter_('kelas-rekap-info', data.length, semua.length, (rata === null ? '' : 'rata-rata nilai ' + (Math.round(rata * 10) / 10) + ' • ') + jmlLulus + ' lulus, ' + (data.length - jmlLulus) + ' remedial • Istimewa ' + hitungKat.istimewa + ', Baik ' + hitungKat.baik + ', Memadai ' + hitungKat.memadai + ', Kurang ' + hitungKat.kurang);
+    tampilkanInfoFilter_('kelas-rekap-info', data.length, semua.length, (rata === null ? '' : 'rata-rata nilai ' + (Math.round(rata * 10) / 10) + ' • ') + jmlLulus + ' lulus, ' + (data.length - jmlLulus) + ' tidak lulus');
     if (data.length === 0) { cont.innerHTML = '<p class="subtitle">Tidak ada siswa yang cocok dengan kelas/pencarian ini.</p>'; return; }
     const adaKolomBukti = !!state.guru._rekapBuktiMode || semua.some(r => Array.isArray(r.bukti) && r.bukti.length);
     cont.innerHTML = `<table class="ledger"><thead><tr><th style="width:2rem"><input type="checkbox" id="rekap-pilih-semua" title="Pilih semua yang tampil" onchange="Guru.pilihSemuaRekap(this.checked)"></th><th>Nama</th><th>Kelas</th><th title="Tes Wawasan Kebangsaan">TWK</th><th title="Tes Intelegensia Umum">TIU</th><th title="Tes Karakteristik Pribadi">TKP</th><th>Total</th>${adaKolomBukti ? '<th>Bukti Orak-Orik</th>' : ''}<th>Status</th><th>Pelanggaran</th><th>Selesai</th><th>Durasi</th><th></th></tr></thead><tbody>` +
@@ -6654,9 +6679,9 @@ const Guru = {
     document.getElementById('dsw-nilai').textContent = rekap.nilai;
     const st = document.getElementById('dsw-status');
     st.className = 'badge ' + (lulus ? 'ok' : 'no');
-    st.textContent = lulus ? 'Lulus' : 'Remedial';
+    st.textContent = lulus ? 'Lulus' : 'Tidak Lulus';
     const stKat = document.getElementById('dsw-kategori');
-    if (stKat) { stKat.innerHTML = badgeKategori_(rekap.nilai); }
+    if (stKat) { stKat.innerHTML = ''; }
     document.getElementById('dsw-chips').innerHTML = '';
     document.getElementById('dsw-evaluasi').textContent = '';
     document.getElementById('dsw-list').innerHTML = '<p class="subtitle">Memuat detail jawaban...</p>';
@@ -6703,14 +6728,16 @@ const Guru = {
   renderDetailSiswa_() {
     const D = Guru._detailSiswa;
     const items = D.items;
-    const hitung = s => items.filter(it => it.status === s).length;
+    const hitung = s => items.filter(it => it.status === s && !tkpDijawab_(it)).length;
+    const tkp = ringkasTkp_(items);
     const nBenar = hitung('benar'), nSebagian = hitung('sebagian'), nSalah = hitung('salah'), nKosong = hitung('kosong'), nManual = hitung('manual');
     const nBelumBenar = items.length - nBenar;
     const chip = (kelas, jml, teks) => jml ? `<span class="dsw-chip dsw-chip-${kelas}"><strong>${jml}</strong> ${teks}</span>` : '';
     document.getElementById('dsw-chips').innerHTML =
       `<span class="dsw-chip"><strong>${items.length}</strong> soal</span>` +
       chip('benar', nBenar, 'benar') + chip('sebagian', nSebagian, 'sebagian benar') + chip('salah', nSalah, 'salah') +
-      chip('kosong', nKosong, 'tidak dijawab') + chip('manual', nManual, 'perlu dikoreksi');
+      chip('kosong', nKosong, 'tidak dijawab') + chip('manual', nManual, 'perlu dikoreksi') +
+      (tkp ? `<span class="dsw-chip">Skor TKP <strong>${tkp}</strong></span>` : '');
     const nomorBelum = [];
     items.forEach((it, i) => { if (it.status !== 'benar') nomorBelum.push(i + 1); });
     document.getElementById('dsw-evaluasi').innerHTML = nomorBelum.length
@@ -6719,7 +6746,7 @@ const Guru = {
     const f = D.filter;
     document.getElementById('dsw-tab-salah').classList.toggle('active', f === 'salah');
     document.getElementById('dsw-tab-semua').classList.toggle('active', f === 'semua');
-    document.getElementById('dsw-tab-salah').textContent = 'Yang Salah / Belum Benar (' + nBelumBenar + ')';
+    document.getElementById('dsw-tab-salah').textContent = 'Salah / Belum Maksimal (' + nBelumBenar + ')';
     document.getElementById('dsw-tab-semua').textContent = 'Semua Soal (' + items.length + ')';
     const tampil = [];
     items.forEach((it, i) => { if (f === 'semua' || it.status !== 'benar') tampil.push({ it, no: i + 1 }); });
@@ -6746,7 +6773,7 @@ const Guru = {
   _htmlLembarSiswa_(rekap, items, filter, judulUjian, opsi) {
     const esc = escapeHtml_;
     const lulus = String(rekap.lulus) === 'true';
-    const hitung = st => items.filter(it => it.status === st).length;
+    const hitung = st => items.filter(it => it.status === st && !tkpDijawab_(it)).length;
     const chip = (jml, teks) => jml ? `<span class="cp-chip"><strong>${jml}</strong> ${teks}</span>` : '';
     const nomorBelum = [];
     items.forEach((it, i) => { if (it.status !== 'benar') nomorBelum.push(i + 1); });
@@ -6757,8 +6784,8 @@ const Guru = {
     const kartu = (tampil.length && !semuaBenar)
       ? tampil.map(x => ExamEngine.htmlItemDetail_(x.it, x.no, { guru: !(opsi && opsi.siswa) })).join('')
       : '<p class="cp-kosong">Semua jawaban siswa ini benar. Tidak ada soal yang perlu dievaluasi.</p>';
-    const status = `<span class="cp-status ${lulus ? 'cp-lulus' : 'cp-remedial'}">${lulus ? 'Lulus' : 'Remedial'}</span>`;
-    const ringkas = `<div class="cp-ringkas"><span class="cp-chip"><strong>${items.length}</strong> soal</span>${chip(hitung('benar'), 'benar')}${chip(hitung('sebagian'), 'sebagian benar')}${chip(hitung('salah'), 'salah')}${chip(hitung('kosong'), 'tidak dijawab')}${chip(hitung('manual'), 'perlu dikoreksi')}</div>
+    const status = `<span class="cp-status ${lulus ? 'cp-lulus' : 'cp-remedial'}">${lulus ? 'Lulus' : 'Tidak Lulus'}</span>`;
+    const ringkas = `<div class="cp-ringkas"><span class="cp-chip"><strong>${items.length}</strong> soal</span>${chip(hitung('benar'), 'benar')}${chip(hitung('sebagian'), 'sebagian benar')}${chip(hitung('salah'), 'salah')}${chip(hitung('kosong'), 'tidak dijawab')}${chip(hitung('manual'), 'perlu dikoreksi')}${ringkasTkp_(items) ? `<span class="cp-chip">Skor TKP <strong>${ringkasTkp_(items)}</strong></span>` : ''}</div>
       <p class="cp-evaluasi">${nomorBelum.length ? `<strong>Perlu dievaluasi (nomor pada lembar siswa ini):</strong> ${nomorBelum.join(', ')}.` : '<strong>Semua jawaban benar.</strong>'}</p>
       ${semuaBenar ? '' : `<h3 class="cp-sub">${filter === 'semua' ? 'Seluruh Soal' : 'Soal yang Perlu Dievaluasi'} (${tampil.length})</h3>`}
       <section class="cp-soal">${kartu}</section>`;
@@ -6876,13 +6903,13 @@ const Guru = {
       const baris = berhasil.map((x, n) => {
         const lulus = String(x.r.lulus) === 'true';
         const belum = x.items.filter(it => it.status !== 'benar').length;
-        return `<tr><td class="cp-c">${n + 1}</td><td>${esc(x.r.nama || '-')}</td><td class="cp-c">${esc(x.r.kelas || '-')}</td><td class="cp-c"><strong>${esc(String(x.r.nilai))}</strong></td><td class="cp-c">${lulus ? 'Lulus' : 'Remedial'}</td><td class="cp-c">${labelKategori_(x.r.nilai)}</td><td class="cp-c">${belum} / ${x.items.length}</td></tr>`;
+        return `<tr><td class="cp-c">${n + 1}</td><td>${esc(x.r.nama || '-')}</td><td class="cp-c">${esc(x.r.kelas || '-')}</td><td class="cp-c"><strong>${esc(String(x.r.nilai))}</strong></td><td class="cp-c">${lulus ? 'Lulus' : 'Tidak Lulus'}</td><td class="cp-c">${belum} / ${x.items.length}</td></tr>`;
       }).join('');
       const cover = `<section class="cp-cover">${kop}
         <h2 class="cp-judul">Detail Jawaban Siswa — ${esc(labelKelas)}</h2>
         <p class="cp-cover-ujian">${esc(judulUjian)}</p>
         <p class="cp-cover-petunjuk">Cari nama Anda pada daftar di bawah, lalu buka halaman berisi nama tersebut: di sana tertera soal yang dijawab salah, jawaban yang dipilih, kunci jawaban, dan pembahasan. Daftar berurutan sama dengan urutan halaman.</p>
-        <table class="cp-daftar"><thead><tr><th class="cp-c">No</th><th>Nama</th><th class="cp-c">Kelas</th><th class="cp-c">Nilai</th><th class="cp-c">Status</th><th class="cp-c">Kategori</th><th class="cp-c">Soal belum benar</th></tr></thead><tbody>${baris}</tbody></table>
+        <table class="cp-daftar"><thead><tr><th class="cp-c">No</th><th>Nama</th><th class="cp-c">Kelas</th><th class="cp-c">Nilai</th><th class="cp-c">Status</th><th class="cp-c">Soal belum benar</th></tr></thead><tbody>${baris}</tbody></table>
         ${gagal.length ? `<p class="cp-evaluasi"><strong>Detail tidak dapat dimuat:</strong> ${gagal.map(r => esc(r.nama || '-')).join(', ')}. Coba cetak ulang.</p>` : ''}
         <div class="cp-foot"><span>Dicetak dari ${esc(namaSekolah)}</span><span>${esc(waktu)}</span></div></section>`;
       const bagian = berhasil.map(x => {
@@ -6959,30 +6986,30 @@ const Guru = {
       const items = hasil[i];
       if (!items) { tanpaData++; return; }
       no++;
-      const hitung = s => items.filter(it => it.status === s).length;
+      const hitung = s => items.filter(it => it.status === s && !tkpDijawab_(it)).length;
       const nomorBelum = [];
       items.forEach((it, k) => {
         if (it.status === 'benar') return;
         nomorBelum.push(k + 1);
         salah.push([no, r.nama || '', r.kelas || '', k + 1, potong(teksPolos(it.pertanyaan)), potong(jawabanTeks(it)), potong(kunciTeks(it)),
-          label[it.status] || it.status, it.skor, it.bobot, potong(teksPolos(it.pembahasan || ''))]);
+          tkpDijawab_(it) ? 'Skor ' + it.skor + ' dari ' + it.bobot : label[it.status] || it.status, it.skor, it.bobot, potong(teksPolos(it.pembahasan || ''))]);
       });
       const lulus = String(r.lulus) === 'true';
-      ringkasan.push([no, r.nama || '', r.kelas || '', Number(r.nilai), lulus ? 'Lulus' : 'Remedial', labelKategori_(r.nilai), items.length,
-        hitung('benar'), hitung('sebagian'), hitung('salah'), hitung('kosong'), hitung('manual'), nomorBelum.join(', ')]);
+      ringkasan.push([no, r.nama || '', r.kelas || '', Number(r.nilai), lulus ? 'Lulus' : 'Tidak Lulus', items.length,
+        hitung('benar'), hitung('sebagian'), hitung('salah'), hitung('kosong'), hitung('manual'), items.filter(it => it.tipe === 'tkp').reduce((a, it) => a + (Number(it.skor) || 0), 0), nomorBelum.join(', ')]);
     });
     if (!ringkasan.length) { toast('Gagal mengambil detail jawaban. Coba lagi.', 'error'); return; }
 
     const wb = XLSX.utils.book_new();
-    const wsR = XLSX.utils.aoa_to_sheet([['No', 'Nama', 'Kelas', 'Nilai', 'Keterangan', 'Kategori', 'Jumlah Soal', 'Benar', 'Sebagian Benar', 'Salah', 'Tidak Dijawab', 'Perlu Dikoreksi', 'Nomor Soal yang Perlu Dievaluasi (urutan di lembar siswa)'], ...ringkasan]);
-    wsR['!cols'] = [5, 30, 10, 8, 12, 12, 12, 8, 14, 8, 14, 15, 40].map(w => ({ wch: w }));
+    const wsR = XLSX.utils.aoa_to_sheet([['No', 'Nama', 'Kelas', 'Nilai', 'Keterangan', 'Jumlah Soal', 'Benar', 'Sebagian Benar', 'Salah', 'Tidak Dijawab', 'Perlu Dikoreksi', 'Skor TKP', 'Nomor Soal yang Perlu Dievaluasi (urutan di lembar siswa)'], ...ringkasan]);
+    wsR['!cols'] = [5, 30, 10, 8, 12, 12, 8, 14, 8, 14, 15, 10, 40].map(w => ({ wch: w }));
     wsR['!freeze'] = { xSplit: 0, ySplit: 1 };
     XLSX.utils.book_append_sheet(wb, wsR, 'Ringkasan');
     const wsS = XLSX.utils.aoa_to_sheet([['No', 'Nama', 'Kelas', 'No. Soal (urutan siswa)', 'Pertanyaan', 'Jawaban Siswa', 'Kunci Jawaban', 'Status', 'Skor', 'Bobot', 'Pembahasan'], ...salah]);
     wsS['!cols'] = [5, 30, 10, 12, 60, 40, 40, 15, 8, 8, 50].map(w => ({ wch: w }));
     wsS['!freeze'] = { xSplit: 0, ySplit: 1 };
     wsS['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(salah.length, 1), c: 10 } }) };
-    XLSX.utils.book_append_sheet(wb, wsS, 'Jawaban Salah');
+    XLSX.utils.book_append_sheet(wb, wsS, 'Perlu Dievaluasi');
     const bersih = t => String(t).replace(/[\\/:*?"<>|]+/g, '-').trim().slice(0, 60);
     const kelasFilter = document.getElementById('kelas-rekap')?.value || '';
     XLSX.writeFile(wb, 'evaluasi-jawaban-' + bersih(judulUjian) + (kelasFilter ? '-' + bersih(kelasFilter) : '') + '.xlsx');
@@ -7230,7 +7257,7 @@ const Guru = {
         saat membuat soal di Bank Soal, supaya guru bisa melihat soal mana yang ternyata lebih sulit/mudah dari
         perkiraan awal.</p>
       <table class="ledger"><thead><tr>
-        <th>No</th><th>Pertanyaan</th><th>Tipe</th><th>Sulit (Guru)</th><th>Benar</th><th>Sebagian</th><th>Salah</th><th>Kosong</th><th>% Benar</th><th>Sulit (Otomatis)</th>
+        <th>No</th><th>Pertanyaan</th><th>Tipe</th><th>Sulit (Guru)</th><th>Benar / Skor 5</th><th>Sebagian / Skor 1–4</th><th>Salah</th><th>Kosong</th><th>% Benar / Skor 5</th><th>Sulit (Otomatis)</th>
       </tr></thead><tbody>` +
       data.map(s => `<tr>
         <td>${s.nomor}</td>
@@ -7239,10 +7266,10 @@ const Guru = {
         <td>${labelKesulitan(s.tingkatKesulitanGuru)}</td>
         <td>${s.jumlahBenar}</td>
         <td>${s.jumlahSebagianBenar}</td>
-        <td>${s.jumlahSalah}</td>
+        <td>${s.tipe === 'tkp' ? '–' : s.jumlahSalah}</td>
         <td>${s.jumlahKosong}</td>
         <td><strong>${s.persenBenar}%</strong></td>
-        <td><span class="badge ${badgeKesulitan[s.kesulitanOtomatis] || ''}">${labelKesulitanOtomatis[s.kesulitanOtomatis] || s.kesulitanOtomatis}</span></td>
+        <td>${s.tipe === 'tkp' ? '–' : `<span class="badge ${badgeKesulitan[s.kesulitanOtomatis] || ''}">${labelKesulitanOtomatis[s.kesulitanOtomatis] || s.kesulitanOtomatis}</span>`}</td>
       </tr>`).join('') + `</tbody></table>`;
   },
 
@@ -7250,13 +7277,13 @@ const Guru = {
     const data = state.guru._analisisSoal;
     if (!data || data.length === 0) { toast('Tidak ada data untuk diunduh.', 'error'); return; }
     const labelOto = { mudah: 'Mudah', sedang: 'Sedang', sulit: 'Sulit', '-': '-' };
-    const headers = ['No', 'Pertanyaan', 'Tipe', 'Tingkat Kesulitan (Guru)', 'Jumlah Benar', 'Jumlah Sebagian Benar', 'Jumlah Salah', 'Jumlah Kosong', 'Persen Benar (%)', 'Tingkat Kesulitan (Otomatis)'];
+    const headers = ['No', 'Pertanyaan', 'Tipe', 'Tingkat Kesulitan (Guru)', 'Jumlah Benar / Skor 5', 'Jumlah Sebagian / Skor 1-4', 'Jumlah Salah', 'Jumlah Kosong', 'Persen Benar / Skor 5 (%)', 'Tingkat Kesulitan (Otomatis)'];
     const rows = data.map(s => {
       const persen = parseFloat(String(s.persenBenar).replace('%', ''));
       return [
         s.nomor, String(bersihkanHtml_(s.pertanyaan)), labelTipe(s.tipe), labelKesulitan(s.tingkatKesulitanGuru),
         Number(s.jumlahBenar) || 0, Number(s.jumlahSebagianBenar) || 0, Number(s.jumlahSalah) || 0, Number(s.jumlahKosong) || 0,
-        isNaN(persen) ? '' : persen, labelOto[s.kesulitanOtomatis] || s.kesulitanOtomatis
+        isNaN(persen) ? '' : persen, s.tipe === 'tkp' ? '-' : labelOto[s.kesulitanOtomatis] || s.kesulitanOtomatis
       ];
     });
     const ok = await unduhXlsxRapi_('analisis-soal-' + namaUjianUntukFile_('pilih-ujian-analisis') + '.xlsx', 'Analisis Soal', headers, rows,
@@ -7273,7 +7300,7 @@ const Guru = {
     tampilkanInfoFilter_('kelas-analisis-info', siswaList.length, semuaSiswa.length);
     if (siswaList.length === 0) { cont.innerHTML = '<p class="subtitle">Tidak ada siswa yang cocok dengan kelas/pencarian ini.</p>'; return; }
     const simbol = { benar: '<span class="jwb-cell jwb-benar">✔</span>', sebagian: '<span class="jwb-cell jwb-sebagian">◐</span>', salah: '<span class="jwb-cell jwb-salah">✘</span>', kosong: '<span class="jwb-cell jwb-kosong">–</span>', na: '<span class="jwb-cell jwb-kosong">–</span>' };
-    cont.innerHTML = `<p class="subtitle">✔ = benar &nbsp; ◐ = sebagian benar (hanya soal uraian) &nbsp; ✘ = salah &nbsp; – = tidak dijawab.</p>
+    cont.innerHTML = `<p class="subtitle">✔ = benar (TKP: skor 5) &nbsp; ◐ = TKP skor 1–4 &nbsp; ✘ = salah &nbsp; – = tidak dijawab.</p>
       <div class="table-scroll-x"><table class="ledger"><thead><tr>
         <th>Nama</th><th>Kelas</th><th>Nilai</th>` + soalList.map(s => `<th title="${escapeHtml_(bersihkanHtml_(s.pertanyaan))}">No ${s.nomor}</th>`).join('') + `
       </tr></thead><tbody>` +
@@ -7295,7 +7322,7 @@ const Guru = {
     const rows = urut.map((sw, i) => {
       const nilai = Number(sw.nilai);
       return [i + 1, sw.nama || '', sw.kelas || '', isNaN(nilai) ? sw.nilai : nilai,
-        ...soalList.map(s => labelSimbol[sw.jawabanDetail[s.soalId]] || 'Kosong')];
+        ...soalList.map(s => { const v = sw.jawabanDetail[s.soalId]; if (s.tipe === 'tkp' && (v === 'benar' || v === 'sebagian')) return v === 'benar' ? 'Skor 5' : 'Skor 1-4'; return labelSimbol[v] || 'Kosong'; })];
     });
     const ok = await unduhXlsxRapi_('analisis-jawaban-' + namaUjianUntukFile_('pilih-ujian-analisis') + '.xlsx', 'Analisis Jawaban', headers, rows,
       [5, 30, 10, 8, ...soalList.map(() => 9)]);
@@ -8322,7 +8349,7 @@ function labelKategori(k) {
   return { kuis: 'Kuis', ulangan_harian: 'Ulangan Harian', uts: 'UTS', uas: 'UAS' }[String(k || '').toLowerCase()] || k;
 }
 function labelTipe(t) {
-  return { pilihan_ganda: 'PG Biasa', checkbox: 'PG Kompleks', benar_salah: 'Benar/Salah', menjodohkan: 'Mencocokkan', uraian: 'Essay' }[t] || t;
+  return { pilihan_ganda: 'PG Biasa', checkbox: 'PG Kompleks', benar_salah: 'Benar/Salah', menjodohkan: 'Mencocokkan', uraian: 'Essay', tkp: 'TKP' }[t] || t;
 }
 // Urutan & label tab tipe soal dipakai di halaman "Kelola Soal" (grid mapel) —
 // lihat Guru.gantiTipeTabKelola & render tab di UI.htmlTipeTabs.
@@ -9860,12 +9887,13 @@ const ExamEngine = {
   renderDetailJawaban() {
     const items = ExamEngine.detailItems;
     const nSalah = items.filter(it => it.status !== 'benar').length;
-    const nBenar = items.length - nSalah;
-    document.getElementById('detail-ringkas').textContent = items.length + ' soal · ' + nBenar + ' benar · ' + nSalah + ' perlu diperiksa';
+    const nBenar = items.filter(it => it.status === 'benar' && it.tipe !== 'tkp').length;
+    const tkp = ringkasTkp_(items);
+    document.getElementById('detail-ringkas').textContent = items.length + ' soal · ' + nBenar + ' benar' + (tkp ? ' (TWK/TIU) · skor TKP ' + tkp : '') + ' · ' + nSalah + ' perlu diperiksa';
     const f = ExamEngine.detailFilter;
     document.getElementById('detail-tab-salah').classList.toggle('active', f === 'salah');
     document.getElementById('detail-tab-semua').classList.toggle('active', f === 'semua');
-    document.getElementById('detail-tab-salah').textContent = 'Yang Salah / Belum Benar (' + nSalah + ')';
+    document.getElementById('detail-tab-salah').textContent = 'Salah / Belum Maksimal (' + nSalah + ')';
     document.getElementById('detail-tab-semua').textContent = 'Semua Soal (' + items.length + ')';
     const tampil = [];
     items.forEach((it, i) => { if (f === 'semua' || it.status !== 'benar') tampil.push({ it, no: i + 1 }); });
@@ -9880,6 +9908,7 @@ const ExamEngine = {
     // opsiTampil.guru = true: dipakai di Portal Guru (Detail Jawaban per siswa) -> kata ganti "Anda" diganti "siswa".
     const G = !!(opsiTampil && opsiTampil.guru);
     const label = { benar: 'Benar', salah: 'Salah', sebagian: 'Sebagian benar', kosong: 'Tidak dijawab', manual: G ? 'Perlu dikoreksi' : 'Dikoreksi guru' }[it.status] || it.status;
+    const labelTampil = tkpDijawab_(it) ? 'Skor ' + it.skor + ' dari ' + it.bobot : label;
     const opsiObj = (o) => (o && typeof o === 'object') ? o : { teks: o || '', gambar: '' };
     let isi = '';
     if (it.tipe === 'pilihan_ganda' || it.tipe === 'benar_salah' || it.tipe === 'checkbox' || it.tipe === 'tkp') {
@@ -9889,7 +9918,7 @@ const ExamEngine = {
         const item = opsiObj(o);
         const benar = kunci.indexOf(i) !== -1;
         const pilih = dipilih.indexOf(i) !== -1;
-        const kelas = benar ? 'dj-benar' : (pilih ? 'dj-salah' : '');
+        const kelas = benar ? 'dj-benar' : (pilih ? (it.tipe === 'tkp' ? 'dj-tkp' : 'dj-salah') : '');
         let tag = benar && pilih ? (G ? 'Dipilih siswa · Kunci' : 'Jawaban Anda · Kunci') : (benar ? 'Kunci jawaban' : (pilih ? (G ? 'Dipilih siswa' : 'Jawaban Anda') : ''));
         if (it.tipe === 'tkp' && it.skorOpsi) tag = (tag ? tag + ' · ' : '') + 'Skor ' + it.skorOpsi[i];
         return `<div class="opsi-item opsi-readonly dj-opsi ${kelas}">
@@ -9925,8 +9954,8 @@ const ExamEngine = {
     return `<article class="dj-card dj-status-${it.status}">
       <header class="dj-head">
         <span class="dj-no">Soal ${no}</span>
-        <span class="dj-badge dj-badge-${it.status}">${label}</span>
-        <span class="dj-skor">Skor ${it.skor} / ${it.bobot}</span>
+        <span class="dj-badge dj-badge-${it.status}">${labelTampil}</span>
+        ${tkpDijawab_(it) ? '<span class="dj-skor">TKP</span>' : `<span class="dj-skor">Skor ${it.skor} / ${it.bobot}</span>`}
       </header>
       <div class="pertanyaan">${kontenSoalHtml(it.pertanyaan)}</div>
       ${it.gambar ? tagGambarAman_(it.gambar, 'gambar-soal', 'Gambar soal') + '<div class="dj-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Ketuk gambar untuk memperbesar</div>' : ''}
@@ -10022,6 +10051,12 @@ function simpanCacheLokal() {
 }
 function ambilCacheLokal(sesiId) {
   try { return JSON.parse(localStorage.getItem('cbt_cache_' + sesiId) || '{}'); } catch (e) { return {}; }
+}
+// SKD: soal TKP tidak mengenal benar/salah, hanya skor 1-5.
+function tkpDijawab_(it) { return it.tipe === 'tkp' && it.status !== 'kosong'; }
+function ringkasTkp_(items) {
+  const t = items.filter(it => it.tipe === 'tkp');
+  return t.length ? t.reduce((a, it) => a + (Number(it.skor) || 0), 0) + ' dari ' + t.reduce((a, it) => a + (Number(it.bobot) || 0), 0) : '';
 }
 function hapusCacheLokal(sesiId) { localStorage.removeItem('cbt_cache_' + sesiId); }
 

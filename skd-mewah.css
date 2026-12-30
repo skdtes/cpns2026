@@ -1,0 +1,119 @@
+/* Tampilan mewah bergaya CBT TKA untuk SKD (navy + emas). Hanya tampilan; layar ujian CAT tidak disentuh. */
+:root { --mw-navy:#14315c; --mw-navy2:#24528f; --mw-emas:#e9b949; --mw-emas2:#ffe39a; --mw-hero:linear-gradient(125deg,#0f2547 0%,#1d4479 55%,#2f66a8 100%); }
+
+/* ---------- LOGIN ---------- */
+#login-screen.skd-login { position: relative; background: radial-gradient(1200px 500px at 50% 110%, #dfe8f5, #f2f4f8 70%); }
+#login-screen.skd-login::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 190px; background: linear-gradient(115deg, transparent 0 24%, rgba(255,255,255,.06) 24% 31%, transparent 31%), var(--mw-hero); border-bottom: 3px solid var(--mw-emas); }
+#login-screen.skd-login .skd-login-wrap { position: relative; z-index: 1; }
+#login-screen .skd-login-card { border: 1px solid rgba(233,185,73,.45); border-radius: 18px; box-shadow: 0 30px 60px -28px rgba(15,37,71,.55), 0 4px 14px rgba(15,37,71,.08); }
+#login-screen .skd-login-logo { filter: drop-shadow(0 8px 14px rgba(15,37,71,.3)); }
+#login-screen h1 { color: var(--mw-navy); letter-spacing: .03em; }
+#login-screen h1::after { content: ''; display: block; width: 64px; height: 3px; margin: .5rem auto 0; border-radius: 3px; background: linear-gradient(90deg, var(--mw-emas), var(--mw-emas2)); }
+#login-screen .skd-ig input { border-width: 0 0 1.5px; border-style: solid; border-color: #cfd8e6; border-radius: 8px 8px 0 0; background: #f8fafd; }
+#login-screen .skd-ig input:focus { border-color: var(--mw-emas); outline: none; background: #fffdf6; box-shadow: 0 6px 12px -8px rgba(233,185,73,.9); }
+#login-screen .skd-btn-primary { border-radius: 999px; background: var(--mw-hero); border: 1.5px solid var(--mw-emas); box-shadow: 0 12px 22px -10px rgba(15,37,71,.75); letter-spacing: .08em; }
+#login-screen .skd-btn-primary:hover { filter: brightness(1.12); }
+
+/* ---------- PESERTA: menu samping bermedali ---------- */
+#daftar-screen .sw-side { border: 1px solid rgba(233,185,73,.5); background: linear-gradient(180deg,#fff,#fffcf3); box-shadow: 0 22px 44px -22px rgba(15,37,71,.45); }
+#daftar-screen .sw-nav button { font-weight: 600; color: #243654; border: 1px solid transparent; }
+#daftar-screen .sw-nav button i { width: 28px; height: 28px; flex: 0 0 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; color: #fff; font-size: .82rem; background: linear-gradient(145deg,var(--m1,#4f8ef7),var(--m2,#1d4fb8)); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 5px 9px -4px var(--m2,#1d4fb8); }
+#daftar-screen .sw-nav button:nth-child(10n+1) { --m1:#ffa94d; --m2:#d9620b; }
+#daftar-screen .sw-nav button:nth-child(10n+2) { --m1:#f3c969; --m2:#b9851d; }
+#daftar-screen .sw-nav button:nth-child(10n+3) { --m1:#3ddc97; --m2:#0f8a57; }
+#daftar-screen .sw-nav button:nth-child(10n+4) { --m1:#2fd3c5; --m2:#0b7f78; }
+#daftar-screen .sw-nav button:nth-child(10n+5) { --m1:#5ea2ff; --m2:#1f57c3; }
+#daftar-screen .sw-nav button:nth-child(10n+6) { --m1:#8f8cff; --m2:#4a43c9; }
+#daftar-screen .sw-nav button:nth-child(10n+7) { --m1:#c48bff; --m2:#7a2fc4; }
+#daftar-screen .sw-nav button:nth-child(10n+8) { --m1:#ffd257; --m2:#c68a00; }
+#daftar-screen .sw-nav button:nth-child(10n+9) { --m1:#ff7eb0; --m2:#c32762; }
+#daftar-screen .sw-nav button:hover { background: #fff6dd; }
+#daftar-screen .sw-nav button.on { background: linear-gradient(180deg,#fff,#fff4d4); color: var(--mw-navy); border-color: var(--mw-emas); box-shadow: 0 10px 18px -10px rgba(185,133,29,.75); }
+#daftar-screen .sw-nav button.on i { color: #fff; }
+#daftar-screen .sw-nav button.on::after { content: '★'; margin-left: auto; color: var(--mw-emas); font-size: .8rem; }
+
+/* ---------- PESERTA: banner, kartu, tombol ---------- */
+#daftar-screen .sw-hero { background: var(--mw-hero); border: 1px solid rgba(233,185,73,.55); border-bottom: 3px solid var(--mw-emas); }
+#daftar-screen .sw-hero small, #daftar-screen .sw-head small { color: var(--mw-emas2); }
+#daftar-screen .sw-hero .sw-btn:not(.ghost) { background: linear-gradient(180deg,var(--mw-emas2),var(--mw-emas)); color: #3a2a00; box-shadow: 0 10px 18px -8px rgba(233,185,73,.9); }
+#daftar-screen .sw-head { background: var(--mw-hero); border: 0; border-bottom: 3px solid var(--mw-emas); }
+#daftar-screen .sw-head h2 { color: #fff; }
+#daftar-screen .sw-head p { color: #d5e2f5; }
+#daftar-screen .sw-card { position: relative; border: 1px solid rgba(233,185,73,.3); box-shadow: 0 20px 40px -24px rgba(15,37,71,.45), 0 2px 8px rgba(15,37,71,.05); }
+#daftar-screen .sw-card::before { content: ''; position: absolute; left: 18px; top: -1px; width: 46px; height: 3px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg,var(--mw-emas),var(--mw-emas2)); }
+#daftar-screen .sw-ki { background: linear-gradient(145deg,#5ea2ff,#1f57c3) !important; color: #fff !important; box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 8px 14px -7px rgba(15,37,71,.7); }
+#daftar-screen .sw-kpi:nth-child(4n+1) .sw-ki { background: linear-gradient(145deg,#3ddc97,#0f8a57) !important; }
+#daftar-screen .sw-kpi:nth-child(4n+3) .sw-ki { background: linear-gradient(145deg,#c48bff,#7a2fc4) !important; }
+#daftar-screen .sw-kpi:nth-child(4n+4) .sw-ki { background: linear-gradient(145deg,#ffd257,#c68a00) !important; }
+
+/* ---------- GURU: banner tiap menu ---------- */
+#guru-portal .dash-hero, #guru-portal .menu-hero { background: var(--mw-hero); border: 1px solid rgba(233,185,73,.55); border-bottom: 3px solid var(--mw-emas); box-shadow: 0 24px 44px -24px rgba(15,37,71,.65); }
+#guru-portal .dash-hero h3, #guru-portal .menu-hero h2, #guru-portal .menu-hero h3 { color: #fff; }
+#guru-portal .dash-hero p, #guru-portal .menu-hero p, #guru-portal .menu-hero .subtitle { color: #d5e2f5; }
+#guru-portal .dash-date { background: rgba(255,255,255,.14); color: var(--mw-emas2); }
+#guru-portal .dash-avatar { background: linear-gradient(145deg,var(--mw-emas2),var(--mw-emas)); color: #3a2a00; }
+#guru-portal .dash-hero-deco { color: rgba(255,255,255,.14); }
+#guru-portal section[id^="tab-"] > h2:has(+ p.subtitle) { margin: 0; padding: 1.2rem 1.4rem .25rem !important; border-radius: var(--r-xl,18px) var(--r-xl,18px) 0 0; background: var(--mw-hero); background-attachment: fixed; color: #fff; }
+#guru-portal section[id^="tab-"] > h2 + p.subtitle { margin: 0 0 1.2rem !important; max-width: none !important; padding: .25rem 1.4rem 1.2rem !important; border: 0 !important; border-bottom: 3px solid var(--mw-emas) !important; border-radius: 0 0 18px 18px !important; background: var(--mw-hero) !important; background-attachment: fixed !important; color: #d5e2f5 !important; box-shadow: 0 22px 38px -24px rgba(15,37,71,.7) !important; }
+#daftar-screen .sw-profil-link i { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; color: #fff !important; background: linear-gradient(145deg,#38bdf8,#0369a1); }
+
+/* Ikon di dalam tombol peserta seukuran tulisannya (sebelumnya membesar pada kartu kosong) */
+#daftar-screen .sw-btn i { display: inline-block !important; font-size: 1em !important; margin: 0 .35em 0 0 !important; opacity: 1 !important; color: inherit !important; width: auto !important; line-height: 1 !important; }
+
+/* HP: menu peserta dibuka lewat tombol "Menu" */
+#daftar-screen .sw-burger { display: none; }
+@media (max-width: 960px) {
+  #daftar-screen .sw-burger { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: .6rem; width: 100%; padding: .65rem .85rem; border-radius: 10px; cursor: pointer; font: 600 14px/1.2 'Poppins', sans-serif; color: #14204a; }
+  #daftar-screen .sw-burger b { flex: 1; }
+  #daftar-screen .sw-burger span { font-size: .74rem; padding: .3rem .7rem; border-radius: 999px; border: 1px solid #e9b949; background: #fff4d4; }
+  #daftar-screen .sw-burger:focus-visible { outline: 3px solid rgba(13,110,253,.35); }
+  #daftar-screen .sw-side .sw-nav { display: none; }
+  #daftar-screen .sw-side.buka .sw-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 68vh; overflow-y: auto; padding-top: 6px; }
+  #daftar-screen .sw-side.buka .sw-nav button { white-space: normal; min-width: 0; }
+  #daftar-screen .sw-side.buka .sw-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+}
+
+/* Leaderboard guru: nama dan kelas pada podium harus terbaca */
+#guru-portal #tab-leaderboard .lb-pod .lb-pod-nama { -webkit-text-fill-color: #14204a; color: #14204a; white-space: normal; }
+#guru-portal #tab-leaderboard .lb-pod .lb-pod-kelas { display: inline-block; }
+/* Kata tebal pada kepala halaman biru tetap terang */
+#guru-portal section[id^="tab-"] > h2 + p.subtitle strong { color: #fff; }
+
+/* Mode gelap: tulisan yang tadinya gelap di atas latar gelap */
+html[data-mode="dark"] #guru-portal .field > label, html[data-mode="dark"] #guru-portal form label, html[data-mode="dark"] #guru-portal .card label { color: #dbe4f5 !important; -webkit-text-fill-color: #dbe4f5 !important; }
+html[data-mode="dark"] #guru-portal #tab-leaderboard .lb-nama, html[data-mode="dark"] #tab-pengumuman h3, html[data-mode="dark"] #tab-pengumuman b { color: #e8eefb !important; -webkit-text-fill-color: #e8eefb !important; }
+html[data-mode="dark"] #guru-portal #tab-leaderboard .lb-pod .lb-pod-nama { color: #f3ead2; -webkit-text-fill-color: #f3ead2; }
+html[data-mode="dark"] #guru-portal .lb-pod { background: var(--c-surface); }
+html[data-mode="dark"] #tab-dashboard h2 { background: none !important; color: #f2f5fc !important; -webkit-text-fill-color: #f2f5fc !important; filter: none !important; }
+html[data-mode="dark"] #tab-dashboard table span { color: #dbe4f5 !important; }
+html[data-mode="dark"] #guru-portal .skd-legend-chart span { color: #dbe4f5 !important; -webkit-text-fill-color: #dbe4f5 !important; }
+
+/* Pembahasan TKP: pilihan peserta yang belum berskor 5 bukan jawaban salah */
+.dj-opsi.dj-tkp { border-color: #d99a1b !important; background: #fff6de !important; }
+.dj-opsi.dj-tkp .dj-tag, .dj-opsi.dj-tkp .opsi-huruf { color: #7a5200 !important; }
+html[data-mode="dark"] #guru-portal .dj-opsi.dj-tkp { background: #3a2f14 !important; }
+html[data-mode="dark"] #guru-portal .dj-opsi.dj-tkp .dj-tag, html[data-mode="dark"] #guru-portal .dj-opsi.dj-tkp .opsi-huruf { color: #ffd77a !important; }
+
+/* Titik warna pada pilihan garis grafik tetap terlihat saat tombolnya aktif */
+#daftar-screen .sw-chip.on .sw-dot { box-shadow: 0 0 0 2px #fff; }
+
+/* v38: ringkasan latihan, soal sering salah, sembunyikan peserta */
+.lg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: .4rem 0 1rem; }
+.lg-kpi { background: var(--c-surface); border: 1px solid var(--c-line); border-top: 4px solid #d4a72c; border-radius: 14px; padding: .7rem .9rem; }
+.lg-kpi b { display: block; font-size: 1.2rem; color: var(--c-text); }
+.lg-kpi span { font-size: .75rem; color: var(--c-muted); }
+.lg-belum { margin-top: 1rem; } .lg-belum summary { cursor: pointer; font-weight: 700; }
+.lg-salah { align-items: center; flex-wrap: wrap; }
+.lg-salah select { width: auto; }
+.lb-sembunyi { padding: .25rem .6rem; }
+.lb-hilang { margin-top: 1rem; } .lb-hilang li { margin: .3rem 0; }
+
+/* v39: judul tabel tidak terpotong dan opsi bergambar dua kolom di HP */
+.skd-exam #question-card table th, .skd-exam #question-card table td { overflow-wrap: normal; word-break: normal; hyphens: none; }
+@media (max-width: 600px) {
+  .skd-exam #question-card table { display: block; overflow-x: auto; font-size: .85em; }
+  .skd-exam #question-card table th, .skd-exam #question-card table td { padding: 4px 7px; }
+  .skd-exam #question-card .skd-opsi-list.skd-opsi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55em; }
+  .skd-exam #question-card .skd-opsi-grid .skd-opsi { padding: .55em .4em .65em; gap: .35em; min-width: 0; }
+  .skd-exam #question-card .skd-opsi-grid .skd-opsi-t img.opsi-gambar-tampil { max-height: 110px; min-width: 0; }
+}

@@ -34,14 +34,18 @@ const UnduhSoal = (function () {
     if (!daftar.length) { if (win) win.close(); toast((r && r.error) || 'Tidak ada soal untuk diunduh.', 'error'); return; }
     const judul = 'Soal SKD ' + (pilih || 'TWK, TIU, TKP') + ' (' + daftar.length + ' soal)';
     const isi = daftar.map((s, i) => satu(s, i + 1, $('us-kunci').checked, jenis === 'pdf')).join('');
-    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${judul}</title>` +
+    keluarkan(jenis, win, judul, isi, 'Soal_SKD_' + (pilih || 'Semua'));
+  }
+  // Satu pintu keluaran: jendela cetak (PDF) atau berkas Word.
+  function keluarkan(jenis, win, judul, isi, namaFile) {
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml_(judul)}</title>` +
       (jenis === 'pdf' ? `<link rel="stylesheet" href="${absolut('vendor/katex/katex.min.css')}">` : '') +
       `<style>body{font:11pt/1.45 Arial,sans-serif;margin:14mm}.soal{margin:0 0 14px}img{max-width:100%;max-height:300px;height:auto}table{border-collapse:collapse}.soal table:not(.opsi) td{border:1px solid #888;padding:3px 8px}.opsi td{border:0;padding:1px 6px}@page{margin:12mm}@media print{body{margin:0}.soal{break-inside:avoid}}</style></head>` +
-      `<body><h2>${judul}</h2>${isi}</body></html>`;
+      `<body><h2>${escapeHtml_(judul)}</h2>${isi}</body></html>`;
     if (win) { win.document.write(html); win.document.close(); win.onload = () => win.print(); return; }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff', html], { type: 'application/msword' }));
-    a.download = 'Soal_SKD_' + (pilih || 'Semua') + '.doc'; a.click();
+    a.download = namaFile + '.doc'; a.click();
   }
-  return { unduh };
+  return { unduh, satu, keluarkan };
 })();

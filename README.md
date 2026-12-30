@@ -233,3 +233,71 @@ Acuan: "Buku Panduan CAT" BKN terbitan 2018 (bkn.go.id). Tampilan CAT terbaru bi
 * Perbaikan: Detail Pelanggaran per siswa di Mode Lokal.
 * Daftar ujian guru dan Perkembangan Siswa lebih ringan membaca sheet Sesi.
 * Code.gs berubah: tempel ulang lalu deploy versi baru.
+
+## v30
+
+* Perbaikan: sisa nama ikon CBT TKA (logo-test-*) di app.js dan pwa.js diganti ikon SKD.
+* Login guru mengabaikan spasi pinggir dan huruf besar/kecil pada username.
+* Setelah diunggah: hapus aplikasi yang sudah terpasang, lalu pasang ulang.
+* Code.gs berubah: tempel ulang lalu deploy versi baru.
+
+## v31
+
+* Tampilan bergaya CBT TKA (navy dan emas): login, portal peserta, portal guru. Layar ujian CAT tidak diubah.
+* Berkas baru: skd-mewah.css dan folder mewah/ (unggah bersama index.html).
+* Code.gs tidak berubah dari v30.
+
+## v32
+
+* Notifikasi pojok kanan atas diganti pop up mewah di tengah layar (mewah/notif-mewah.js dan .css).
+* Code.gs tidak berubah dari v30.
+
+## v33
+
+* Perbaikan: ikon tombol Mulai Simulasi pada halaman kosong peserta tampil terlalu besar.
+* Code.gs tidak berubah dari v30.
+
+## v34
+
+* Contoh soal pada template Excel dan Word kini mewakili 21 materi KepmenPANRB 674/2026.
+* Contoh skor TKP memakai angka 1-5 yang berbeda tiap opsi.
+* HP: ujung menu peserta memudar sebagai tanda bisa digeser.
+* Code.gs tidak berubah dari v30.
+
+## v35
+
+* Leaderboard guru: nama peserta pada podium juara kini terlihat.
+* Rekap Nilai, cetak, dan Excel: keterangan Lulus/Tidak Lulus; kategori nilai sekolah (Istimewa, Remedial) dihapus.
+* Dashboard: ujian aktif tanpa jadwal dihitung sedang berlangsung.
+* Popup peringatan soal kurang tidak lagi tertulis "Gagal".
+* Mode gelap: judul, label, dan nama pada beberapa halaman guru kini terbaca.
+* Code.gs tidak berubah dari v30.
+
+## v36
+
+* Pembahasan, cetak, dan Excel: soal TKP ditampilkan sebagai "Skor X dari 5", bukan "Sebagian benar".
+* Ringkasan jawaban menampilkan total skor TKP; "benar" hanya dihitung untuk TWK dan TIU.
+* Pilihan TKP peserta yang belum berskor 5 diwarnai kuning, bukan merah.
+* Analisis Soal: kolom disesuaikan untuk TKP (skor 5 dan skor 1-4).
+* Code.gs tidak berubah dari v30.
+
+## v37
+
+* HP: menu peserta dibuka lewat tombol "Menu" (tidak perlu digeser lagi).
+* Grafik skor: angka tidak bertumpuk dan lebih terbaca di layar HP.
+* Titik warna pada pilihan garis grafik terlihat saat tombolnya aktif.
+* Code.gs tidak berubah dari v30.
+
+## v38
+
+* Leaderboard guru: sembunyikan peserta per ujian (bisa ditampilkan lagi), Cetak/PDF, dan unduh Excel.
+* Analisis Soal: unduh soal yang sering salah (TWK/TIU) atau TKP yang jarang skor 5, ke PDF atau Word.
+* Latihan Siswa: ringkasan, kolom kenaikan skor, daftar peserta yang belum latihan, unduh Excel.
+* Perbaikan: akun nonaktif tidak lagi ikut dihitung di Rekap Keikutsertaan.
+* Code.gs BERUBAH: tempel Code.gs yang baru, lalu deploy versi baru.
+
+## v39
+
+* Layar ujian di HP: judul kolom tabel tidak lagi terpotong.
+* Layar ujian di HP: opsi bergambar tampil dua kolom sehingga tidak perlu menggulir jauh.
+* Code.gs tidak berubah sejak v38.

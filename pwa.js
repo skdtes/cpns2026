@@ -51,7 +51,7 @@
     kotak.id = 'pwa-ajakan';
     kotak.setAttribute('role', 'dialog');
     kotak.innerHTML =
-      '<img src="icons/logo-test-192.png?v=5" alt="">' +
+      '<img src="icons/icon-192.png?v=2" alt="">' +
       '<div class="pa-t"><b>Pasang aplikasi CAT SKD CPNS</b>' + teks + '</div>' +
       (labelTombol ? '<button type="button" class="pa-ya">' + labelTombol + '</button>' : '') +
       '<button type="button" class="pa-x" aria-label="Tutup">&times;</button>';
